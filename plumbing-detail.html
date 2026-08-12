@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plumbing / DWV Detail — Tornado Room</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d1b2a; color: #cdd9e5; font-family: 'Courier New', monospace; line-height: 1.7; }
+
+    header { padding: 18px 36px; border-bottom: 1px solid #1e3a5f; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    header h1 { font-size: 1.2rem; color: #79b8ff; letter-spacing: 2px; text-transform: uppercase; }
+    header p  { font-size: 0.75rem; color: #6a8fa8; margin-top: 3px; }
+
+    .site-nav { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .site-nav a { font-size:0.68rem; letter-spacing:0.8px; text-transform:uppercase; padding:7px 12px; border:1px solid #1e3a5f; border-radius:3px; color:#6a8fa8; text-decoration:none; font-family:'Courier New', monospace; transition:.15s; white-space:nowrap; }
+    .site-nav a:hover { color:#79b8ff; border-color:#79b8ff; background:#111f2e; }
+    .site-nav a.active { color:#79b8ff; border-color:#79b8ff; background:#111f2e; font-weight:bold; cursor:default; pointer-events:none; }
+
+    .page { max-width: 1120px; margin: 0 auto; padding: 30px 24px 60px; }
+    h2 { font-size: 0.85rem; color: #79b8ff; text-transform: uppercase; letter-spacing: 2px; margin: 36px 0 14px; border-bottom: 1px solid #1e3a5f; padding-bottom: 6px; }
+    h3 { font-size: 0.85rem; color: #e3b341; margin: 18px 0 8px; }
+    p { font-size: 0.82rem; color: #aabbc8; margin-bottom: 10px; }
+    ul { font-size: 0.82rem; color: #aabbc8; padding-left: 20px; } li { margin-bottom: 6px; }
+    strong { color: #cdd9e5; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 820px){ .grid-2 { grid-template-columns: 1fr; } }
+    .card { background: #111f2e; border: 1px solid #1e3a5f; border-radius: 4px; padding: 18px; }
+    .card.warn { border-color: #7a4f00; background: #1a1400; }
+    .card.good { border-color: #1e5f3a; background: #0e1a12; }
+    .card.bad  { border-color: #7a1a1a; background: #1a0c0c; }
+    .flag { color: #f0ad4e; font-size: 0.8rem; margin: 6px 0; }
+
+    .sheet { background: #f5f1e6; border: 1px solid #ccc3ab; border-radius: 3px; padding: 14px 14px 8px; box-shadow: inset 0 0 0 2px #e9e3d2; }
+    .sheet svg { display:block; width:100%; height:auto; }
+    .sheet-cap { text-align:center; font-size:0.7rem; color:#5b5446; letter-spacing:1px; margin-top:4px; padding-bottom:6px; text-transform:uppercase; }
+    .bubblekey { background:#f5f1e6; border:1px solid #ccc3ab; border-radius:3px; padding:10px 16px 12px; margin-top:6px; }
+    .bubblekey h4 { margin:0 0 8px; font-size:0.66rem; letter-spacing:1.5px; text-transform:uppercase; color:#5b5446; }
+    .bubblekey ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:5px 16px; }
+    .bubblekey li { display:flex; gap:7px; align-items:baseline; font-size:0.74rem; color:#3a362c; }
+    .bubblekey .num { display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; border-radius:50%; border:1.4px solid #8f5410; color:#8f5410; font-weight:bold; font-size:0.66rem; flex:0 0 auto; }
+    .legendbar { display:flex; flex-wrap:wrap; gap:18px; margin-top:12px; font-size:0.74rem; color:#9fb4c4; }
+    .legendbar span { display:inline-flex; align-items:center; gap:7px; }
+    .sw { width:24px; border-top-width:3px; border-top-style:solid; display:inline-block; }
+    .swd { width:24px; border-top:2px dashed #1b1b1b; display:inline-block; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-top: 8px; }
+    table th { background: #0d2a4a; color: #79b8ff; padding: 7px 10px; text-align: left; font-weight: normal; }
+    table td { padding: 6px 10px; border-bottom: 1px solid #1a2e40; color: #aabbc8; }
+    table tr:hover td { background: #111f2e; }
+    table a { color: #79b8ff; text-decoration: none; white-space: nowrap; }
+    table a:hover { text-decoration: underline; }
+    .partphoto { display:block; width:52px; height:52px; object-fit:contain; background:#f5f1e6; border:1px solid #1e3a5f; border-radius:3px; padding:3px; }
+    td.photocell { padding:5px 8px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Plumbing · Drain-Waste-Vent (DWV)</h1>
+    <p>DWV stack detail and rough-in plan · fixtures drain down to the sewer outlet centered on the N wall · <strong style="color:#e3b341;">Rev 9 (2026-08-11): Bill of Materials now includes a product photo for every line item, linked to its Menards page</strong></p>
+  </div>
+  <nav class="site-nav" aria-label="Site pages">
+    <a href="foundation-blueprint.html">Blueprint</a>
+    <a href="stair-cabinet-plan.html">Cabinet Stairs · P2</a>
+    <a href="window-detail.html">Window Detail</a>
+    <a href="sill-plate-cutlist.html">Sill Cut List</a>
+    <a href="kitchenette-detail.html">Kitchenette</a>
+    <a href="plumbing-detail.html" class="active" aria-current="page">Plumbing</a>
+  </nav>
+</header>
+
+<div class="page">
+
+  <h2>Overview</h2>
+  <p>This is a <strong>building section</strong> (a vertical cut looking north): the <strong>bathroom on the main floor</strong> sits over the <strong>basement</strong>. Each fixture's trap drops through the floor into the basement, where a 3" building drain — hung below the floor joists — slopes to the existing <strong>sewer outlet centered on the north wall</strong>. The vent runs the other way: up the stack, through the bathroom, and out the roof.</p>
+  <p><strong>Venting (Rev 4 — offset moved below the floor):</strong> the toilet ties directly into the base of the stack and self-vents by proximity — no separate vent pipe needed there. Above that, the stack can't run straight up on the toilet's centerline — it would pass right through the <strong>N wall window</strong>. Rather than jog around it inside the finished wall, the offset is done <strong>down in the basement</strong>, right at the top of the stack, while it's still open framing: two 45s shift the vent west to <strong>behind the vanity</strong> before it ever crosses the floor line. From the bathroom floor to the roof, it's <strong>one straight vertical pipe</strong> — no fittings, no wall notching, nothing to fight upstairs — exiting the roof to the <strong>left of the window</strong>. The vanity's trap ties directly into that straight run right where it passes behind it. Because the toilet, shower, and vanity are all one bathroom group on the same horizontal branch, that one vent run also protects the shower — a <strong>wet-vented</strong> arrangement, not three separate risers. That's the connection that stops the toilet's flush from siphoning the vanity (or shower) trap dry. Full fitting-by-fitting detail — including the offset fittings in the basement — is in <strong>Section A</strong> below.</p>
+
+  <div class="card bad" style="margin-top:12px;">
+    <h3 style="color:#f97583;">⚠ Confirm the outlet invert vs. the basement pipe run</h3>
+    <p style="margin:0;">Because the fixtures are a full floor above, you have plenty of fall — but the building drain still has to reach the <strong>outlet's invert</strong> with ¼"/ft. Measure the outlet height on the basement wall; the hung drain and its connections must land at or above it. If the outlet is high on the wall, keep the drain tight to the joists and confirm headroom in the basement.</p>
+  </div>
+
+  <div class="legendbar">
+    <span><span class="sw" style="border-top-color:#1b1b1b;"></span> drain / waste</span>
+    <span><span class="swd"></span> vent (dry — air only)</span>
+    <span style="color:#9fb4c4;">⌐ = P-trap</span>
+  </div>
+
+  <!-- ══ PLAN ══════════════════════════════════════════════════════ -->
+  <h2>Sanitary Fixtures — Plan (for reference)</h2>
+  <div class="sheet">
+    <svg viewBox="0 0 1000 470" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New',monospace">
+      <defs>
+        <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#9a917b" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect x="95" y="66" width="750" height="20" fill="url(#hatch)" stroke="#4a463f" stroke-width="1.2"/>
+      <rect x="95" y="66" width="20" height="340" fill="url(#hatch)" stroke="#4a463f" stroke-width="1.2"/>
+      <rect x="825" y="66" width="20" height="340" fill="url(#hatch)" stroke="#4a463f" stroke-width="1.2"/>
+      <rect x="115" y="390" width="185" height="16" fill="url(#hatch)" stroke="#4a463f" stroke-width="1.2"/>
+      <rect x="470" y="390" width="375" height="16" fill="url(#hatch)" stroke="#4a463f" stroke-width="1.2"/>
+      <text x="128" y="80" fill="#5b5446" font-size="11">NORTH WALL</text>
+      <text x="386" y="402" fill="#8f5410" font-size="9" text-anchor="middle">DOOR</text>
+
+      <!-- main to outlet -->
+      <line x1="150" y1="150" x2="800" y2="150" stroke="#1b1b1b" stroke-width="4"/>
+      <text x="200" y="140" fill="#1b1b1b" font-size="10.5">RAMAL PRINCIPAL — 3" MAIN → outlet</text>
+      <line x1="470" y1="86" x2="470" y2="150" stroke="#1b1b1b" stroke-width="4"/>
+      <circle cx="470" cy="166" r="8" fill="#c0392b" fill-opacity="0.4" stroke="#c0392b" stroke-width="2.2"/><circle cx="470" cy="166" r="3" fill="#c0392b"/>
+      <text x="484" y="170" fill="#c0392b" font-size="10">SEWER OUTLET (under toilet)</text>
+
+      <!-- window in N wall, over the toilet -->
+      <rect x="410" y="68" width="120" height="14" fill="#f5f1e6" stroke="#4a463f" stroke-width="1"/>
+
+      <!-- VENT — rises near the stack, jogs west above the window, up behind the vanity, left of window, thru roof -->
+      <path d="M470 62 V50 H210" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-dasharray="5,4"/>
+      <circle cx="210" cy="50" r="8" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-dasharray="2,2"/>
+      <text x="210" y="26" fill="#1b1b1b" font-size="9.5" text-anchor="middle">VENT ↑ THRU ROOF</text>
+      <text x="210" y="38" fill="#5b5446" font-size="8" text-anchor="middle">behind vanity · left of window</text>
+
+      <!-- fixtures -->
+      <rect x="600" y="92" width="220" height="248" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+      <circle cx="710" cy="200" r="9" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+      <text x="710" y="120" fill="#1b1b1b" font-size="10.5" text-anchor="middle">SHOWER 36×60</text>
+      <text x="710" y="134" fill="#5b5446" font-size="9" text-anchor="middle">5' along E wall</text>
+      <line x1="710" y1="209" x2="710" y2="150" stroke="#1b1b1b" stroke-width="2.6"/>
+
+      <ellipse cx="470" cy="205" rx="22" ry="28" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+      <rect x="453" y="232" width="34" height="15" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+      <text x="470" y="270" fill="#1b1b1b" font-size="10.5" text-anchor="middle">TOILET</text>
+      <line x1="470" y1="182" x2="470" y2="150" stroke="#1b1b1b" stroke-width="3.5"/>
+
+      <rect x="150" y="92" width="120" height="76" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+      <ellipse cx="210" cy="130" rx="32" ry="18" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+      <text x="210" y="118" fill="#1b1b1b" font-size="10.5" text-anchor="middle">VANITY</text>
+      <line x1="210" y1="130" x2="210" y2="150" stroke="#1b1b1b" stroke-width="2.6"/>
+
+      <rect x="500" y="406" width="150" height="56" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+      <ellipse cx="575" cy="434" rx="40" ry="16" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+      <text x="575" y="458" fill="#1b1b1b" font-size="10.5" text-anchor="middle">KITCHEN SINK</text>
+      <line x1="575" y1="418" x2="575" y2="150" stroke="#1b1b1b" stroke-width="2.6" stroke-dasharray="9,4"/>
+      <text x="583" y="330" fill="#1b1b1b" font-size="9">2" drain ↑ to main (wet chase)</text>
+    </svg>
+    <div class="sheet-cap">Plan — N up · shows where each fixture sits and the vent path; Section A below shows how the fixtures drop to the basement, fitting by fitting</div>
+  </div>
+
+  <!-- ══ NEW · SECTION A — STACK DETAIL (fitting by fitting) ═══════ -->
+  <h2>Section A — Stack Detail from the Basement · Fitting by Fitting</h2>
+  <p>Every numbered bubble is one <strong>exact PVC Schedule 40 DWV piece</strong> you buy — keyed to the <strong>Bill of Materials</strong> below. The pipes are drawn as real pipe: a <strong>filled (shaded) pipe is a wet drain</strong> carrying water; an <strong>open pipe with a dashed core is a dry vent</strong> carrying only air. The darker <strong>shaded bodies at each joint are the fittings themselves</strong> — every one is a numbered piece in the list. Bottom-up: existing sewer outlet (a vertical PVC stub, <strong>plumb under the toilet flange</strong>, 12" south of the wall) → flexible coupling ① → cleanout combo ② → <strong>2× 45° base jog ㉚</strong> that walks the stack north to the wall (it's drawn sideways here — the true run is front-to-back in the room) → three santee branch entries (kitchen ⑤ lowest, vanity ⑥, shower ⑦) → toilet santee ⑧. Above ⑧ the pipe goes dry: two 45s ㉙ jog it west <strong>below the floor</strong> to behind the vanity, then it's <strong>one straight vertical run</strong> — no bends upstairs — out the roof ⑫. Where the vanity's drain drop crosses the vent offset, the drain is drawn <strong>in front</strong> — the two pipes sit at different depths in the room and do not connect.</p>
+  <div class="sheet">
+    <svg viewBox="0 0 1120 820" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New',monospace">
+      <defs>
+        <pattern id="cmuA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#9a917b" stroke-width="1"/>
+        </pattern>
+      </defs>
+
+      <!-- ===== STRUCTURE ===== -->
+      <line x1="295" y1="236" x2="825" y2="127" stroke="#4a463f" stroke-width="2.2"/>
+      <text x="306" y="216" fill="#5b5446" font-size="9.5">SHED ROOF (W 100½" → E 148½")</text>
+      <rect x="318" y="231" width="30" height="199" fill="#efe9d8" stroke="#4a463f" stroke-width="1.2"/>
+      <rect x="772" y="134" width="30" height="296" fill="#efe9d8" stroke="#4a463f" stroke-width="1.2"/>
+      <rect x="348" y="430" width="424" height="23" fill="#efe9d8" stroke="#4a463f" stroke-width="1.2"/>
+      <text x="806" y="447" fill="#5b5446" font-size="8">2×8 joists + ¾" subfloor</text>
+      <rect x="318" y="453" width="30" height="239" fill="url(#cmuA)" stroke="#4a463f" stroke-width="1.3"/>
+      <rect x="772" y="453" width="30" height="239" fill="url(#cmuA)" stroke="#4a463f" stroke-width="1.3"/>
+      <rect x="348" y="692" width="424" height="14" fill="#e2dbc7" stroke="#4a463f" stroke-width="1.2"/>
+      <text x="380" y="703" fill="#5b5446" font-size="9.5">BASEMENT SLAB (tornado room)</text>
+      <text x="688" y="272" fill="#2a2925" font-size="13" font-weight="bold" text-anchor="middle">BATHROOM</text>
+      <text x="688" y="286" fill="#5b5446" font-size="9" text-anchor="middle">(main floor)</text>
+      <text x="368" y="656" fill="#2a2925" font-size="13" font-weight="bold">BASEMENT</text>
+
+      <!-- N window over the toilet -->
+      <rect x="526" y="240" width="114" height="66" fill="#efe9d8" stroke="#4a463f" stroke-width="1.2"/>
+      <text x="583" y="232" fill="#5b5446" font-size="9" text-anchor="middle">N WINDOW (above toilet)</text>
+
+      <!-- ===== DRY VENT (open pipe, dashed core = air only) — drawn first; nearer pipes occlude it ===== -->
+      <path d="M580 450 L446 428 L446 178" fill="none" stroke="#1b1b1b" stroke-width="15" stroke-linejoin="round"/>
+      <path d="M580 450 L446 428 L446 178" fill="none" stroke="#fdfaf1" stroke-width="10.5" stroke-linejoin="round"/>
+      <path d="M580 450 L446 428 L446 178" fill="none" stroke="#1b1b1b" stroke-width="1.5" stroke-dasharray="7,5" stroke-linejoin="round"/>
+      <ellipse cx="446" cy="205" rx="15" ry="5.5" fill="#b9b199" stroke="#4a463f" stroke-width="1.1"/>
+      <path d="M446 162 l-7 15 l14 0 z" fill="#1b1b1b"/>
+      <text x="436" y="148" fill="#1b1b1b" font-size="10" text-anchor="end">3" STACK VENT — thru roof, 12"+ above</text>
+      <text x="436" y="161" fill="#5b5446" font-size="8.5" text-anchor="end">dead straight — in the N wall behind the vanity</text>
+
+      <!-- ===== VANITY cabinet (riser passes behind it) ===== -->
+      <rect x="416" y="346" width="84" height="84" fill="#f5f1e6" stroke="#1b1b1b" stroke-width="1.3"/>
+      <path d="M436 346 q26 20 52 0" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+      <text x="408" y="368" fill="#1b1b1b" font-size="11" text-anchor="end">VANITY</text>
+
+      <!-- ===== TOILET (under the window) ===== -->
+      <rect x="600" y="356" width="24" height="56" fill="none" stroke="#1b1b1b" stroke-width="1.4"/>
+      <path d="M626 394 q36 4 34 27 q-2 16 -34 16 q-24 0 -27 -16 q-2 -20 27 -27 z" fill="none" stroke="#1b1b1b" stroke-width="1.4"/>
+      <text x="668" y="348" fill="#1b1b1b" font-size="11">TOILET</text>
+      <text x="668" y="360" fill="#5b5446" font-size="8">12" rough-in</text>
+
+      <!-- ===== SHOWER (E) ===== -->
+      <line x1="684" y1="430" x2="768" y2="430" stroke="#1b1b1b" stroke-width="2"/>
+      <line x1="748" y1="430" x2="748" y2="252" stroke="#1b1b1b" stroke-width="1.3"/>
+      <line x1="748" y1="252" x2="770" y2="244" stroke="#1b1b1b" stroke-width="1.6"/>
+      <path d="M767 242 l9 -5 l4 7 z" fill="#1b1b1b"/>
+      <circle cx="748" cy="332" r="6.5" fill="#fff" stroke="#1b1b1b" stroke-width="1.4"/>
+      <text x="758" y="335" fill="#5b5446" font-size="8.5">valve</text>
+      <text x="724" y="238" fill="#1b1b1b" font-size="11" text-anchor="end">SHOWER</text>
+
+      <!-- ===== KITCHEN branch (wet — continues from Plan B, hence the break marks) ===== -->
+      <path d="M398 596 L574 556" fill="none" stroke="#1b1b1b" stroke-width="12"/>
+      <path d="M398 596 L574 556" fill="none" stroke="#ddd5bf" stroke-width="8"/>
+      <line x1="386" y1="604" x2="404" y2="586" stroke="#1b1b1b" stroke-width="1.6"/>
+      <line x1="393" y1="609" x2="411" y2="591" stroke="#1b1b1b" stroke-width="1.6"/>
+      <text x="350" y="625" fill="#1b1b1b" font-size="9.5">2" DRAIN from KITCHEN SINK</text>
+      <text x="350" y="638" fill="#5b5446" font-size="8.5">~7½ ft from the S · enters lowest · Plan B</text>
+
+      <!-- ===== SHOWER trap + arm (wet) ===== -->
+      <path d="M712 428 V444 a10 10 0 0 1 -20 0 v-4" fill="none" stroke="#1b1b1b" stroke-width="11"/>
+      <path d="M712 428 V444 a10 10 0 0 1 -20 0 v-4" fill="none" stroke="#ddd5bf" stroke-width="7.5"/>
+      <path d="M692 440 V462 L588 490" fill="none" stroke="#1b1b1b" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M692 440 V462 L588 490" fill="none" stroke="#ddd5bf" stroke-width="8" stroke-linejoin="round"/>
+      <text x="640" y="508" fill="#5b5446" font-size="8.5">2" · ¼"/ft</text>
+
+      <!-- ===== TOILET drain: flange → closet bend → santee ⑧ (wet 3") ===== -->
+      <path d="M640 426 V444 Q640 462 622 462 L584 462" fill="none" stroke="#1b1b1b" stroke-width="15"/>
+      <path d="M640 426 V444 Q640 462 622 462 L584 462" fill="none" stroke="#ddd5bf" stroke-width="10"/>
+
+      <!-- ===== VANITY piping: tailpiece + trap (wet) · 1½" vent (dry) · 2" drop (wet) ===== -->
+      <path d="M478 356 V384 a9 9 0 0 0 18 0 v-8" fill="none" stroke="#1b1b1b" stroke-width="8"/>
+      <path d="M478 356 V384 a9 9 0 0 0 18 0 v-8" fill="none" stroke="#ddd5bf" stroke-width="5"/>
+      <path d="M496 370 V338 H452" fill="none" stroke="#1b1b1b" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M496 370 V338 H452" fill="none" stroke="#fdfaf1" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M496 370 V338 H452" fill="none" stroke="#1b1b1b" stroke-width="1.1" stroke-dasharray="4,3" stroke-linejoin="round"/>
+      <path d="M496 376 V512 Q496 524 510 524 L574 524" fill="none" stroke="#1b1b1b" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M496 376 V512 Q496 524 510 524 L574 524" fill="none" stroke="#ddd5bf" stroke-width="8" stroke-linejoin="round"/>
+
+      <!-- ===== WET STACK (filled = carries water) · base jog ㉚ down to the outlet under the toilet ===== -->
+      <path d="M580 444 V576 L640 610 V670" fill="none" stroke="#1b1b1b" stroke-width="17" stroke-linejoin="round"/>
+      <path d="M580 444 V576 L640 610 V670" fill="none" stroke="#ddd5bf" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M640 634 L666 608" fill="none" stroke="#1b1b1b" stroke-width="15"/>
+      <path d="M640 634 L666 608" fill="none" stroke="#ddd5bf" stroke-width="10"/>
+
+      <!-- existing outlet (vertical PVC stub — plumb under the toilet flange) -->
+      <circle cx="640" cy="674" r="11" fill="#c0392b" fill-opacity="0.4" stroke="#c0392b" stroke-width="2.6"/>
+      <circle cx="640" cy="674" r="4" fill="#c0392b"/>
+      <text x="622" y="672" fill="#c0392b" font-size="10.5" font-weight="bold" text-anchor="end">EXISTING SEWER OUTLET</text>
+      <text x="622" y="685" fill="#c0392b" font-size="9" text-anchor="end">12" S of wall — plumb under the flange · ⚠ INVERT TBD</text>
+      <text x="766" y="560" fill="#5b5446" font-size="8.5" text-anchor="end">㉚ 2× 45° base jog — runs N, into</text>
+      <text x="766" y="572" fill="#5b5446" font-size="8.5" text-anchor="end">the page: outlet → stack at wall</text>
+
+      <!-- ===== FITTINGS (molded bodies + hubs, drawn over the pipe) ===== -->
+      <!-- ㉙ 2× 45° offset: elbow at stack top + elbow at riser base -->
+      <rect x="568.5" y="440" width="23" height="12" rx="2" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.2"/>
+      <rect x="435.5" y="424" width="21" height="14" rx="2" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.2"/>
+      <!-- ⑧ toilet santee body + E hub -->
+      <rect x="568.5" y="452" width="23" height="20" rx="2" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.2"/>
+      <rect x="591.5" y="453" width="7" height="18" rx="1.5" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.1"/>
+      <!-- ⑦ shower santee body -->
+      <rect x="568.5" y="480" width="23" height="20" rx="2" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.2"/>
+      <!-- ⑥ vanity santee body + W hub -->
+      <rect x="568.5" y="514" width="23" height="20" rx="2" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.2"/>
+      <rect x="561.5" y="516" width="7" height="16" rx="1.5" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.1"/>
+      <!-- ⑤ kitchen santee body -->
+      <rect x="568.5" y="547" width="23" height="20" rx="2" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.2"/>
+      <!-- ㉚ 2× 45° base jog: stack-side + outlet-side elbows -->
+      <rect x="568.5" y="566" width="23" height="14" rx="2" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.2"/>
+      <rect x="628.5" y="602" width="23" height="14" rx="2" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.2"/>
+      <!-- ② combo wye body -->
+      <rect x="628.5" y="618" width="23" height="20" rx="2" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.2"/>
+      <!-- ③ cleanout plug head -->
+      <rect x="658" y="596" width="16" height="12" rx="1.5" fill="#b9b199" stroke="#1b1b1b" stroke-width="1.2"/>
+      <rect x="662" y="589" width="8" height="7" rx="1" fill="#b9b199" stroke="#1b1b1b" stroke-width="1.1"/>
+      <!-- ① flexible (banded) coupling -->
+      <rect x="627" y="642" width="26" height="20" rx="2" fill="#6b665a" stroke="#1b1b1b" stroke-width="1.2"/>
+      <line x1="627" y1="646.5" x2="653" y2="646.5" stroke="#2a2925" stroke-width="2.2"/>
+      <line x1="627" y1="657.5" x2="653" y2="657.5" stroke="#2a2925" stroke-width="2.2"/>
+      <!-- ⑨ closet flange (flush w/ finished floor) + bolts -->
+      <rect x="622" y="424" width="36" height="7" rx="1.5" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.2"/>
+      <circle cx="629" cy="427.5" r="1.7" fill="#1b1b1b"/>
+      <circle cx="651" cy="427.5" r="1.7" fill="#1b1b1b"/>
+      <!-- ⑩ closet bend hub -->
+      <rect x="606" y="453" width="7" height="18" rx="1.5" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.1"/>
+      <!-- ⑪ vent tie-in santee on the riser (≈44" AFF) -->
+      <rect x="436.5" y="333" width="19" height="10" rx="2" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.2"/>
+      <!-- ⑰ reducer bushing on the vanity drop -->
+      <rect x="488" y="390" width="16" height="8" rx="1.5" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.1"/>
+      <!-- ⑳ vent takeoff santee on the trap arm -->
+      <rect x="490" y="363" width="12" height="8" rx="1.5" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.1"/>
+
+      <!-- offset note -->
+      <text x="352" y="477" fill="#5b5446" font-size="8.5">2× 45° offset:</text>
+      <text x="352" y="489" fill="#5b5446" font-size="8.5">all below the floor,</text>
+      <text x="352" y="501" fill="#5b5446" font-size="8.5">no bends upstairs</text>
+
+      <!-- ===== LINE KEY ===== -->
+      <rect x="836" y="58" width="272" height="108" fill="#efe9d8" stroke="#ccc3ab" stroke-width="1"/>
+      <text x="850" y="76" fill="#2a2925" font-size="9" font-weight="bold">LINE KEY</text>
+      <line x1="848" y1="92" x2="892" y2="92" stroke="#1b1b1b" stroke-width="11"/>
+      <line x1="848" y1="92" x2="892" y2="92" stroke="#ddd5bf" stroke-width="7.5"/>
+      <text x="900" y="96" fill="#5b5446" font-size="9">wet drain — carries water</text>
+      <line x1="848" y1="112" x2="892" y2="112" stroke="#1b1b1b" stroke-width="11"/>
+      <line x1="848" y1="112" x2="892" y2="112" stroke="#fdfaf1" stroke-width="7.5"/>
+      <line x1="848" y1="112" x2="892" y2="112" stroke="#1b1b1b" stroke-width="1.3" stroke-dasharray="6,4"/>
+      <text x="900" y="116" fill="#5b5446" font-size="9">dry vent — air only</text>
+      <line x1="848" y1="132" x2="892" y2="132" stroke="#1b1b1b" stroke-width="7"/>
+      <line x1="848" y1="132" x2="892" y2="132" stroke="#fdfaf1" stroke-width="4"/>
+      <line x1="848" y1="132" x2="892" y2="132" stroke="#1b1b1b" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="900" y="136" fill="#5b5446" font-size="9">1½" fixture vent</text>
+      <line x1="848" y1="152" x2="892" y2="152" stroke="#1b1b1b" stroke-width="8"/>
+      <line x1="848" y1="152" x2="892" y2="152" stroke="#ddd5bf" stroke-width="5"/>
+      <rect x="864" y="145" width="12" height="14" rx="2" fill="#b7ad8f" stroke="#1b1b1b" stroke-width="1.1"/>
+      <text x="900" y="156" fill="#5b5446" font-size="9">shaded body = fitting you buy</text>
+
+      <!-- ===== DIMS ===== -->
+      <g stroke="#555" stroke-width="0.7">
+        <line x1="1040" y1="430" x2="1040" y2="692"/>
+        <line x1="1034" y1="430" x2="1046" y2="430"/><line x1="1034" y1="692" x2="1046" y2="692"/>
+        <line x1="340" y1="338" x2="340" y2="430"/>
+        <line x1="336" y1="338" x2="344" y2="338"/><line x1="336" y1="430" x2="344" y2="430"/>
+      </g>
+      <line x1="346" y1="338" x2="430" y2="338" stroke="#555" stroke-width="0.5" stroke-dasharray="1,3"/>
+      <text x="1032" y="565" fill="#555" font-size="9.5" text-anchor="middle" transform="rotate(-90,1032,565)">≈101" floor-to-floor (measured rough)</text>
+      <text x="332" y="384" fill="#555" font-size="8.5" text-anchor="middle" transform="rotate(-90,332,384)">≈44" AFF</text>
+
+      <!-- ===== BUBBLES (Bill of Materials items) ===== -->
+      <circle cx="572" cy="644" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="572" y="647.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">1</text>
+      <line x1="581" y1="646" x2="625" y2="650" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="600" cy="630" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="600" y="633.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">2</text>
+      <line x1="609" y1="629" x2="626" y2="628" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="692" cy="586" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="692" y="589.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">3</text>
+      <line x1="683" y1="590" x2="672" y2="595" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="550" cy="582" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="550" y="585.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">30</text>
+      <line x1="559" y1="578" x2="568" y2="574" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="504" cy="594" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="504" y="597.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">5</text>
+      <line x1="508" y1="586" x2="514" y2="575" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="514" cy="544" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="514" y="547.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">6</text>
+      <line x1="522" y1="540" x2="558" y2="528" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="612" cy="504" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="612" y="507.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">7</text>
+      <line x1="614" y1="495" x2="622" y2="482" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="550" cy="470" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="550" y="473.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">8</text>
+      <line x1="558" y1="467" x2="567" y2="464" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="678" cy="410" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="678" y="413.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">9</text>
+      <line x1="671" y1="415" x2="656" y2="425" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="666" cy="462" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="666" y="465.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">10</text>
+      <line x1="657" y1="460" x2="640" y2="456" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="418" cy="322" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="418" y="325.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">11</text>
+      <line x1="425" y1="327" x2="438" y2="334" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="490" cy="178" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="490" y="181.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">12</text>
+      <line x1="481" y1="182" x2="461" y2="200" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="738" cy="466" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="738" y="469.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">13</text>
+      <line x1="730" y1="461" x2="712" y2="450" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="420" cy="572" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="420" y="575.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">16</text>
+      <line x1="420" y1="581" x2="423" y2="590" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="518" cy="400" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="518" y="403.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">17</text>
+      <line x1="510" y1="398" x2="504" y2="395" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="444" cy="402" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="444" y="405.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">19</text>
+      <line x1="452" y1="398" x2="472" y2="386" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="520" cy="360" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="520" y="363.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">20</text>
+      <line x1="512" y1="362" x2="502" y2="365" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="536" cy="414" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="536" y="417.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">29</text>
+      <line x1="533" y1="423" x2="528" y2="437" stroke="#8f5410" stroke-width="0.8"/>
+
+      <!-- title block -->
+      <text x="150" y="760" fill="#2a2925" font-size="14" font-weight="bold" letter-spacing="1">SECTION A — STACK DETAIL · FITTING BY FITTING</text>
+      <line x1="150" y1="766" x2="600" y2="766" stroke="#2a2925" stroke-width="1"/>
+      <text x="150" y="780" fill="#5b5446" font-size="10">looking north · west ← → east · numbered bubbles = Bill of Materials items · schematic, not to scale</text>
+    </svg>
+    <div class="sheet-cap">Section A — filled pipe = wet stack, bottom-up from the outlet (kitchen ⑤ → vanity ⑥ → shower ⑦ → toilet ⑧); open pipe w/ dashed core = dry vent, offset 2× 45° below the floor then dead straight behind the vanity, out the roof · shaded bodies = fittings · base jog ㉚: outlet is plumb under the flange, 2× 45° walk the stack N to the wall</div>
+  </div>
+  <div class="bubblekey">
+    <h4>Bubble key — Section A (full item # in Bill of Materials below)</h4>
+    <ul>
+      <li><span class="num">1</span> Flexible coupling → existing sewer outlet</li>
+      <li><span class="num">2</span> Combo wye + ⅛ bend, base of stack</li>
+      <li><span class="num">3</span> Cleanout adapter + plug</li>
+      <li><span class="num">5</span> Sanitary tee — kitchen branch entry</li>
+      <li><span class="num">6</span> Sanitary tee — vanity branch entry</li>
+      <li><span class="num">7</span> Sanitary tee — shower branch entry</li>
+      <li><span class="num">8</span> Sanitary tee — toilet branch entry</li>
+      <li><span class="num">9</span> Closet flange — toilet</li>
+      <li><span class="num">10</span> Closet bend (90°) — toilet</li>
+      <li><span class="num">11</span> Sanitary tee, inverted — vanity vent tie-in</li>
+      <li><span class="num">12</span> Roof flashing boot — vent exit</li>
+      <li><span class="num">13</span> P-trap w/ union — shower</li>
+      <li><span class="num">16</span> Wye + cleanout — start of kitchen run</li>
+      <li><span class="num">17</span> Reducing bushing 2"×1½" — vanity/kitchen</li>
+      <li><span class="num">19</span> Trap adapter + P-trap — vanity</li>
+      <li><span class="num">20</span> Sanitary tee — vanity vent takeoff</li>
+      <li><span class="num">29</span> 45° elbow + offset nipple — window jog, below floor</li>
+      <li><span class="num">30</span> 45° elbow ×2 + nipple — base jog, outlet → wall</li>
+    </ul>
+  </div>
+
+  <!-- ══ NEW · PLAN B — ROUGH-IN FLOOR PLAN (fitting positions) ════ -->
+  <h2>Plan B — Rough-In Floor Plan · Fitting Positions &amp; Runs</h2>
+  <p>Same numbered pieces placed on the <strong>real geometry</strong> (interior clear 106" E–W · dividing wall 72" off the N face · stack centered at <strong>53" from the W interior face</strong>). Dashed runs are hung below the joists in the basement, all sloping ¼"/ft to the stack. The <strong>vent</strong> (dashed, same as the drains) jogs west <strong>entirely below the floor</strong> — right at the top of the stack, before it ever crosses up into the bathroom — landing behind the vanity. From there it's a straight shot up through the floor, the wall, and the roof, to the <strong>left of the window</strong>, with zero bends upstairs. See Section A for the fitting-by-fitting version.</p>
+  <div class="sheet">
+    <svg viewBox="0 0 1120 700" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New',monospace">
+      <defs>
+        <pattern id="hatchB" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#9a917b" stroke-width="1"/>
+        </pattern>
+      </defs>
+
+      <!-- walls: N + W + E (plan cut, N up) -->
+      <rect x="110" y="60" width="484" height="30" fill="url(#hatchB)" stroke="#4a463f" stroke-width="1.2"/>
+      <rect x="110" y="60" width="30" height="540" fill="url(#hatchB)" stroke="#4a463f" stroke-width="1.2"/>
+      <rect x="564" y="60" width="30" height="540" fill="url(#hatchB)" stroke="#4a463f" stroke-width="1.2"/>
+      <!-- window over toilet (in N wall) -->
+      <rect x="296" y="64" width="136" height="22" fill="#f5f1e6" stroke="#4a463f" stroke-width="1"/>
+      <text x="444" y="57" fill="#5b5446" font-size="8.5">WINDOW ABOVE · 34½"</text>
+
+      <!-- stack at the wall · outlet 12" S, plumb under the flange -->
+      <circle cx="352" cy="138" r="10" fill="#c0392b" fill-opacity="0.35" stroke="#c0392b" stroke-width="2.2"/>
+      <circle cx="352" cy="138" r="3.5" fill="#c0392b"/>
+      <text x="140" y="46" fill="#c0392b" font-size="10" font-weight="bold">3" STACK at wall (53" from W) · OUTLET plumb under flange, 12" S — jog ㉚</text>
+      <line x1="330" y1="50" x2="349" y2="68" stroke="#c0392b" stroke-width="0.8"/>
+
+      <!-- dividing wall @ 72" w/ 25½" door (E jamb 62" from E int) -->
+      <rect x="140" y="378" width="74" height="14" fill="url(#hatchB)" stroke="#4a463f" stroke-width="1.2"/>
+      <rect x="316" y="378" width="248" height="14" fill="url(#hatchB)" stroke="#4a463f" stroke-width="1.2"/>
+      <line x1="316" y1="378" x2="316" y2="276" stroke="#8f5410" stroke-width="1.4"/>
+      <path d="M214 378 A102 102 0 0 1 316 276" fill="none" stroke="#8f5410" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <text x="228" y="372" fill="#8f5410" font-size="8.5">BATH DOOR 25½"</text>
+      <!-- wet chase -->
+      <rect x="386" y="374" width="90" height="22" fill="#e3b341" fill-opacity="0.25" stroke="#8f5410" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="480" y="372" fill="#8f5410" font-size="8.5">2×6 WET CHASE</text>
+
+      <!-- closet -->
+      <rect x="140" y="90" width="80" height="288" fill="none" stroke="#4a463f" stroke-width="1" stroke-dasharray="5,4"/>
+      <text x="180" y="240" fill="#5b5446" font-size="8.5" text-anchor="middle" transform="rotate(-90,180,240)">CLOSET 20"D (full W wall)</text>
+
+      <!-- vanity -->
+      <rect x="220" y="90" width="72" height="84" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+      <ellipse cx="256" cy="132" rx="26" ry="15" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+      <text x="256" y="188" fill="#1b1b1b" font-size="10" text-anchor="middle">VANITY 18×21</text>
+      <circle cx="256" cy="150" r="3" fill="#1b1b1b"/>
+      <circle cx="230" cy="204" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="230" y="207.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">19</text>
+      <line x1="238" y1="198" x2="252" y2="156" stroke="#8f5410" stroke-width="0.8"/>
+
+      <!-- toilet -->
+      <rect x="330" y="94" width="44" height="16" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+      <ellipse cx="352" cy="150" rx="19" ry="26" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+      <circle cx="352" cy="138" r="3" fill="#1b1b1b"/>
+      <text x="352" y="200" fill="#1b1b1b" font-size="10" text-anchor="middle">TOILET</text>
+      <text x="352" y="212" fill="#5b5446" font-size="8">flange 12" off wall</text>
+      <circle cx="312" cy="228" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="312" y="231.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">9</text>
+      <line x1="318" y1="220" x2="348" y2="144" stroke="#8f5410" stroke-width="0.8"/>
+
+      <!-- shower -->
+      <rect x="420" y="90" width="144" height="240" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+      <rect x="426" y="96" width="132" height="228" fill="none" stroke="#1b1b1b" stroke-width="0.7"/>
+      <text x="492" y="310" fill="#1b1b1b" font-size="10" text-anchor="middle">SHOWER 36×60</text>
+      <text x="492" y="322" fill="#5b5446" font-size="8" text-anchor="middle">valve on E wall</text>
+      <circle cx="492" cy="210" r="8" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+      <circle cx="492" cy="210" r="2.5" fill="#1b1b1b"/>
+      <circle cx="530" cy="244" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="530" y="247.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">13</text>
+      <line x1="524" y1="238" x2="497" y2="216" stroke="#8f5410" stroke-width="0.8"/>
+
+      <!-- kitchen (Phase 2 cabinet-stair run, S face of dividing wall) -->
+      <rect x="300" y="392" width="264" height="94" fill="none" stroke="#1b1b1b" stroke-width="1.3"/>
+      <rect x="304" y="392" width="80" height="94" fill="none" stroke="#1b1b1b" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <text x="344" y="444" fill="#5b5446" font-size="8.5" text-anchor="middle">STOVE 20×23½</text>
+      <rect x="386" y="410" width="80" height="64" rx="6" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+      <text x="426" y="446" fill="#1b1b1b" font-size="9" text-anchor="middle">SINK 20×16</text>
+      <text x="432" y="502" fill="#1b1b1b" font-size="9.5">PHASE 2 KITCHEN RUN (cabinet-stairs)</text>
+      <circle cx="426" cy="385" r="3" fill="#1b1b1b"/>
+      <circle cx="500" cy="530" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="500" y="533.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">22</text>
+      <text x="514" y="533" fill="#5b5446" font-size="8.5">AAV under sink (alt: dry vent thru roof)</text>
+      <line x1="494" y1="524" x2="452" y2="470" stroke="#8f5410" stroke-width="0.8"/>
+
+      <!-- ===== basement runs (dashed = hung below joists) ===== -->
+      <!-- toilet 3" -->
+      <line x1="352" y1="138" x2="352" y2="90" stroke="#1b1b1b" stroke-width="4" stroke-dasharray="2,3"/>
+      <text x="358" y="122" fill="#1b1b1b" font-size="8.5">3"</text>
+      <!-- shower 2" -->
+      <path d="M492 210 V120 L380 94" fill="none" stroke="#1b1b1b" stroke-width="2.6" stroke-dasharray="7,4"/>
+      <text x="500" y="150" fill="#1b1b1b" font-size="8.5">2" · 35" run · ¼"/ft</text>
+      <circle cx="492" cy="124" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="492" y="127.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">15</text>
+      <!-- vanity 1½→2" -->
+      <path d="M256 150 V112 L332 90" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-dasharray="7,4"/>
+      <text x="188" y="106" fill="#1b1b1b" font-size="8.5">1½"→2" · 24" run</text>
+      <circle cx="256" cy="112" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="256" y="115.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">17</text>
+      <!-- kitchen 2" -->
+      <path d="M426 385 H378 V95" fill="none" stroke="#1b1b1b" stroke-width="2.6" stroke-dasharray="7,4"/>
+      <text x="392" y="300" fill="#1b1b1b" font-size="8.5" text-anchor="middle" transform="rotate(-90,392,300)">2" · ~92" run · ¼"/ft ≈ 2" fall</text>
+      <circle cx="452" cy="392" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="452" y="395.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">16</text>
+      <circle cx="360" cy="402" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="360" y="405.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">14</text>
+      <line x1="366" y1="396" x2="376" y2="387" stroke="#8f5410" stroke-width="0.8"/>
+      <!-- vent: rises near the stack, jogs west BELOW the window, up behind the vanity — left of the window -->
+      <path d="M352 75 V100 H256 V75" fill="none" stroke="#1b1b1b" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <circle cx="256" cy="75" r="9" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-dasharray="2,2"/>
+      <text x="280" y="80" fill="#5b5446" font-size="7.5">VENT ↑</text>
+      <circle cx="400" cy="108" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="400" y="111.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">11</text>
+      <line x1="391" y1="104" x2="361" y2="100" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="300" cy="116" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="300" y="119.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">20</text>
+      <line x1="291" y1="122" x2="263" y2="140" stroke="#8f5410" stroke-width="0.8"/>
+      <circle cx="330" cy="116" r="9" fill="#fff" stroke="#8f5410" stroke-width="1.6"/><text x="330" y="119.5" fill="#8f5410" font-size="10" font-weight="bold" text-anchor="middle">30</text>
+      <line x1="336" y1="110" x2="348" y2="102" stroke="#8f5410" stroke-width="0.8"/>
+      <text x="140" y="57" fill="#5b5446" font-size="8">VENT ⑪ — jogs below floor, straight up behind vanity</text>
+
+      <!-- ===== dimensions ===== -->
+      <g stroke="#555" stroke-width="0.7">
+        <line x1="140" y1="632" x2="564" y2="632"/><line x1="140" y1="626" x2="140" y2="638"/><line x1="564" y1="626" x2="564" y2="638"/>
+        <line x1="140" y1="36" x2="352" y2="36"/><line x1="140" y1="30" x2="140" y2="42"/><line x1="352" y1="30" x2="352" y2="42"/>
+        <line x1="620" y1="90" x2="620" y2="378"/><line x1="614" y1="90" x2="626" y2="90"/><line x1="614" y1="378" x2="626" y2="378"/>
+      </g>
+      <text x="352" y="650" fill="#555" font-size="9.5" text-anchor="middle">106" INTERIOR CLEAR (E–W)</text>
+      <text x="246" y="32" fill="#555" font-size="9">53"</text>
+      <text x="632" y="238" fill="#555" font-size="9" transform="rotate(90,632,238)">72" N face → dividing wall</text>
+
+      <!-- title block -->
+      <text x="680" y="560" fill="#2a2925" font-size="14" font-weight="bold" letter-spacing="1">PLAN B — ROUGH-IN PLAN</text>
+      <line x1="680" y1="566" x2="1040" y2="566" stroke="#2a2925" stroke-width="1"/>
+      <text x="680" y="580" fill="#5b5446" font-size="10">N up · dashed = hung below joists (basement)</text>
+      <text x="680" y="594" fill="#5b5446" font-size="10">bubbles = Bill of Materials items · to scale 4px = 1"</text>
+      <text x="680" y="608" fill="#5b5446" font-size="10">stack ①–⑧ rises at the wall · red outlet plumb under flange, jog ㉚ — see Section A</text>
+    </svg>
+    <div class="sheet-cap">Plan B — fitting positions on the measured geometry; all four fixture runs converge on the stack at the N-wall sewer outlet</div>
+  </div>
+  <div class="bubblekey">
+    <h4>Bubble key — Plan B (full item # in Bill of Materials below)</h4>
+    <ul>
+      <li><span class="num">9</span> Closet flange — toilet</li>
+      <li><span class="num">11</span> Sanitary tee, inverted — vanity vent tie-in</li>
+      <li><span class="num">13</span> P-trap w/ union — shower</li>
+      <li><span class="num">14</span> Long-sweep 90° elbow (2") — kitchen turn</li>
+      <li><span class="num">15</span> 45° elbow (2") — shower run alignment</li>
+      <li><span class="num">16</span> Wye + cleanout — start of kitchen run</li>
+      <li><span class="num">17</span> Reducing bushing 2"×1½" — vanity run</li>
+      <li><span class="num">19</span> Trap adapter + P-trap — vanity</li>
+      <li><span class="num">20</span> Sanitary tee — vanity vent takeoff</li>
+      <li><span class="num">22</span> Air admittance valve — kitchen sink vent</li>
+      <li><span class="num">30</span> 45° elbow ×2 + nipple — base jog under the toilet</li>
+    </ul>
+  </div>
+
+  <!-- ══ NEW · BILL OF MATERIALS ═══════════════════════════════════ -->
+  <h2>Bill of Materials — PVC Schedule 40 DWV · Exact Pieces</h2>
+  <p>Everything below is standard <strong>PVC-DWV Schedule 40</strong>, solvent-weld (purple primer + PVC cement). Item numbers match the bubbles in Section A and Plan B. Each row now shows the <strong>product photo</strong> and links to the <strong>matching product at menards.com</strong> — click either for the full page with current price and in-store aisle location. Verify size/hub configuration against the "Size" column before adding to cart; where a NIBCO item is out of stock, the equivalent Charlotte Pipe fitting in the same aisle is interchangeable. Note: items 4 &amp; 10 (3" long-sweep 90s) and 15 &amp; 21's 45° elbow (different sizes) legitimately share a photo across rows — they're the same or closely related product listed under one Menards image, not a lookup error.</p>
+  <table>
+    <thead><tr><th>#</th><th>Photo</th><th>Piece</th><th>Size</th><th>Qty</th><th>Where it goes</th><th>Buy at Menards</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/flexible-fittings/fernco-3-ci-pvc-coupling/1056-33/p-1444430429667.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/FERNC001/ProductXLarge/1056-33_UPDATE.jpg" alt="item 1 photo" loading="lazy"></a></td><td>Flexible (banded) coupling — e.g. Fernco</td><td>3"</td><td>1</td><td>Joins new 3" PVC to the <strong>existing vertical PVC outlet stub</strong> (confirmed PVC per site photo — a glued PVC coupling also works; banded stays serviceable)</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/flexible-fittings/fernco-3-ci-pvc-coupling/1056-33/p-1444430429667.htm" target="_blank">Fernco 3" coupling ↗</a></td></tr>
+      <tr><td>2</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-dwv-pvc-long-turn-wye/k15730c/p-1444449193626-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4812-LR.jpg" alt="item 2 photo" loading="lazy"></a></td><td>Combo wye + ⅛ bend</td><td>3"</td><td>1</td><td>Base of stack — cleanout access pointing up at 45°</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-dwv-pvc-long-turn-wye/k15730c/p-1444449193626-c-8571.htm" target="_blank">NIBCO 3" long-turn wye ↗</a></td></tr>
+      <tr><td>3</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-x-fip-dwv-pvc-adapter/k02495c/p-1444449193163-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4803.jpg" alt="item 3 photo" loading="lazy"></a><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-mip-pvc-cleanout-plug-dwv/k17735h/p-1444449190750-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4818.jpg" alt="item 3 photo" loading="lazy"></a></td><td>Cleanout adapter + threaded plug</td><td>3"</td><td>1 + 1</td><td>Screws into the combo branch — base-of-stack cleanout</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-x-fip-dwv-pvc-adapter/k02495c/p-1444449193163-c-8571.htm" target="_blank">3" FIP adapter ↗</a> · <a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-mip-pvc-cleanout-plug-dwv/k17735h/p-1444449190750-c-8571.htm" target="_blank">3" plug ↗</a></td></tr>
+      <tr><td>4</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-long-turn-90-degree-elbow/k05715h/p-1444449182083-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4807-LT.jpg" alt="item 4 photo" loading="lazy"></a></td><td>Long-sweep 90° elbow</td><td>3"</td><td>1</td><td><strong>Spare / optional</strong> — the outlet stub is vertical &amp; plumb under the flange (site photo), so the base needs no 90; keep one on hand in case the invert surprises you</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-long-turn-90-degree-elbow/k05715h/p-1444449182083-c-8571.htm" target="_blank">NIBCO 3" long-turn 90 ↗</a></td></tr>
+      <tr><td>5</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-pvc-sanitary-tee-dwv/k09880c/p-1444449200934-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4811_3x3x2.jpg" alt="item 5 photo" loading="lazy"></a></td><td>Sanitary tee</td><td>3"×3"×2"</td><td>1</td><td><strong>Kitchen</strong> branch entry — lowest on the stack (longest run needs the most fall)</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-pvc-sanitary-tee-dwv/k09880c/p-1444449200934-c-8571.htm" target="_blank">NIBCO 3×3×2 santee ↗</a></td></tr>
+      <tr><td>6</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-pvc-sanitary-tee-dwv/k09880c/p-1444449200934-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4811_3x3x2.jpg" alt="item 6 photo" loading="lazy"></a></td><td>Sanitary tee</td><td>3"×3"×2"</td><td>1</td><td><strong>Vanity</strong> branch entry — from the west</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-pvc-sanitary-tee-dwv/k09880c/p-1444449200934-c-8571.htm" target="_blank">NIBCO 3×3×2 santee ↗</a></td></tr>
+      <tr><td>7</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-pvc-sanitary-tee-dwv/k09880c/p-1444449200934-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4811_3x3x2.jpg" alt="item 7 photo" loading="lazy"></a></td><td>Sanitary tee</td><td>3"×3"×2"</td><td>1</td><td><strong>Shower</strong> branch entry — from the east</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-pvc-sanitary-tee-dwv/k09880c/p-1444449200934-c-8571.htm" target="_blank">NIBCO 3×3×2 santee ↗</a></td></tr>
+      <tr><td>8</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-sanitary-tee/k09870c/p-1444449199654-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4811_3.jpg" alt="item 8 photo" loading="lazy"></a></td><td>Sanitary tee</td><td>3"×3"×3"</td><td>1</td><td><strong>Toilet</strong> closet-bend entry, just below the joists</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-sanitary-tee/k09870c/p-1444449199654-c-8571.htm" target="_blank">NIBCO 3" santee ↗</a></td></tr>
+      <tr><td>9</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/toilet-installation/sioux-chief-4-x-3-pvc-toilet-flange/886-ppk/p-1444442706147-c-9418.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/SIOUX013/ProductXLarge/886-P_3.jpg" alt="item 9 photo" loading="lazy"></a></td><td>Closet flange (PVC)</td><td>4"×3"</td><td>1</td><td>Toilet — top flush with the <em>finished</em> floor, 12" from the finished N wall</td><td><a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/toilet-installation/sioux-chief-4-x-3-pvc-toilet-flange/886-ppk/p-1444442706147-c-9418.htm" target="_blank">Sioux Chief 4×3 flange ↗</a></td></tr>
+      <tr><td>10</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-long-turn-90-degree-elbow/k05715h/p-1444449182083-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4807-LT.jpg" alt="item 10 photo" loading="lazy"></a></td><td>Closet bend (long-sweep 90°)</td><td>3"</td><td>1</td><td>Under the flange, turns north into santee ⑧</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-long-turn-90-degree-elbow/k05715h/p-1444449182083-c-8571.htm" target="_blank">NIBCO 3" long-turn 90 ↗</a></td></tr>
+      <tr><td>11</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-sanitary-tee/k09885h/p-1444449190489-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4811_3x3x112.jpg" alt="item 11 photo" loading="lazy"></a></td><td>Sanitary tee, inverted (vent tie-in)</td><td>3"×3"×1½"</td><td>1</td><td>On the straight vertical run behind the vanity, ≈42" AFF — vanity vent reconnects here, above the flood rim</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-sanitary-tee/k09885h/p-1444449190489-c-8571.htm" target="_blank">NIBCO 3×3×1½ santee ↗</a></td></tr>
+      <tr><td>12</td><td class="photocell"><a href="https://www.menards.com/main/building-materials/roofing/roof-flashing/proboot-pipe-flashing/59008/p-1518593427772-c-5810.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/QUARR001/ProductXLarge/Standard_Mill_3inch.jpg" alt="item 12 photo" loading="lazy"></a></td><td>Roof flashing boot</td><td>3"</td><td>1</td><td>Where the stack vent exits the shed roof — vent terminates 12"+ above</td><td><a href="https://www.menards.com/main/building-materials/roofing/roof-flashing/proboot-pipe-flashing/59008/p-1518593427772-c-5810.htm" target="_blank">ProBoot frost-proof 3" ↗</a></td></tr>
+      <tr><td>13</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-with-union-joint-pvc-p-trap-dwv/k00615c/p-1444449195908-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4895.jpg" alt="item 13 photo" loading="lazy"></a></td><td>P-trap, solvent-weld (with union)</td><td>2"</td><td>1</td><td>Shower — directly under the pan drain, accessible from the basement</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-with-union-joint-pvc-p-trap-dwv/k00615c/p-1444449195908-c-8571.htm" target="_blank">NIBCO 2" P-trap w/ union ↗</a></td></tr>
+      <tr><td>14</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-long-turn-90-degree-elbow/k05705h/p-1444449206110-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4807-LT.jpg" alt="item 14 photo" loading="lazy"></a></td><td>Long-sweep 90° elbow</td><td>2"</td><td>4</td><td>Shower drop, kitchen drop, kitchen turn W→N, + 1 spare</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-long-turn-90-degree-elbow/k05705h/p-1444449206110-c-8571.htm" target="_blank">NIBCO 2" long-turn 90 ↗</a></td></tr>
+      <tr><td>15</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-45-degree-elbow/k04260c/p-1444449201541-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4806.jpg" alt="item 15 photo" loading="lazy"></a></td><td>45° elbow</td><td>2"</td><td>2</td><td>Alignment on the shower &amp; kitchen hung runs</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-45-degree-elbow/k04260c/p-1444449201541-c-8571.htm" target="_blank">NIBCO 2" 45° ↗</a></td></tr>
+      <tr><td>16</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-45-degree-wye/k09025c/p-1444449203878-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/6892652_Main.jpg" alt="item 16 photo" loading="lazy"></a></td><td>Wye + cleanout adapter + plug</td><td>2"</td><td>1 set</td><td>Start of the long kitchen run (cleanout at the change of direction)</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-45-degree-wye/k09025c/p-1444449203878-c-8571.htm" target="_blank">NIBCO 2" wye ↗</a></td></tr>
+      <tr><td>17</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-spigot-x-hub-dwv-pvc-flush-bushing/k01530h/p-1444449194736-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4801-2-F_2x112.jpg" alt="item 17 photo" loading="lazy"></a></td><td>Reducing bushing/coupling</td><td>2"×1½"</td><td>2</td><td>Steps the vanity &amp; kitchen 1½" traps up to their 2" drops</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-spigot-x-hub-dwv-pvc-flush-bushing/k01530h/p-1444449194736-c-8571.htm" target="_blank">NIBCO 2×1½ flush bushing ↗</a></td></tr>
+      <tr><td>18</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/cellular-core-dwv-schedule-40-pvc-pipe/pvc043000600hc/p-1444426392852-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/CHARL008/ProductXLarge/PVC043000600HC_Master.jpg" alt="item 18 photo" loading="lazy"></a><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/cellular-core-dwv-pvc-pipe/pvc042000600/p-1444426390609-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/CHARL008/ProductXLarge/PVC042000600_Master.jpg" alt="item 18 photo" loading="lazy"></a><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/cellular-core-dwv-pvc-pipe/pvc041120600rs/p-1444426395460-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/CHARL008/ProductXLarge/PVC041120600RS_Master.jpg" alt="item 18 photo" loading="lazy"></a></td><td>Pipe — 10' sticks</td><td>3" / 2" / 1½"</td><td>3 / 3 / 2</td><td>Stack + vent ≈20 ft of 3" · branches ≈20 ft of 2" · trap arms/vents ≈15 ft of 1½"</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/cellular-core-dwv-schedule-40-pvc-pipe/pvc043000600hc/p-1444426392852-c-8571.htm" target="_blank">3"×10' ↗</a> · <a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/cellular-core-dwv-pvc-pipe/pvc042000600/p-1444426390609-c-8571.htm" target="_blank">2"×10' ↗</a> · <a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/cellular-core-dwv-pvc-pipe/pvc041120600rs/p-1444426395460-c-8571.htm" target="_blank">1½"×10' ↗</a></td></tr>
+      <tr><td>19</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-x-slip-dwv-pvc-trap-adapter/k01805h/p-1444449184209-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4801-7.jpg" alt="item 19 photo" loading="lazy"></a><a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/p-traps-drain-parts/plumb-pak-reg-1-1-2-or-1-1-4-plastic-p-trap-tubing/pp940w/p-1444450905466-c-9416.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/PLUMB001/ProductXLarge/PP941W.jpg" alt="item 19 photo" loading="lazy"></a></td><td>Trap adapter + tubular P-trap</td><td>1½"</td><td>2 ea</td><td>Vanity &amp; kitchen sink — trap accessible inside the cabinet</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-x-slip-dwv-pvc-trap-adapter/k01805h/p-1444449184209-c-8571.htm" target="_blank">1½" trap adapter ↗</a> · <a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/p-traps-drain-parts/plumb-pak-reg-1-1-2-or-1-1-4-plastic-p-trap-tubing/pp940w/p-1444450905466-c-9416.htm" target="_blank">tubular P-trap ↗</a></td></tr>
+      <tr><td>20</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-sanitary-tee/k09805h/p-1444449203496-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4811.jpg" alt="item 20 photo" loading="lazy"></a></td><td>Sanitary tee (vent takeoff)</td><td>1½"</td><td>2</td><td>In the trap arm at the vanity (N wall) and kitchen sink (wet chase)</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-sanitary-tee/k09805h/p-1444449203496-c-8571.htm" target="_blank">NIBCO 1½" santee ↗</a></td></tr>
+      <tr><td>21</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-90-degree-pvc-vent-elbow-dwv/k05330h/p-1444449187369-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4807-V.jpg" alt="item 21 photo" loading="lazy"></a><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-45-degree-elbow/k04255c/p-1444449188039-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/High_Res_CMYK_JPG-4806.jpg" alt="item 21 photo" loading="lazy"></a></td><td>Elbows for vent offsets</td><td>1½" 90° / 45°</td><td>4 / 2</td><td>Vanity vent up the N wall + over to tie-in ⑪; kitchen vent in the wet chase</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-90-degree-pvc-vent-elbow-dwv/k05330h/p-1444449187369-c-8571.htm" target="_blank">1½" vent 90 ↗</a> · <a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-dwv-pvc-45-degree-elbow/k04255c/p-1444449188039-c-8571.htm" target="_blank">1½" 45° ↗</a></td></tr>
+      <tr><td>22</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/oatey-reg-sure-vent-air-admittance-valve-160-dfu-branch-24-dfu-stack/39016/p-1444449937563-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/OATEY001/ProductXLarge/6932950_FV_39016.jpg" alt="item 22 photo" loading="lazy"></a></td><td>Air admittance valve + adapter</td><td>1½"</td><td>1</td><td>Kitchen sink vent under the counter (⚠ confirm AAVs allowed locally — alt: dry vent up the dividing wall &amp; thru roof, upsized to 3" at the roof for frost)</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/oatey-reg-sure-vent-air-admittance-valve-160-dfu-branch-24-dfu-stack/39016/p-1444449937563-c-8571.htm" target="_blank">Oatey Sure-Vent AAV ↗</a></td></tr>
+      <tr><td>23</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/toilet-installation/wax-ring-kit-with-bolts/004375-24d/p-1563172111536.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/OATEY001/ProductXLarge/6642598_FV_004375.jpg" alt="item 23 photo" loading="lazy"></a></td><td>Wax ring + closet bolts</td><td>—</td><td>1 set</td><td>Sets the toilet on flange ⑨</td><td><a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/toilet-installation/wax-ring-kit-with-bolts/004375-24d/p-1563172111536.htm" target="_blank">Harvey wax ring kit w/ bolts ↗</a></td></tr>
+      <tr><td>24</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/pipe-cements-cleaners-primers/oatey-reg-pvc-clear-cement-and-purple-primer-handy-pack-8-oz/302485/p-1444449934374-c-8530.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/OATEY001/ProductXLarge/8ozRegPVCHandyPackFront.jpg" alt="item 24 photo" loading="lazy"></a></td><td>Purple primer + PVC cement</td><td>8 oz ea</td><td>1 ea</td><td>Every solvent joint</td><td><a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/pipe-cements-cleaners-primers/oatey-reg-pvc-clear-cement-and-purple-primer-handy-pack-8-oz/302485/p-1444449934374-c-8530.htm" target="_blank">Oatey handy pack 8 oz ↗</a></td></tr>
+      <tr><td>25</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/hose-clamps-pipe-support/sioux-chief-schedule-40-dwv-j-hook-pipe-hanger/553-8wpk2/p-1444442699766-c-9424.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/SIOUX013/ProductXLarge/C5537W.jpg" alt="item 25 photo" loading="lazy"></a></td><td>Pipe hangers (J-hooks/straps)</td><td>3" ×8 · 2" ×12</td><td>20</td><td>Hung runs below the joists — support 3" every 4 ft, 2" every 4 ft, at each fitting</td><td><a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/hose-clamps-pipe-support/sioux-chief-schedule-40-dwv-j-hook-pipe-hanger/553-8wpk2/p-1444442699766-c-9424.htm" target="_blank">3" J-hooks ↗</a> · <a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/hose-clamps-pipe-support/sioux-chief-schedule-40-dwv-j-hook-pipe-hanger/553-7wpk2/p-1444442697021-c-9424.htm" target="_blank">2" J-hooks ↗</a></td></tr>
+      <tr><td>26</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/hose-clamps-pipe-support/3-pipe-riser-clamp/t0749/p-1642874345292858-c-9424.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/TOOLS001/ProductXLarge/6854572_Master.jpg" alt="item 26 photo" loading="lazy"></a></td><td>Riser clamps</td><td>3"</td><td>2</td><td>Stack — at the basement ceiling and mid-height</td><td><a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/hose-clamps-pipe-support/3-pipe-riser-clamp/t0749/p-1642874345292858-c-9424.htm" target="_blank">3" riser clamp ↗</a></td></tr>
+      <tr><td>27</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/oatey-reg-knock-out-test-cap/39102/p-1444449929462-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/OATEY001/ProductXLarge/6893211_FV_39102.jpg" alt="item 27 photo" loading="lazy"></a><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/sioux-chief-reg-hardhat-trade-pvc-test-cap-dwv/880-03ppk/p-1484292077525-c-8571.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/SIOUX013/ProductXLarge/HardHat.jpg" alt="item 27 photo" loading="lazy"></a></td><td>Test caps</td><td>3" ×2 · 2" ×3 · 1½" ×2</td><td>7</td><td>DWV air/water test before the inspection &amp; before closing anything</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/oatey-reg-knock-out-test-cap/39102/p-1444449929462-c-8571.htm" target="_blank">Oatey 3" knock-out cap ↗</a> · <a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/sioux-chief-reg-hardhat-trade-pvc-test-cap-dwv/880-03ppk/p-1484292077525-c-8571.htm" target="_blank">Sioux Chief HardHat ↗</a></td></tr>
+      <tr><td>28</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/hose-clamps-pipe-support/1-1-2-x-3-self-nailing-pipe-stud-guard/t0216/p-1642874342867355-c-9424.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/TOOLS001/ProductXLarge/6932796_P_.jpg" alt="item 28 photo" loading="lazy"></a><a href="https://www.menards.com/main/paint/caulks-sealants/spray-foam-rubberized-sealant/great-stuff-trade-orange-fireblock-insulating-foam-sealant-12-oz/306179/p-1444435969395.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/Insta001/ProductXLarge/DUPONT_GS_WS_12oz_Cans_FireBlock_SP.jpg" alt="item 28 photo" loading="lazy"></a></td><td>Stud guards (nail plates) + firestop sealant</td><td>—</td><td>~8</td><td>Wherever pipe passes plates/studs in the wet walls; seal floor penetrations</td><td><a href="https://www.menards.com/main/plumbing/plumbing-installation-repair/hose-clamps-pipe-support/1-1-2-x-3-self-nailing-pipe-stud-guard/t0216/p-1642874342867355-c-9424.htm" target="_blank">pipe stud guard ↗</a> · <a href="https://www.menards.com/main/paint/caulks-sealants/spray-foam-rubberized-sealant/great-stuff-trade-orange-fireblock-insulating-foam-sealant-12-oz/306179/p-1444435969395.htm" target="_blank">fireblock foam ↗</a></td></tr>
+      <tr><td>29</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-pvc-45-degree-elbow-dwv/k04265h/p-1444449198998.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/4806_Large.jpg" alt="item 29 photo" loading="lazy"></a></td><td>45° elbow + short offset nipple</td><td>3"</td><td>2 + 1</td><td><strong>The window offset — done entirely in the basement</strong>, right above the toilet santee ⑧ and below the subfloor. Jogs the vent from the toilet's centerline over to behind the vanity before it ever crosses the floor line, so the run from the bathroom floor to the roof is one straight vertical pipe — no fittings, no stud boring, nothing to notch upstairs</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-pvc-45-degree-elbow-dwv/k04265h/p-1444449198998.htm" target="_blank">NIBCO 3" 45° ↗</a></td></tr>
+      <tr><td>30</td><td class="photocell"><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-pvc-45-degree-elbow-dwv/k04265h/p-1444449198998.htm" target="_blank"><img class="partphoto" src="https://cdn.menardc.com/main/items/media/NIBCO001/ProductXLarge/4806_Large.jpg" alt="item 30 photo" loading="lazy"></a></td><td>45° elbow + short offset nipple</td><td>3"</td><td>2 + 1</td><td><strong>The base jog</strong> — the existing outlet stub is plumb under the toilet flange, 12" S of the wall. Right above the cleanout combo ②, two 45s walk the stack north to the wall, so the vertical stack hugs the wall and the closet bend ⑩ gets its 12" of offset up at the joists</td><td><a href="https://www.menards.com/main/plumbing/pipe-fittings/pvc-pipe-fittings/nibco-reg-hub-pvc-45-degree-elbow-dwv/k04265h/p-1444449198998.htm" target="_blank">NIBCO 3" 45° ↗</a></td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2" style="margin-top:16px;">
+    <div class="card good">
+      <h3>✓ Assembly order (bottom-up)</h3>
+      <ul>
+        <li><strong>Measure the outlet invert first</strong> — it sets the height of everything: coupling ① + combo ② + base jog ㉚ must stack up from the stub with ¼"/ft on every run</li>
+        <li>Dry-fit the whole stack ①–⑧ on the floor, mark alignment lines, then glue bottom-up</li>
+        <li>Set santee heights so each branch reaches its fixture drop with ¼"/ft: kitchen ⑤ lowest, then vanity ⑥, shower ⑦, toilet ⑧ tight under the joists</li>
+        <li>Core the subfloor for the closet flange (hold 12" off the <em>finished</em> wall), shower drop, vanity drop, and the wet-chase drop</li>
+        <li>Hang branches with hangers ㉕ as you go — don't let fittings carry pipe weight</li>
+        <li>Cap with test caps ㉗, test, inspect — then close up</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <h3>⚠ Venting logic (why so few vents)</h3>
+      <ul>
+        <li>The bathroom group is <strong>wet-vented</strong> (IRC P3108): the vanity's dry vent ⑳→⑪ vents the vanity, and its 2" drain wet-vents the toilet &amp; shower — legal because all three are one bathroom group on one horizontal branch level</li>
+        <li>Shower trap arm ≈35" &lt; 8'-0" max for 2" — OK; vanity trap arm ≈24" &lt; 6'-0" max for 1½" — OK</li>
+        <li>The kitchen sink is a separate fixture → its own vent: AAV ㉒ (simplest) or a dry vent up the dividing wall</li>
+        <li>Keep the 3" stack vent full-size through the roof — no reductions</li>
+        <li>Santee branches ⑤⑥⑦ are fine on the <em>vertical</em> stack; never use a santee on its back in a horizontal run</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ SCHEDULE ══════════════════════════════════════════════════ -->
+  <h2>Pipe &amp; Trap Schedule</h2>
+  <table>
+    <thead><tr><th>Fixture</th><th>Trap</th><th>Trap arm (max*)</th><th>Branch drain</th><th>Supply</th><th>Vent</th></tr></thead>
+    <tbody>
+      <tr><td>Toilet</td><td>Integral</td><td>12" rough-in</td><td>3" → main</td><td>½" cold</td><td>2" / wet-vented</td></tr>
+      <tr><td>Shower 36×60</td><td>2" P-trap</td><td>2" ≤ 8'</td><td>2" → 3" main</td><td>½" hot + cold</td><td>1½"–2"</td></tr>
+      <tr><td>Vanity sink</td><td>1½" P-trap</td><td>1½" ≤ 6'</td><td>1½" → 2" → main</td><td>½" hot + cold</td><td>1½"</td></tr>
+      <tr><td>Kitchen sink</td><td>1½" P-trap</td><td>1½" ≤ 6'</td><td>2" → main (wet chase)</td><td>½" hot + cold</td><td>1½"</td></tr>
+      <tr><td>Building drain / stack</td><td>—</td><td>—</td><td><strong>3"</strong> hung below joists → outlet</td><td>¾" trunk → ½" branches</td><td>3" through roof</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.72rem;color:#6a8fa8;">*Trap-arm limits per IRC (typical). A licensed plumber must confirm sizing, developed lengths, and the vent method against your adopted code.</p>
+
+  <!-- ══ NOTES ═════════════════════════════════════════════════════ -->
+  <h2>Rough-In Notes</h2>
+  <div class="grid-2">
+    <div class="card good">
+      <h3>✓ Sequence</h3>
+      <ul>
+        <li>Confirm the <strong>outlet height</strong> on the basement wall &amp; keep the hung drain above its invert</li>
+        <li>Hang the 3" building drain below the joists, ¼"/ft to the stack</li>
+        <li>Core / sleeve the floor for each fixture drop &amp; the vent</li>
+        <li>Set closet flange, shower trap, sink stub-outs; add air chambers on supply</li>
+        <li>DWV + supply pressure test &amp; inspect before closing the ceiling</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <h3>⚠ Key Rules</h3>
+      <ul>
+        <li>Slope ¼"/ft (1½"–2½"); 3" may be ⅛"/ft</li>
+        <li>Vent up and out the roof with a proper flashing boot</li>
+        <li>Cleanouts at the stack base &amp; each change of direction</li>
+        <li>Kitchen sink drain + supply share the dividing-wall wet chase</li>
+        <li>Protect drain pipe where it passes joists (no over-notching — use the joist bays / hangers)</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="flag" style="margin-top:14px;">⚠ Planning schematic, not an engineered/stamped plan. Confirm fixture-unit loading, joist penetrations, vent sizing, and the outlet invert with a licensed plumber (permit + inspection) before pipe goes in.</p>
+
+</div>
+
+</body>
+</html>
