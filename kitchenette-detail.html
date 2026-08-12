@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchenette Detail — Tornado Room</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d1b2a; color: #cdd9e5; font-family: 'Courier New', monospace; line-height: 1.7; }
+
+    header {
+      padding: 18px 36px;
+      border-bottom: 1px solid #1e3a5f;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    header h1 { font-size: 1.2rem; color: #79b8ff; letter-spacing: 2px; text-transform: uppercase; }
+    header p  { font-size: 0.75rem; color: #6a8fa8; margin-top: 3px; }
+
+    .site-nav { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .site-nav a {
+      font-size:0.68rem; letter-spacing:0.8px; text-transform:uppercase;
+      padding:7px 12px; border:1px solid #1e3a5f; border-radius:3px;
+      color:#6a8fa8; text-decoration:none; font-family:'Courier New', monospace;
+      transition:border-color .15s, color .15s, background .15s; white-space:nowrap;
+    }
+    .site-nav a:hover { color:#79b8ff; border-color:#79b8ff; background:#111f2e; }
+    .site-nav a.active { color:#79b8ff; border-color:#79b8ff; background:#111f2e; font-weight:bold; cursor:default; pointer-events:none; }
+
+    .page { max-width: 1100px; margin: 0 auto; padding: 30px 24px 60px; }
+
+    h2 {
+      font-size: 0.85rem; color: #79b8ff; text-transform: uppercase;
+      letter-spacing: 2px; margin: 36px 0 14px;
+      border-bottom: 1px solid #1e3a5f; padding-bottom: 6px;
+    }
+    h3 { font-size: 0.85rem; color: #e3b341; margin: 18px 0 8px; }
+
+    p { font-size: 0.82rem; color: #aabbc8; margin-bottom: 10px; }
+    ul, ol { font-size: 0.82rem; color: #aabbc8; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: #cdd9e5; }
+    em { color: #9fb4c4; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    @media (max-width: 760px){ .grid-2,.grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: #111f2e; border: 1px solid #1e3a5f;
+      border-radius: 4px; padding: 18px;
+    }
+    .card.warn  { border-color: #7a4f00; background: #1a1400; }
+    .card.good  { border-color: #1e5f3a; background: #0e1a12; }
+
+    .flag { color: #f0ad4e; font-size: 0.8rem; margin: 4px 0; }
+    .ok   { color: #5cb85c; font-size: 0.8rem; margin: 4px 0; }
+
+    .diagram-wrap {
+      background: #060f1a; border: 1px solid #1e3a5f;
+      border-radius: 4px; padding: 20px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .diagram-title { font-size: 0.7rem; color: #6a8fa8; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase; }
+    svg { max-width: 100%; height: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-top: 8px; }
+    table th { background: #0d2a4a; color: #79b8ff; padding: 7px 10px; text-align: left; font-weight: normal; letter-spacing: 0.5px; }
+    table td { padding: 6px 10px; border-bottom: 1px solid #1a2e40; color: #aabbc8; }
+    table tr:hover td { background: #111f2e; }
+
+    .tag { display: inline-block; font-size: 0.65rem; padding: 1px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
+    .tag-pt  { background: #1e5f3a; color: #5cb85c; }
+    .tag-req { background: #7a1a1a; color: #f97583; }
+    .tag-tip { background: #0d2a4a; color: #79b8ff; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Kitchenette Detail</h1>
+    <p>L-shaped · dividing wall + east wall · Main (south) room · Sink (left) + corner cabinet + mini-fridge · Tornado Room</p>
+  </div>
+  <nav class="site-nav" aria-label="Site pages">
+    <a href="foundation-blueprint.html">Blueprint</a>
+    <a href="stair-cabinet-plan.html">Cabinet Stairs · P2</a>
+    <a href="window-detail.html">Window Detail</a>
+    <a href="sill-plate-cutlist.html">Sill Cut List</a>
+    <a href="kitchenette-detail.html" class="active" aria-current="page">Kitchenette</a>
+    <a href="plumbing-detail.html">Plumbing</a>
+  </nav>
+</header>
+
+<div class="page">
+
+  <p style="font-size:0.74rem;color:#e3b341;border:1px solid #5a4a20;background:#1a1810;padding:10px 14px;border-radius:4px;margin-bottom:18px;">
+    ⚠ <strong>SUPERSEDED — PHASE 2 (Rev 24, 2026-08-05).</strong> This L-shaped kitchenette was replaced by the
+    <a href="stair-cabinet-plan.html" style="color:#79b8ff;">cabinet-stair combo</a>: the staircase to the loft now takes the
+    east wall, and the kitchen folds into it (stove + sink under the recessed dividing wall, fridge inside the stair's
+    counter cabinet). This page is kept for reference only — do not build from it.
+  </p>
+
+  <!-- ══ OVERVIEW ══════════════════════════════════════════════════ -->
+  <h2>Overview</h2>
+  <p>The kitchenette is in the main (south) room — <strong>not</strong> in the bathroom. It's an <strong>L-shaped</strong> layout: one leg runs along the <strong>south face of the interior dividing wall</strong> (east of the 34" door), turns the <strong>northeast corner</strong>, and the second leg continues down the <strong>east wall</strong>. The dividing wall carries the bathroom's wet chase and vent stack, so the sink plumbing shares that chase.</p>
+  <p>The <strong>sink sits on the LEFT</strong> of the dividing-wall leg (nearest the door) — not in the corner. A <strong>corner cabinet</strong> ties the two legs together, and a short run of <strong>base cabinet + the mini-fridge</strong> runs south down the east wall. West of the door, a <strong>20" pantry</strong> uses up the remaining wall.</p>
+
+  <div class="grid-2" style="margin-top:14px;">
+    <div class="card good">
+      <h3>✓ The Layout</h3>
+      <ul>
+        <li><strong>Dividing-wall leg:</strong> 28" sink base on the <strong>left</strong> → 24"×24" corner cabinet at the NE corner</li>
+        <li><strong>East-wall leg:</strong> 24" base cabinet + 24" undercounter mini-fridge, running south</li>
+        <li><strong>L-shaped counter</strong> @ 36" AFF, 24" deep; 4" backsplash</li>
+        <li><strong>Upper cabinets</strong> over the sink leg (optionally over the E-wall leg too), 12" deep, 18" above counter</li>
+        <li><strong>20" pantry</strong> west of the door (optional)</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <h3>⚠ Coordinate Before Framing</h3>
+      <ul>
+        <li>Sink supply + drain + vent run in the dividing-wall <strong>wet chase</strong> — frame a 2×6 (or double 2×4) bay</li>
+        <li>Keep clear of bathroom fixtures on the <strong>north face</strong> of the same wall (back-to-back)</li>
+        <li>The corner is a <strong>blind corner</strong> — plan a lazy-susan or blind-corner pull-out</li>
+        <li>GFCI on all counter receptacles within 6' of the sink</li>
+        <li>Mini-fridge: front-vented, ~1" clearances — don't box in tight</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ DRAWINGS ══════════════════════════════════════════════════ -->
+  <h2>Layout Drawings</h2>
+  <div class="grid-2">
+
+    <!-- PLAN (TOP) VIEW — L-shape -->
+    <div class="diagram-wrap">
+      <p class="diagram-title">Plan View — L-shaped layout (looking down)</p>
+      <svg viewBox="0 0 620 430" width="600" xmlns="http://www.w3.org/2000/svg">
+        <text x="14" y="18" fill="#6a8fa8" font-size="8" font-family="Courier New">N ↑</text>
+        <text x="52" y="18" fill="#6a8fa8" font-size="8" font-family="Courier New">(bathroom on north side)</text>
+
+        <!-- dividing wall band (top): PX(7.625)=40 .. PX(113.625)=528 -->
+        <rect x="40" y="42" width="488" height="16" fill="#2a3a4a" stroke="#7fb1d8" stroke-width="1.3"/>
+        <text x="55" y="54" fill="#7fb1d8" font-size="7" font-family="Courier New">DIVIDING WALL</text>
+
+        <!-- east wall band (right) -->
+        <rect x="528" y="42" width="16" height="360" fill="#2a3a4a" stroke="#7fb1d8" stroke-width="1.3"/>
+        <text x="536" y="235" fill="#7fb1d8" font-size="7" font-family="Courier New" text-anchor="middle" transform="rotate(90,536,235)">EAST WALL</text>
+
+        <!-- door 20..54 -> PX 132..288 -->
+        <rect x="132" y="42" width="156" height="16" fill="#0d1b2a" stroke="#e3b341" stroke-width="1" stroke-dasharray="3,2"/>
+        <path d="M 288 42 A 34 34 0 0 0 254 8" fill="none" stroke="#e3b341" stroke-width="0.7" stroke-dasharray="2,2"/>
+        <text x="210" y="36" fill="#e3b341" font-size="7.5" font-family="Courier New" text-anchor="middle">34" DOOR</text>
+
+        <!-- pantry 0..20 (PX 40..132) depth 24 (y 58..168) -->
+        <rect x="40" y="58" width="92" height="110" fill="#16222e" stroke="#5a7a96" stroke-width="1.2"/>
+        <text x="86" y="113" fill="#9fb4c4" font-size="7" font-family="Courier New" text-anchor="middle" transform="rotate(-90,86,113)">20" PANTRY</text>
+
+        <!-- SINK base (LEFT) 61.625..89.625 (PX 288..417) depth 24 -->
+        <rect x="288" y="58" width="129" height="110" fill="#16222e" stroke="#79b8ff" stroke-width="1.4"/>
+        <rect x="318" y="72" width="70" height="52" rx="4" fill="#0d2a4a" stroke="#79b8ff" stroke-width="1.3"/>
+        <circle cx="353" cy="98" r="4" fill="#0d1b2a" stroke="#79b8ff" stroke-width="1"/>
+        <circle cx="353" cy="66" r="3" fill="#79b8ff"/>
+        <text x="353" y="150" fill="#79b8ff" font-size="7.5" font-family="Courier New" text-anchor="middle">SINK — 28" (LEFT)</text>
+
+        <!-- CORNER cabinet 89.625..113.625 (PX 417..528) -->
+        <rect x="417" y="58" width="111" height="110" fill="#16222e" stroke="#5a7a96" stroke-width="1.2"/>
+        <line x1="528" y1="58" x2="417" y2="168" stroke="#5a7a96" stroke-width="0.7" stroke-dasharray="3,2" opacity="0.6"/>
+        <text x="472" y="116" fill="#9fb4c4" font-size="7" font-family="Courier New" text-anchor="middle">CORNER</text>
+
+        <!-- EAST base cabinet 24 (y 168..279) -->
+        <rect x="417" y="168" width="111" height="111" fill="#16222e" stroke="#5a7a96" stroke-width="1.2"/>
+        <text x="472" y="226" fill="#9fb4c4" font-size="7" font-family="Courier New" text-anchor="middle">CABINET 24"</text>
+
+        <!-- FRIDGE 24 (y 279..389) -->
+        <rect x="417" y="279" width="111" height="110" fill="#13212f" stroke="#5aabdf" stroke-width="1.2"/>
+        <line x1="423" y1="283" x2="423" y2="385" stroke="#5aabdf" stroke-width="0.7" opacity="0.6"/>
+        <text x="472" y="329" fill="#5aabdf" font-size="7.5" font-family="Courier New" text-anchor="middle">MINI-FRIDGE</text>
+        <text x="472" y="341" fill="#5aabdf" font-size="7" font-family="Courier New" text-anchor="middle">24"</text>
+
+        <!-- L counter front edges -->
+        <line x1="288" y1="168" x2="417" y2="168" stroke="#caa46a" stroke-width="1.6"/>
+        <line x1="417" y1="168" x2="417" y2="389" stroke="#caa46a" stroke-width="1.6"/>
+
+        <text x="300" y="404" fill="#7abfe0" font-size="6.5" font-family="Courier New">sink drain → dividing-wall wet chase → main drain</text>
+        <text x="40" y="418" fill="#6a8fa8" font-size="6.5" font-family="Courier New">counter 24" deep · cabinets shown to approx. scale</text>
+      </svg>
+    </div>
+
+    <!-- ELEVATION — dividing-wall leg -->
+    <div class="diagram-wrap">
+      <p class="diagram-title">Elevation — dividing-wall leg (looking north · W left, E right)</p>
+      <svg viewBox="0 0 620 300" width="600" xmlns="http://www.w3.org/2000/svg">
+        <!-- floor -->
+        <line x1="30" y1="262" x2="600" y2="262" stroke="#6a8fa8" stroke-width="1.4"/>
+        <text x="30" y="276" fill="#6a8fa8" font-size="7.5" font-family="Courier New">FLOOR (slab)</text>
+        <!-- sloped ceiling -->
+        <line x1="45" y1="56" x2="575" y2="14" stroke="#5a7a96" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="60" y="50" fill="#5a7a96" font-size="7" font-family="Courier New">CEILING follows shed slope · 96" (W) → 136" (E)</text>
+
+        <!-- x: 45 + in*5 ; y floor 262, 2.3 px/in up -->
+        <!-- WEST pantry 0..20", ~80" tall -->
+        <rect x="45" y="78" width="100" height="184" fill="#16222e" stroke="#5a7a96" stroke-width="1.2"/>
+        <text x="95" y="170" fill="#9fb4c4" font-size="7" font-family="Courier New" text-anchor="middle" transform="rotate(-90,95,170)">20" PANTRY</text>
+
+        <!-- DOOR opening 20..54", 80" tall -->
+        <rect x="145" y="78" width="170" height="184" fill="#0d1b2a" stroke="#e3b341" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <text x="230" y="158" fill="#e3b341" font-size="8" font-family="Courier New" text-anchor="middle">34" DOOR</text>
+        <text x="230" y="170" fill="#e3b341" font-size="7" font-family="Courier New" text-anchor="middle">(to bathroom)</text>
+
+        <!-- base cabinets 54..106  x315..575, counter top 36"(y179) -->
+        <rect x="315" y="179" width="260" height="74" fill="#16222e" stroke="#5a7a96" stroke-width="1.2"/>
+        <rect x="320" y="253" width="250" height="9" fill="#0d1b2a" stroke="#3a4654" stroke-width="0.6"/>
+        <rect x="312" y="172" width="266" height="8" fill="#caa46a" stroke="#7a5a26" stroke-width="0.8"/>
+        <!-- SINK base (LEFT) 54..82 (x315..455) -->
+        <rect x="315" y="183" width="138" height="66" fill="#152433" stroke="#79b8ff" stroke-width="1"/>
+        <line x1="384" y1="184" x2="384" y2="249" stroke="#3a4654" stroke-width="0.7"/>
+        <text x="384" y="222" fill="#9fb4c4" font-size="7.5" font-family="Courier New" text-anchor="middle">SINK BASE 28"</text>
+        <path d="M 384 172 v -16 q 0 -8 -10 -8" fill="none" stroke="#79b8ff" stroke-width="1.6"/>
+        <!-- CORNER cabinet 82..106 (x455..575) -->
+        <rect x="457" y="183" width="116" height="66" fill="#16222e" stroke="#5a7a96" stroke-width="0.9"/>
+        <text x="515" y="218" fill="#9fb4c4" font-size="7.5" font-family="Courier New" text-anchor="middle">CORNER</text>
+        <text x="515" y="230" fill="#6a8fa8" font-size="6.5" font-family="Courier New" text-anchor="middle">(turns to E wall)</text>
+
+        <!-- UPPER cabinets over sink + corner: bottom 54"(y138) top 84"(y69) -->
+        <rect x="315" y="69" width="260" height="69" fill="#152433" stroke="#5a7a96" stroke-width="1.2"/>
+        <line x1="445" y1="69" x2="445" y2="138" stroke="#3a4654" stroke-width="0.7"/>
+        <text x="445" y="107" fill="#9fb4c4" font-size="7.5" font-family="Courier New" text-anchor="middle">UPPER CABINETS — 30"H · 12"D</text>
+        <!-- under-cabinet light -->
+        <rect x="320" y="138" width="250" height="3" fill="#e3b341" opacity="0.7"/>
+        <text x="585" y="140" fill="#e3b341" font-size="6.5" font-family="Courier New" text-anchor="end">LED</text>
+        <!-- GFCI -->
+        <rect x="410" y="158" width="9" height="12" fill="#0d1b2a" stroke="#5cb85c" stroke-width="1"/>
+        <text x="410" y="156" fill="#5cb85c" font-size="6.5" font-family="Courier New" text-anchor="middle">GFCI @44"</text>
+
+        <!-- vertical dim ladder (right) -->
+        <g stroke="#cdd9e5" stroke-width="0.6" font-family="Courier New" font-size="6.5" fill="#cdd9e5">
+          <line x1="592" y1="262" x2="592" y2="179"/>
+          <line x1="588" y1="262" x2="596" y2="262"/>
+          <line x1="588" y1="179" x2="596" y2="179"/>
+          <text x="600" y="223">36"</text>
+          <line x1="608" y1="179" x2="608" y2="138"/>
+          <line x1="604" y1="179" x2="612" y2="179"/>
+          <line x1="604" y1="138" x2="612" y2="138"/>
+          <text x="600" y="161">18"</text>
+          <line x1="592" y1="138" x2="592" y2="69"/>
+          <line x1="588" y1="138" x2="596" y2="138"/>
+          <line x1="588" y1="69" x2="596" y2="69"/>
+          <text x="600" y="106">30"</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <p style="margin-top:10px; font-size:0.74rem; color:#6a8fa8;">The mini-fridge and east-wall base cabinet sit on the perpendicular (east) wall, so they appear in the plan view but not in this dividing-wall elevation. Field-verify the ~106" clear width and the door rough-opening before ordering cabinets.</p>
+
+  <!-- ══ CABINET SCHEDULE ══════════════════════════════════════════ -->
+  <h2>Cabinet &amp; Counter Schedule</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Size</th><th>Location</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Sink base cabinet</td><td>28"W × 24"D × 34½"H</td><td>Dividing-wall leg · <strong>LEFT</strong> (by door)</td><td>Open/false-front for plumbing; single-bowl bar sink</td></tr>
+      <tr><td>Corner base cabinet</td><td>24" × 24" footprint</td><td>NE corner (walls meet)</td><td>Blind corner or lazy-susan; ties the two legs together</td></tr>
+      <tr><td>Base cabinet</td><td>24"W × 24"D × 34½"H</td><td>East-wall leg, below corner</td><td>Drawers or door base</td></tr>
+      <tr><td>Undercounter mini-fridge</td><td>24"W × ~24"D × 34"H</td><td>East-wall leg, south end</td><td>Front-vented; ~1" clearances</td></tr>
+      <tr><td>Countertop</td><td>L-shaped · 24"D × 1½"</td><td>Wraps sink leg + corner + E-wall leg</td><td>Butcher block or laminate; 4" backsplash; ~1" overhang</td></tr>
+      <tr><td>Upper wall cabinets</td><td>over sink leg (+ optional E-wall leg)</td><td>Above counter</td><td>30"H × 12"D; bottom @ 54" AFF, top @ 84" AFF</td></tr>
+      <tr><td>Pantry / broom cabinet</td><td>20"W × 24"D × ~84"H</td><td>West of door (0–20")</td><td>Optional tall storage; or a 20" base + counter return</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Mounting Heights</h2>
+  <div class="grid-3">
+    <div class="card"><h3>Base</h3><p>Toe kick 4" · cabinet box 30½" · <strong>finished counter 36" AFF</strong>.</p></div>
+    <div class="card"><h3>Backsplash</h3><p>4" min; receptacles centered <strong>~44" AFF</strong> above the splash.</p></div>
+    <div class="card"><h3>Upper</h3><p>Bottom <strong>54" AFF</strong> (18" over counter) · top <strong>84" AFF</strong>. Clears the 96"+ sloped ceiling.</p></div>
+  </div>
+
+  <!-- ══ PLUMBING ══════════════════════════════════════════════════ -->
+  <h2>Plumbing Rough-In</h2>
+  <p>The sink is on the left of the dividing-wall leg, so its drain and supplies drop straight into the dividing-wall <strong>wet chase</strong> and tie into the house drain / vent already routed there.</p>
+  <table>
+    <thead><tr><th>Line</th><th>Size</th><th>Routing</th></tr></thead>
+    <tbody>
+      <tr><td>Sink drain</td><td>1½" trap → 2" branch</td><td>P-trap in the sink base → 2" trap-arm sloped ¼"/ft inside the chase → house drain <span class="tag tag-req">slope</span></td></tr>
+      <tr><td>Vent</td><td>1½"–2"</td><td>Individual/wet vent up the chase into the 3" vent stack that rises through the dividing wall and out the roof</td></tr>
+      <tr><td>Hot + cold supply</td><td>½" each</td><td>From the ¾" manifold, up the wet chase to the sink stub-outs; pressure-test before closing the wall</td></tr>
+    </tbody>
+  </table>
+  <p class="flag">⚠ Frame a 2×6 (or doubled 2×4) wet-wall bay where the sink lands so the 2" branch + ½" supplies fit in one stud bay.</p>
+  <p class="flag">⚠ The bathroom is on the opposite face of this wall. Lay out the sink stub-outs so they don't collide with bathroom fixture rough-ins in the same bays.</p>
+  <p class="flag">⚠ <strong>Sewer outlet is in the basement, centered on the north wall</strong> — the main drain routing to that point still needs to be worked out (see the note below / plumbing plan).</p>
+
+  <!-- ══ ELECTRICAL ════════════════════════════════════════════════ -->
+  <h2>Electrical Rough-In</h2>
+  <ul>
+    <li><strong>Counter receptacles</strong> on a 20A GFCI-protected circuit; no point along the counter more than 24" from a receptacle; all GFCI (within 6' of the sink). <span class="tag tag-req">GFCI</span></li>
+    <li><strong>Mini-fridge</strong> — its own receptacle behind the fridge on the east-wall leg.</li>
+    <li><strong>Under-cabinet LED light strip</strong> on a wall switch near the door.</li>
+    <li>Boxes at <strong>~44" AFF</strong> for counter receptacles, behind the 4" splash.</li>
+  </ul>
+
+  <!-- ══ OPEN QUESTIONS ════════════════════════════════════════════ -->
+  <h2>Open Questions to Confirm in the Field</h2>
+  <ul>
+    <li>Exact interior clear width (assumed ~106") and the door R.O. position (34" R.O., west jamb 20" from W face).</li>
+    <li>Corner cabinet type — blind corner vs. lazy-susan — and how the counter miters at the corner.</li>
+    <li>How far south the east-wall leg should run (base cabinet + fridge shown ≈ 48"); confirm it doesn't crowd the room / patio-door path.</li>
+    <li>Fridge model width/venting — confirm 24" and clearances before sizing the run.</li>
+    <li>Main drain routing from the sink to the <strong>sewer outlet centered on the north wall</strong> in the basement.</li>
+  </ul>
+
+</div>
+
+</body>
+</html>

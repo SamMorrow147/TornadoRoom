@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cabinet-Stairs — Elevations + Plan</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d1b2a; color: #cdd9e5; font-family: 'Courier New', monospace; line-height: 1.6; }
+    header { padding: 16px 28px; border-bottom: 1px solid #1e3a5f; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    header h1 { font-size: 1.1rem; color: #79b8ff; letter-spacing: 2px; text-transform: uppercase; }
+    header p  { font-size: 0.72rem; color: #6a8fa8; margin-top: 2px; }
+    .site-nav { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .site-nav a {
+      font-size:0.68rem; letter-spacing:0.8px; text-transform:uppercase;
+      padding:7px 12px; border:1px solid #1e3a5f; border-radius:3px;
+      color:#6a8fa8; text-decoration:none; font-family:'Courier New', monospace;
+      transition:border-color .15s, color .15s, background .15s; white-space:nowrap;
+    }
+    .site-nav a:hover { color:#79b8ff; border-color:#79b8ff; background:#111f2e; }
+    .site-nav a.active { color:#79b8ff; border-color:#79b8ff; background:#111f2e; font-weight:bold; cursor:default; pointer-events:none; }
+    .page { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
+    .diagram-wrap { background: #060f1a; border: 1px solid #1e3a5f; border-radius: 4px; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+    .diagram-title { font-size: 0.7rem; color: #6a8fa8; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase; text-align: center; }
+    svg { max-width: 100%; height: auto; }
+    .cutlist { margin-top: 24px; background: #060f1a; border: 1px solid #1e3a5f; border-radius: 4px; padding: 20px; }
+    .cutlist h2 { font-size: 0.85rem; color: #79b8ff; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+    .cutlist p.note { font-size: 0.68rem; color: #6a8fa8; margin-bottom: 14px; }
+    .cutlist h3 { font-size: 0.75rem; color: #e3b341; margin: 18px 0 6px; letter-spacing: 1px; }
+    .cutlist table { width: 100%; border-collapse: collapse; font-size: 0.68rem; }
+    .cutlist th, .cutlist td { border: 1px solid #1e3a5f; padding: 3px 8px; text-align: left; }
+    .cutlist th { color: #79b8ff; background: #0d1b2a; font-weight: normal; }
+    .boxviz { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; background: #0a1420; border: 1px dashed #1e3a5f; border-radius: 4px; padding: 12px 14px; margin: 8px 0 18px; }
+    .boxviz figure { margin: 0; text-align: center; }
+    .boxviz figcaption { font-size: 0.58rem; color: #9fb4c4; margin-top: 4px; max-width: 160px; line-height: 1.3; }
+    .boxviz figure.assembled figcaption { color: #e3b341; }
+    .boxviz figure.ffasm figcaption { color: #8fb8d8; }
+    .boxviz figure.ffpiece figcaption { color: #6a9ab8; }
+    .boxviz .fflabel { width: 100%; font-size: 0.62rem; color: #8fb8d8; letter-spacing: 1px; text-transform: uppercase; border-top: 1px dashed #1e3a5f; padding-top: 8px; margin-top: 4px; }
+    .boxviz .piecelabel { width: 100%; font-size: 0.62rem; color: #6a8fa8; letter-spacing: 1px; text-transform: uppercase; border-top: 1px dashed #1e3a5f; padding-top: 8px; margin-top: 4px; }
+    .doorsched { margin: 14px 0 20px; }
+    .doorsched h3 { margin-top: 0; }
+    .doorsched td.sz { color: #e3b341; font-weight: bold; white-space: nowrap; }
+    .doorsched tr.none td { color: #6a8fa8; font-style: italic; }
+    .doorline { font-size: 0.68rem; color: #e3b341; background: #1a1810; border: 1px solid #5a4a20; border-radius: 3px; padding: 5px 10px; margin: 0 0 8px; }
+    .doorline strong { color: #f0d070; letter-spacing: 1px; }
+    .cutlist tr.doorrow td { color: #e3b341; background: #12180a; }
+    .cutlist tr.doorrow td:nth-child(3) { font-weight: bold; }
+    .cutlist tr.ffrow td { color: #8fb8d8; background: #0c1620; }
+    .cutlist tr.ffrow td:nth-child(3) { font-weight: bold; }
+    .cutlist tr.ffhead td { color: #b7d2e8; background: #10202e; font-weight: bold; letter-spacing: 0.5px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Cabinet-Stairs Combo · Phase 2</h1>
+    <p>Looking east (stair run) · looking north (kitchenette) · plan — integrated into the Tornado Room build (Rev 24)</p>
+  </div>
+  <nav class="site-nav" aria-label="Site pages">
+    <a href="foundation-blueprint.html">Blueprint</a>
+    <a href="stair-cabinet-plan.html" class="active" aria-current="page">Cabinet Stairs · P2</a>
+    <a href="window-detail.html">Window Detail</a>
+    <a href="sill-plate-cutlist.html">Sill Cut List</a>
+    <a href="kitchenette-detail.html">Kitchenette</a>
+    <a href="plumbing-detail.html">Plumbing</a>
+  </nav>
+</header>
+<p style="max-width:900px;margin:14px auto 0;padding:8px 16px;font-size:0.7rem;color:#e3b341;border:1px solid #5a4a20;border-radius:4px;">
+  ⚠ <strong>FIT NOTE (from the main blueprint):</strong> this plan was drawn against a 120" E–W interior; the foundation model's real interior is ≈106".
+  Bath door E jamb is <strong>62" from the E int wall</strong> — stove may lap the door ~3". Field-decide
+  stair box <strong>A vs the exterior E-door R.O.</strong> — see the
+  <a href="foundation-blueprint.html" style="color:#79b8ff;">main blueprint</a> Cab Stairs layer.
+</p>
+
+<div class="page">
+  <p style="font-size:0.7rem;color:#5cb85c;margin-bottom:12px;border:1px solid #1e5a3a;padding:8px 12px;border-radius:4px;">
+    <strong>SCALE SYSTEM</strong> —
+    Looking-north elevation is <strong>JS scale-locked</strong>: uniform <strong>4 px = 1"</strong>, all widths from inch constants.
+    Base run W→E: <strong>1" finished end</strong> + 24" stove section (20" stove + 4") + 22" sink base = 46" kit + <strong>24" corner</strong> (new wall from E frame) = <strong>79¼"</strong> cabinets (<strong>80¼"</strong> incl. finished end).
+    Uppers: <strong>24" OTR</strong> + <strong>I</strong> (22" over sink) + <strong>G corner</strong> (24" · over corner storage · W door) = 79¼".
+    <strong>NEW WALL @ 24" from unfinished E frame</strong> — stair/G face plane.
+    Loft floor <strong>6" thick</strong> (top @ 90" · underside @ 84") — G hangs from underside, so G + F bottoms @ <strong>60"</strong>. Runtime asserts bay sums.
+    <strong>N-WALL RECESS</strong> — north wall keeps its original face until <strong>2'-0" east of the counter's west end</strong>,
+    then is recessed <strong>10¼" north</strong> to the E wall. <strong>The counter front stays in ONE straight line</strong>, <strong>23½" deep</strong> (= measured stove depth) off the original face:
+    stove section 23½" deep, sink/corner section <strong>33¾" deep</strong> — the recess becomes extra counter behind the sink. Loft above is not recessed.
+    Plan still uses <strong>3.5 px = 1"</strong>. Looking-east elev uses <strong>5 px = 1"</strong> horizontally (legacy).
+  </p>
+
+  <div class="diagram-wrap">
+    <p class="diagram-title">Front elevation — looking EAST · entire run = 80⅛" (E stretched to 15") · corner storage + G · stair — see main blueprint CFG for live geometry</p>
+        <svg viewBox="0 0 800 500" width="800" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New',monospace">
+<text x="24" y="16" fill="#6a8fa8" font-size="8">◀ NORTH (bathroom / loft)</text>
+      <text x="520" y="16" fill="#6a8fa8" font-size="8">SOUTH (enter) ▶</text>
+
+      <line x1="70" y1="58" x2="680" y2="58" stroke="#5a7a96" stroke-width="0.8" stroke-dasharray="5,4"/>
+      <text x="380" y="52" fill="#5a7a96" font-size="7" text-anchor="middle">open to the shed roof above (high east side)</text>
+
+      <line x1="20" y1="430" x2="688" y2="430" stroke="#6a8fa8" stroke-width="1.4"/>
+      <text x="688" y="444" fill="#6a8fa8" font-size="8" text-anchor="end">MAIN-ROOM FLOOR (0")</text>
+
+      <g stroke="#26405a" stroke-width="0.7" stroke-dasharray="3,3">
+        <line x1="60" y1="88"  x2="680" y2="88"/>
+        <line x1="60" y1="136.86" x2="680" y2="136.86"/>
+        <line x1="60" y1="185.71" x2="680" y2="185.71"/>
+        <line x1="60" y1="234.57" x2="680" y2="234.57"/>
+        <line x1="60" y1="283.43" x2="680" y2="283.43"/>
+        <line x1="60" y1="332.29" x2="680" y2="332.29"/>
+        <line x1="60" y1="381.14" x2="680" y2="381.14"/>
+      </g>
+      <g fill="#5a7a96" font-size="6" text-anchor="end">
+        <text x="690" y="86">90" loft</text>
+        <text x="690" y="135">77⅛" · F</text>
+        <text x="690" y="184">64¼" · E</text>
+        <text x="690" y="233">51⅜" · D</text>
+        <text x="690" y="282">38⅝" · C / counter</text>
+        <text x="690" y="331">25¾" · B</text>
+        <text x="690" y="380">12⅞" · A</text>
+      </g>
+      <text x="520" y="42" fill="#5cb85c" font-size="7.5" text-anchor="middle">ALL 7 RISERS EQUAL · 90÷7 ≈ 12.86"</text>
+
+      <line x1="60" y1="283.43" x2="560" y2="283.43" stroke="#5cb85c" stroke-width="1" stroke-dasharray="8,4" opacity="0.85"/>
+
+      <!-- BATHROOM WALL as 2×4 stud (3½") -->
+      <rect x="36" y="88" width="14" height="342" fill="#2a2118" stroke="#8a6a3a" stroke-width="1.2"/>
+      <g stroke="#b98a4a" stroke-width="0.8">
+        <line x1="43" y1="100" x2="43" y2="130"/>
+        <line x1="43" y1="160" x2="43" y2="190"/>
+        <line x1="43" y1="220" x2="43" y2="250"/>
+        <line x1="43" y1="280" x2="43" y2="310"/>
+        <line x1="43" y1="340" x2="43" y2="370"/>
+        <line x1="43" y1="400" x2="43" y2="420"/>
+      </g>
+      <text x="28" y="260" fill="#b98a4a" font-size="6.5" transform="rotate(90,28,260)">BATHROOM WALL · 2×4 · recessed 10¼" N here</text>
+      <g stroke="#b98a4a" stroke-width="0.6" fill="#b98a4a" font-size="5.5">
+        <line x1="36" y1="448" x2="50" y2="448"/>
+        <text x="43" y="460" text-anchor="middle" stroke="none">3½"</text>
+      </g>
+
+      <!-- loft floor · top @ 90" (y=88) · 6" thick @ 3.8 px/" → underside @ 84" (y=110.8) -->
+      <rect x="50" y="88" width="120" height="22.8" fill="#2a3a4a" stroke="#7fb1d8" stroke-width="1.2"/>
+      <text x="110" y="82" fill="#7fb1d8" font-size="7.5" text-anchor="middle">LOFT FLOOR — 6" thick · top @ 90"</text>
+      <text x="110" y="103" fill="#7fb1d8" font-size="5.5" text-anchor="middle">underside @ 84"</text>
+
+      <!-- ══ CORNER STORAGE BASE · 24" N–S seen · reach-in via sink base ═ -->
+      <rect x="50" y="291.43" width="120" height="138.57" fill="#101a24" stroke="#5a7a96" stroke-width="1.3"/>
+      <text x="110" y="352" fill="#6a8fa8" font-size="6.5" text-anchor="middle">CORNER</text>
+      <text x="110" y="362" fill="#6a8fa8" font-size="6.5" text-anchor="middle">STORAGE</text>
+      <text x="110" y="374" fill="#6a8fa8" font-size="5" text-anchor="middle">24" deep · reach-in via sink base</text>
+
+      <!--
+        Looking EAST · horizontal = N→S run @ 5 px/" · vertical 3.8 px/"
+        G hangs from loft underside (84") · 24" H → bottom @ 60" (y=202)
+        F bottom aligns @ 60" · F top @ ≈77⅛" (y=136.86) → F ≈17⅛" tall
+      -->
+      <!-- G upper · hangs from underside · bottom @ 60"
+           Looking EAST = W face of E-leg · carcass 24" N–S × 24" H
+           W door 14½ × 22½ · hinged at inside corner stile (N / left) · face frame to S toward F -->
+      <rect x="50" y="110.8" width="120" height="91.2" fill="#16222e" stroke="#5a7a96" stroke-width="1.3"/>
+      <!-- face-frame rails/stiles (carcass show) -->
+      <rect x="52" y="113" width="116" height="86.8" fill="#101a24" stroke="#3a4654" stroke-width="0.7"/>
+      <!-- inside corner stile @ N (left) -->
+      <rect x="52" y="113" width="7.5" height="86.8" fill="#1a2836" stroke="#e3b341" stroke-width="0.9"/>
+      <!-- W door 14½" W × 22½" H @ 5 px/" horiz · 3.8 px/" vert -->
+      <rect x="61" y="114.5" width="72.5" height="85.5" fill="#0d1b2a" stroke="#e3b341" stroke-width="1.2"/>
+      <circle cx="127" cy="157" r="1.6" fill="#e3b341"/>
+      <!-- fixed face / filler south of door toward F -->
+      <text x="154" y="155" fill="#6a8fa8" font-size="4.5" text-anchor="middle">filler</text>
+      <text x="154" y="165" fill="#6a8fa8" font-size="4" text-anchor="middle">~8"</text>
+      <text x="97" y="152" fill="#9fb4c4" font-size="11" text-anchor="middle">G</text>
+      <text x="97" y="166" fill="#e3b341" font-size="5" text-anchor="middle">W door 14½ × 22½</text>
+      <text x="97" y="176" fill="#6a8fa8" font-size="4.5" text-anchor="middle">24" H · bottom @ 60"</text>
+      <!-- shared bottom line G + F @ 60" AFF -->
+      <line x1="50" y1="202" x2="229.375" y2="202" stroke="#5cb85c" stroke-width="1.2" stroke-dasharray="6,3"/>
+      <text x="140" y="214" fill="#5cb85c" font-size="5.5" text-anchor="middle">G + F bottoms aligned @ 60"</text>
+
+      <!--
+        N→S @ 5 px/": G 24" | H 11⅞" | fridge 25¾" (E 15" + D 10¾") | A 18½" (C+B 9¼" each)
+        x: 50 | 170 | 229.375 | 304.375 | 358.125 | 423.4375 | 488.75
+      -->
+      <!-- ══ F / E / D · F over H · E 15" · D 10¾" ═ -->
+      <g fill="#16222e" stroke="#5a7a96" stroke-width="1.3">
+        <rect x="170" y="136.86" width="59.375" height="65.14"/>
+        <rect x="229.375" y="185.71" width="75" height="97.72"/>
+        <rect x="304.375" y="234.57" width="53.75" height="48.86"/>
+      </g>
+      <g fill="#caa46a" stroke="#7a5a26" stroke-width="0.7">
+        <rect x="168" y="130.86" width="63.375" height="6"/>
+        <rect x="227.375" y="179.71" width="79" height="6"/>
+        <rect x="302.375" y="228.57" width="57.75" height="6"/>
+      </g>
+      <g fill="#0d1b2a" stroke="#3a4654" stroke-width="0.8">
+        <rect x="176" y="144" width="47.375" height="50"/>
+        <rect x="237" y="193" width="60" height="82"/>
+        <rect x="310.375" y="242" width="41.75" height="34"/>
+      </g>
+      <g fill="#5a7a96">
+        <circle cx="199.69" cy="169" r="1.8"/>
+        <circle cx="266.88" cy="234" r="1.8"/>
+        <circle cx="331.25" cy="259" r="1.8"/>
+      </g>
+      <text x="199.69" y="167" fill="#9fb4c4" font-size="10" text-anchor="middle">F</text>
+      <text x="199.69" y="180" fill="#e3b341" font-size="5" text-anchor="middle">door 10½ × 15</text>
+      <text x="266.88" y="199" fill="#9fb4c4" font-size="10" text-anchor="middle">E</text>
+      <text x="266.88" y="212" fill="#e3b341" font-size="5" text-anchor="middle">door · 15" bay</text>
+      <text x="331.25" y="248" fill="#9fb4c4" font-size="10" text-anchor="middle">D</text>
+      <text x="331.25" y="261" fill="#e3b341" font-size="5" text-anchor="middle">door · 10¾" bay</text>
+      <rect x="170" y="202" width="59.375" height="81.43" fill="#0d1b2a" opacity="0.25" stroke="#5cb85c" stroke-width="1" stroke-dasharray="4,2"/>
+      <text x="199.69" y="245" fill="#5cb85c" font-size="5.5" text-anchor="middle">OPEN</text>
+      <text x="199.69" y="255" fill="#5cb85c" font-size="5.5" text-anchor="middle">under F</text>
+
+      <!-- H — under-counter drawer cab · 11⅞" -->
+      <rect x="170" y="291.43" width="59.375" height="138.57" fill="#16222e" stroke="#5a7a96" stroke-width="1.3"/>
+      <rect x="176" y="298" width="47.375" height="38" fill="#0d1b2a" stroke="#e3b341" stroke-width="1.1"/>
+      <rect x="193" y="314" width="14" height="2.5" fill="#5a7a96"/>
+      <rect x="172" y="338" width="55.375" height="5" fill="#1a2836" stroke="#3a4654" stroke-width="0.6"/>
+      <rect x="176" y="345" width="47.375" height="83.6" fill="#0d1b2a" stroke="#e3b341" stroke-width="1.1"/>
+      <circle cx="199.69" cy="387" r="1.8" fill="#5a7a96"/>
+      <text x="199.69" y="320" fill="#9fb4c4" font-size="11" text-anchor="middle">H</text>
+      <text x="199.69" y="332" fill="#e3b341" font-size="4.5" text-anchor="middle">10½ × 10</text>
+      <text x="199.69" y="390" fill="#e3b341" font-size="4.5" text-anchor="middle">10½ × 22</text>
+      <text x="199.69" y="426" fill="#9fb4c4" font-size="5.5" text-anchor="middle">11⅞"</text>
+
+      <rect x="229.375" y="291.43" width="128.75" height="138.57" fill="#0a121c" stroke="#5cb85c" stroke-width="1.4" stroke-dasharray="4,2"/>
+      <rect x="236" y="308" width="115.5" height="110" fill="none" stroke="#3a5a4a" stroke-width="0.8" stroke-dasharray="3,2"/>
+      <text x="293.75" y="355" fill="#5cb85c" font-size="7" text-anchor="middle">FRIDGE</text>
+      <text x="293.75" y="366" fill="#5cb85c" font-size="6" text-anchor="middle">25¾"</text>
+      <g stroke="#5cb85c" stroke-width="0.7" fill="#5cb85c" font-size="6.5">
+        <line x1="229.375" y1="440" x2="358.125" y2="440"/>
+        <line x1="229.375" y1="436" x2="229.375" y2="444"/><line x1="358.125" y1="436" x2="358.125" y2="444"/>
+        <text x="293.75" y="454" text-anchor="middle" stroke="none">25¾" OPENING</text>
+      </g>
+
+      <!-- ══ A / B / C · A = 18½" · C/B 9¼" each ═ -->
+      <rect x="358.125" y="381.14" width="130.625" height="48.86" fill="#16222e" stroke="#5a7a96" stroke-width="1.4"/>
+      <rect x="358.125" y="291.43" width="65.3125" height="89.71" fill="#16222e" stroke="#5a7a96" stroke-width="1.3"/>
+      <rect x="423.4375" y="332.29" width="65.3125" height="48.85" fill="#16222e" stroke="#5a7a96" stroke-width="1.3"/>
+      <g fill="#0d1b2a" stroke="#3a4654" stroke-width="0.8">
+        <rect x="364.125" y="298" width="53.3" height="28"/>
+        <rect x="364.125" y="332" width="53.3" height="40"/>
+        <rect x="429.4375" y="340" width="53.3" height="32"/>
+        <rect x="366.125" y="390" width="114.6" height="32"/>
+      </g>
+      <g fill="#5a7a96">
+        <circle cx="390.78" cy="312" r="1.8"/>
+        <circle cx="390.78" cy="352" r="1.8"/>
+        <circle cx="456.09" cy="356" r="1.8"/>
+        <rect x="408.4" y="404" width="30" height="3"/>
+      </g>
+      <g fill="#caa46a" stroke="#7a5a26" stroke-width="0.7">
+        <rect x="421.4375" y="326.29" width="69.3125" height="6"/>
+        <rect x="356.125" y="375.14" width="134.625" height="6"/>
+      </g>
+
+      <!-- butcher-block counter — from bath wall through END of C -->
+      <rect x="50" y="283.43" width="373.4375" height="8" fill="#caa46a" stroke="#7a5a26" stroke-width="1"/>
+      <text x="236" y="262" fill="#8aa4b8" font-size="5.5" text-anchor="middle">butcher-block counter · through end of C · N–S widths below</text>
+
+      <!-- COUNTERTOP BAY WIDTHS — on top of each section (N→S) -->
+      <g stroke="#79b8ff" stroke-width="0.8" fill="#79b8ff" font-size="7">
+        <line x1="50" y1="272" x2="170" y2="272"/>
+        <line x1="50" y1="268" x2="50" y2="276"/><line x1="170" y1="268" x2="170" y2="276"/>
+        <text x="110" y="267" text-anchor="middle" stroke="none" font-weight="bold">24"</text>
+        <line x1="170" y1="272" x2="229.375" y2="272"/>
+        <line x1="170" y1="268" x2="170" y2="276"/><line x1="229.375" y1="268" x2="229.375" y2="276"/>
+        <text x="199.69" y="267" text-anchor="middle" stroke="none" font-weight="bold">11⅞"</text>
+        <line x1="229.375" y1="272" x2="358.125" y2="272"/>
+        <line x1="229.375" y1="268" x2="229.375" y2="276"/><line x1="358.125" y1="268" x2="358.125" y2="276"/>
+        <text x="293.75" y="267" text-anchor="middle" stroke="none" font-weight="bold">25¾"</text>
+        <line x1="358.125" y1="272" x2="423.4375" y2="272"/>
+        <line x1="358.125" y1="268" x2="358.125" y2="276"/><line x1="423.4375" y1="268" x2="423.4375" y2="276"/>
+        <text x="390.78" y="267" text-anchor="middle" stroke="none" font-weight="bold">13¹⁄₁₆"</text>
+      </g>
+
+      <line x1="423.4375" y1="283.43" x2="423.4375" y2="381.14" stroke="#e3b341" stroke-width="1.2" stroke-dasharray="4,2"/>
+      <text x="427" y="279" fill="#e3b341" font-size="6.5">split ↓</text>
+
+      <text x="423.4375" y="408" fill="#9fb4c4" font-size="10" text-anchor="middle">A</text>
+      <text x="423.4375" y="420" fill="#e3b341" font-size="5" text-anchor="middle">drawer 24¾ × 10½</text>
+      <text x="423.4375" y="430" fill="#6a8fa8" font-size="5" text-anchor="middle">18½" · ≈12⅞" rise</text>
+      <text x="456.09" y="348" fill="#6a8fa8" font-size="5" text-anchor="middle">≈25¾" AFF</text>
+      <text x="456.09" y="358" fill="#9fb4c4" font-size="10" text-anchor="middle">B</text>
+      <text x="456.09" y="370" fill="#e3b341" font-size="5" text-anchor="middle">door 11⅝ × 11</text>
+      <text x="390.78" y="248" fill="#6a8fa8" font-size="5" text-anchor="middle">≈38⅝" = counter</text>
+      <text x="390.78" y="312" fill="#9fb4c4" font-size="10" text-anchor="middle">C</text>
+      <text x="390.78" y="324" fill="#e3b341" font-size="4.5" text-anchor="middle">doors 11⅝×10 / 11⅝×12</text>
+
+      <!-- height dims -->
+      <g stroke="#cdd9e5" stroke-width="0.6" font-size="6.5" fill="#cdd9e5">
+        <line x1="20" y1="430" x2="20" y2="88"/><line x1="16" y1="430" x2="24" y2="430"/><line x1="16" y1="88" x2="24" y2="88"/>
+        <text x="8" y="270" transform="rotate(90,8,270)">90" total rise</text>
+        <line x1="508.75" y1="430" x2="508.75" y2="381.14"/><line x1="504.75" y1="430" x2="512.75" y2="430"/><line x1="504.75" y1="381.14" x2="512.75" y2="381.14"/>
+        <text x="516.75" y="408">≈12⅞"</text>
+      </g>
+
+      <!-- OVERALL RUN DIM 87¾" -->
+      <g stroke="#79b8ff" stroke-width="1.1" fill="#79b8ff" font-size="8">
+        <line x1="50" y1="462" x2="488.75" y2="462"/>
+        <line x1="50" y1="456" x2="50" y2="468"/>
+        <line x1="488.75" y1="456" x2="488.75" y2="468"/>
+        <text x="269" y="476" text-anchor="middle" stroke="none" font-size="9">80⅛" TOTAL RUN (G 24" + H 11⅞" + fridge 25¾" · E 15" + A 18½")</text>
+      </g>
+      <!-- segment dims -->
+      <g stroke="#cdd9e5" stroke-width="0.6" fill="#cdd9e5" font-size="6">
+        <line x1="50" y1="448" x2="170" y2="448"/>
+        <line x1="50" y1="444" x2="50" y2="452"/><line x1="170" y1="444" x2="170" y2="452"/>
+        <text x="110" y="442" text-anchor="middle">G 24"</text>
+        <line x1="170" y1="448" x2="229.375" y2="448"/>
+        <line x1="170" y1="444" x2="170" y2="452"/><line x1="229.375" y1="444" x2="229.375" y2="452"/>
+        <text x="199.69" y="442" text-anchor="middle">H 11⅞"</text>
+        <line x1="229.375" y1="448" x2="358.125" y2="448"/>
+        <line x1="229.375" y1="444" x2="229.375" y2="452"/><line x1="358.125" y1="444" x2="358.125" y2="452"/>
+        <text x="293.75" y="442" text-anchor="middle">fridge 25¾"</text>
+        <line x1="358.125" y1="448" x2="488.75" y2="448"/>
+        <line x1="358.125" y1="444" x2="358.125" y2="452"/><line x1="488.75" y1="444" x2="488.75" y2="452"/>
+        <text x="423.44" y="442" text-anchor="middle">A 18½" (C+B)</text>
+      </g>
+
+      <!-- handrail -->
+      <line x1="488.75" y1="200" x2="190" y2="50" stroke="#79b8ff" stroke-width="1.6"/>
+      <line x1="488.75" y1="332.29" x2="488.75" y2="200" stroke="#79b8ff" stroke-width="1"/>
+      <text x="340" y="120" fill="#79b8ff" font-size="6.5" transform="rotate(-28,340,120)">HANDRAIL 34"–38" above nosings</text>
+
+      <!-- Single 6'-0" scale person (3.8 px/" · floor @ 430 → crown @ 156.4) -->
+      <g id="scale-person-east" transform="translate(540,0)" opacity="0.95">
+        <g fill="#8aa4b8" stroke="#cdd9e5" stroke-width="1">
+          <circle cx="14" cy="168" r="11.5"/>
+          <rect x="6" y="180" width="16" height="95" rx="3"/>
+          <rect x="6" y="275" width="6.5" height="155" rx="2"/>
+          <rect x="15.5" y="275" width="6.5" height="155" rx="2"/>
+          <rect x="-2" y="188" width="8" height="70" rx="2"/>
+          <rect x="22" y="188" width="8" height="70" rx="2"/>
+        </g>
+        <line x1="36" y1="156.4" x2="36" y2="430" stroke="#79b8ff" stroke-width="1"/>
+        <line x1="32" y1="156.4" x2="40" y2="156.4"/><line x1="32" y1="430" x2="40" y2="430"/>
+        <text x="48" y="300" fill="#79b8ff" font-size="8" font-weight="bold">6'-0"</text>
+        <text x="14" y="448" fill="#6a8fa8" font-size="6" text-anchor="middle">SCALE</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- LOOKING NORTH ELEVATION — kitchenette + corner (JS scale-locked) -->
+  <div class="diagram-wrap" style="margin-top:24px;">
+    <p class="diagram-title">Elevation — looking NORTH · uniform scale-locked · W left · E right</p>
+    <div id="north-elev-root"></div>
+  </div>
+
+<script>
+  (function () {
+    // ═══════════════════════════════════════════════════════════
+    // UNIFORM SCALE LOCK — same px/in for width AND height.
+    // All geometry = inches × S. Edit inch constants only.
+    // ═══════════════════════════════════════════════════════════
+    const S = 4;                    // px per inch (uniform)
+    const LOFT_Y = 70;              // loft underside
+    const FLOOR_Y = LOFT_Y + 90 * S; // 430
+    const X0 = 40;
+    const affY = (affIn) => FLOOR_Y - affIn * S; // y of a plane at AFF inches
+    const xAt = (inFromWest) => X0 + inFromWest * S;
+    const px = (inches) => inches * S;
+
+    // ── Governing inches ───────────────────────────────────────
+    // Base: corner = 24" from unfinished E frame to new wall / stair face plane
+    //   (bay E of new wall = small bathroom cabinet on bath side of dividing wall)
+    // Uppers: 24" OTR + I (over sink) + G corner (over corner storage) 
+    const KIT = 46;
+    const CORNER = 24;              // 24" — new wall / stair face from E frame
+    const TOTAL = KIT + CORNER;     // 79.25 = 79¼"
+    const STOVE_W = 20;             // regular range width along wall
+    const STOVE_D = 23.5;           // MEASURED stove depth — sets counter depth
+    const COUNTER_D = 23.5;         // counter depth = stove depth (straight front)
+    const STOVE_END = 1;            // 1" finished end panel on the WEST (left) of the stove base
+    const STOVE_BASE = 24;          // proud section (original wall face): 20" stove + 4" counter
+    const SINK = 20;                // counter show-through width (along wall)
+    const SINK_D = 16;              // counter show-through depth (front→back)
+    const SINK_L = '20';
+    const SINK_D_L = '16';
+    // overall commercial bowl ≈21×23 (rim under counter; not the visible opening)
+    const SINK_ZONE = KIT - STOVE_BASE; // 22 — recessed sink base, jog to stair face plane
+    // Sink opening west edge aligns to wall jog (small return wall) · leftover clearance on E
+    const SINK_INSET_W = 0;             // flush to jog wall
+    const SINK_INSET_E = SINK_ZONE - SINK - SINK_INSET_W; // ≈2⅛"
+    const SINK_FROM_WEST = STOVE_BASE + SINK_INSET_W;
+    const JOG = STOVE_BASE;         // wall jogs 10¼" N at 24" E of counter W end
+    const COUNTER_AFF = 270 / 7;         // ≈38.57" — top of C (= 3 equal risers)
+    const COUNTER_THICK = 1.5;
+    const LOFT_AFF = 90;                // loft finished-floor TOP
+    const LOFT_THICK = 6;               // loft floor structure thickness
+    const LOFT_UNDERSIDE = LOFT_AFF - LOFT_THICK; // 84 — hang plane for OTR + I + G
+    const RISER = LOFT_AFF / 7;          // ≈12.86" — all 7 rises equal (to loft TOP)
+    // OTR = over-the-range microwave + hood combo
+    const OTR_W = 24;                   // compact OTR width (over 20" stove)
+    const OTR_H = 18;                   // standard height (fan/light built into bottom)
+    const OTR_D = 15;                   // typical depth — confirm model
+    const OTR_BOTTOM_AFF = LOFT_UNDERSIDE - OTR_H; // 66
+    const OTR_CLEAR = OTR_BOTTOM_AFF - COUNTER_AFF; // ≈27.4 above counter
+    // I = upper over sink · straight N of sink · between OTR and G
+    const I_W = SINK_ZONE;              // 22
+    const I_D = 12;
+    const I_H = 24;                     // aligns with G
+    const I_BOTTOM_AFF = LOFT_UNDERSIDE - I_H; // 60
+    // G = corner upper over corner storage only · W door on stair face (= F)
+    const G_NLEG_W = CORNER;            // 24" — along N from new wall to E
+    const G_NLEG_D = 12;
+    const G_ELEG_D = CORNER;            // 24" — W door face = new wall / stair face (= F)
+    const G_ELEG_NS = 24;               // N–S run of E-leg (butts F)
+    const CORNER_L = '24';
+    const TOTAL_L = '70';
+    const G_NLEG_L = '24';
+    const I_W_L = '22';
+    const G_HEIGHT = 24;
+    const G_BOTTOM_AFF = LOFT_UNDERSIDE - G_HEIGHT; // 60 — shared bottom line w/ F + I
+    const G_CLEAR = G_BOTTOM_AFF - COUNTER_AFF;  // ≈21.43 above counter
+    const F_TOP_AFF = RISER * 6;                // ≈77.14" — F tread (equal-riser schedule)
+    const F_HEIGHT = F_TOP_AFF - G_BOTTOM_AFF;  // ≈17.14" — bottom aligned to G
+
+    if (STOVE_BASE + SINK_ZONE !== KIT) throw new Error('Stove + sink zone must sum to kitchenette');
+    if (KIT + CORNER !== TOTAL) throw new Error('Kit+corner must equal total');
+    if (STOVE_W > STOVE_BASE) throw new Error('Stove wider than stove base');
+    if (Math.abs(SINK + SINK_INSET_W + SINK_INSET_E - SINK_ZONE) > 1e-9) throw new Error('Sink + insets must fill sink zone');
+    if (STOVE_D > COUNTER_D) throw new Error('Stove deeper than counter');
+    if (Math.abs(RISER * 7 - LOFT_AFF) > 1e-9) throw new Error('Risers must sum to loft height');
+    if (Math.abs(COUNTER_AFF - RISER * 3) > 1e-9) throw new Error('Counter must be 3 risers AFF');
+    if (G_HEIGHT !== 24) throw new Error('G upper height should be 24"');
+    if (LOFT_THICK !== 6) throw new Error('Loft floor thickness should be 6"');
+    if (OTR_W !== 24 || OTR_H !== 18) throw new Error('OTR should be 24" W × 18" H');
+    if (OTR_W + I_W + G_NLEG_W !== TOTAL) throw new Error('OTR + I + G must span total');
+    if (I_W !== SINK_ZONE) throw new Error('I upper must match sink zone width');
+    if (G_NLEG_W !== CORNER) throw new Error('G N-leg should equal corner bay');
+    if (I_H !== G_HEIGHT || I_BOTTOM_AFF !== G_BOTTOM_AFF) throw new Error('I must align with G');
+    if (G_ELEG_D !== CORNER) throw new Error('G E-leg depth should match corner-storage / stair face plane');
+    if (Math.abs(CORNER - 24) > 1e-9) throw new Error('Corner / new wall should be 24" from E frame');
+    if (Math.abs((G_BOTTOM_AFF + F_HEIGHT) - F_TOP_AFF) > 1e-9) throw new Error('F must sit on G bottom line');
+    if (OTR_BOTTOM_AFF <= COUNTER_AFF) throw new Error('OTR must stay above counter');
+    if (G_BOTTOM_AFF !== 60) throw new Error('G bottom should be 60" AFF (84 underside − 24")');
+    if (OTR_W <= STOVE_W) throw new Error('OTR should be wider than stove (standard overhang)');
+
+    const loftTopY = affY(LOFT_AFF);           // finished floor top
+    const loftY = affY(LOFT_UNDERSIDE);        // hang plane (= underside)
+    const counterTopY = affY(COUNTER_AFF);
+    const counterBotY = affY(COUNTER_AFF - COUNTER_THICK);
+    const gBottomY = affY(G_BOTTOM_AFF);
+    const otrBotY = affY(OTR_BOTTOM_AFF);
+
+    const xKit0 = xAt(0), xKit1 = xAt(KIT), xEnd = xAt(TOTAL);
+    const xStove0 = xAt(0), xStove1 = xAt(STOVE_BASE);
+    const xSinkZone0 = xStove1, xSinkZone1 = xKit1;
+    const xSink0 = xAt(SINK_FROM_WEST), xSink1 = xAt(SINK_FROM_WEST + SINK);
+    const xCorner0 = xKit1, xCorner1 = xEnd;
+    const xOtr0 = xKit0, xOtr1 = xAt(OTR_W);
+    const xI0 = xOtr1, xI1 = xAt(OTR_W + I_W); // I upper over sink
+    const xG0 = xI1;                           // G corner starts at new wall plane
+    const xG_stile = xG0;                      // W door face = new wall / stair plane
+    const iCx = (xI0 + xI1) / 2;
+    const gElegCx = (xG0 + xEnd) / 2;
+    const gUpCx = (xG0 + xEnd) / 2;
+    const iBotY = affY(I_BOTTOM_AFF);
+    const sinkCx = (xSink0 + xSink1) / 2;
+    const stoveCx = xAt(STOVE_W / 2); // stove appliance sits at W end of proud section
+    const stoveBaseCx = (xStove0 + xStove1) / 2;
+    const xJog = xAt(JOG);
+    const otrCx = (xOtr0 + xOtr1) / 2;
+    const cornerCx = (xCorner0 + xCorner1) / 2;
+    const sinkZoneCx = (xSinkZone0 + xSinkZone1) / 2;
+    const VB_H = FLOOR_Y + 70;
+    const VB_W = xEnd + 120; // room for single 6' scale person on the right
+
+    // Single clean 6'-0" scale person (uniform S px/")
+    const scalePeople = (anchorX) => {
+      const H = px(72);
+      const headR = px(3);
+      const headY = FLOOR_Y - H + headR;
+      const torsoTop = headY + headR + px(0.5);
+      const hipY = FLOOR_Y - px(40);
+      const cx = px(8);
+      const bodyW = px(5);
+      return `
+      <g id="scale-person-north" transform="translate(${anchorX},0)" opacity="0.95">
+        <g fill="#8aa4b8" stroke="#cdd9e5" stroke-width="1">
+          <circle cx="${cx}" cy="${headY}" r="${headR}"/>
+          <rect x="${cx - bodyW/2}" y="${torsoTop}" width="${bodyW}" height="${hipY - torsoTop}" rx="2"/>
+          <rect x="${cx - bodyW/2}" y="${hipY}" width="${bodyW*0.4}" height="${FLOOR_Y - hipY}" rx="1.5"/>
+          <rect x="${cx + bodyW*0.1}" y="${hipY}" width="${bodyW*0.4}" height="${FLOOR_Y - hipY}" rx="1.5"/>
+          <rect x="${cx - bodyW/2 - px(2.2)}" y="${torsoTop + px(2)}" width="${px(2)}" height="${px(18)}" rx="1"/>
+          <rect x="${cx + bodyW/2}" y="${torsoTop + px(2)}" width="${px(2)}" height="${px(18)}" rx="1"/>
+        </g>
+        <line x1="${px(18)}" y1="${FLOOR_Y - H}" x2="${px(18)}" y2="${FLOOR_Y}" stroke="#79b8ff" stroke-width="1"/>
+        <line x1="${px(17)}" y1="${FLOOR_Y - H}" x2="${px(19)}" y2="${FLOOR_Y - H}"/>
+        <line x1="${px(17)}" y1="${FLOOR_Y}" x2="${px(19)}" y2="${FLOOR_Y}"/>
+        <text x="${px(22)}" y="${FLOOR_Y - H/2}" fill="#79b8ff" font-size="8" font-weight="bold">6'-0"</text>
+        <text x="${cx}" y="${FLOOR_Y + 14}" fill="#6a8fa8" font-size="6" text-anchor="middle">SCALE</text>
+      </g>`;
+    };
+
+    const svg = `
+    <svg viewBox="0 0 ${VB_W} ${VB_H}" width="${Math.min(640, VB_W)}" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New',monospace">
+
+      <text x="16" y="18" fill="#6a8fa8" font-size="8">◀ WEST</text>
+      <text x="${VB_W - 80}" y="18" fill="#6a8fa8" font-size="8">EAST ▶</text>
+      <text x="${VB_W/2}" y="18" fill="#5cb85c" font-size="7" text-anchor="middle">UNIFORM SCALE · ${S} px = 1"</text>
+
+      <g stroke="#5cb85c" fill="#5cb85c" stroke-width="1.2">
+        <line x1="${VB_W - 90}" y1="36" x2="${VB_W - 90 + px(12)}" y2="36"/>
+        <line x1="${VB_W - 90}" y1="32" x2="${VB_W - 90}" y2="40"/>
+        <line x1="${VB_W - 90 + px(12)}" y1="32" x2="${VB_W - 90 + px(12)}" y2="40"/>
+        <text x="${VB_W - 90 + px(6)}" y="30" font-size="6" text-anchor="middle" stroke="none">12" bar</text>
+      </g>
+
+      <line x1="16" y1="${FLOOR_Y}" x2="${VB_W - 20}" y2="${FLOOR_Y}" stroke="#6a8fa8" stroke-width="1.4"/>
+      <text x="40" y="${FLOOR_Y + 14}" fill="#6a8fa8" font-size="8">MAIN-ROOM FLOOR (0")</text>
+
+      <g stroke="#26405a" stroke-width="0.7" stroke-dasharray="3,3">
+        <line x1="30" y1="${loftTopY}" x2="${xEnd + 30}" y2="${loftTopY}"/>
+        <line x1="30" y1="${loftY}" x2="${xEnd + 30}" y2="${loftY}"/>
+        <line x1="30" y1="${counterTopY}" x2="${xEnd + 30}" y2="${counterTopY}"/>
+      </g>
+      <g fill="#5a7a96" font-size="6.5" text-anchor="start">
+        <text x="${xEnd + 20}" y="${loftTopY + 4}">${LOFT_AFF}" loft top</text>
+        <text x="${xEnd + 20}" y="${loftY + 4}">${LOFT_UNDERSIDE}" underside</text>
+        <text x="${xEnd + 20}" y="${counterTopY + 4}">≈${COUNTER_AFF.toFixed(1)}" counter</text>
+      </g>
+
+      <rect x="${xKit0}" y="${loftTopY - 16}" width="${px(TOTAL)}" height="12" fill="#2a2118" stroke="#8a6a3a" stroke-width="1.2"/>
+      <text x="${(xKit0+xEnd)/2}" y="${loftTopY - 22}" fill="#b98a4a" font-size="7" text-anchor="middle">BATHROOM / DIVIDING WALL (recessed face — 10¼" N of main wall line)</text>
+      <!-- loft floor · 6" thick · cabinets hang from underside -->
+      <rect x="${xKit0}" y="${loftTopY}" width="${px(TOTAL)}" height="${loftY - loftTopY}" fill="#2a3a4a" stroke="#7fb1d8" stroke-width="1.2"/>
+      <text x="${(xKit0+xEnd)/2}" y="${(loftTopY+loftY)/2 + 3}" fill="#7fb1d8" font-size="6" text-anchor="middle">LOFT FLOOR ${LOFT_THICK}"</text>
+
+      <rect x="${xEnd}" y="${loftTopY}" width="12" height="${FLOOR_Y - loftTopY}" fill="#2a3a4a" stroke="#7fb1d8" stroke-width="1.2"/>
+      <text x="${xEnd + 6}" y="${(loftY+FLOOR_Y)/2}" fill="#7fb1d8" font-size="6" text-anchor="middle" transform="rotate(90,${xEnd + 6},${(loftY+FLOOR_Y)/2})">E FRAME</text>
+
+      <!-- OTR microwave/hood combo ${OTR_W}" × ${OTR_H}" · then G L-corner ${G_NLEG_W}" -->
+      <!-- OTR — flush to W wall, overhangs 20" stove · ends at wall jog (${OTR_W}" = JOG) -->
+      <rect x="${xOtr0}" y="${loftY}" width="${px(OTR_W)}" height="${otrBotY - loftY}" fill="#1a2836" stroke="#f0ad4e" stroke-width="1.4"/>
+      <rect x="${xOtr0 + px(2)}" y="${loftY + px(2)}" width="${px(OTR_W - 4)}" height="${otrBotY - loftY - px(8)}" fill="#0a121c" stroke="#f0ad4e" stroke-width="0.9"/>
+      <!-- door window -->
+      <rect x="${xOtr0 + px(4)}" y="${loftY + px(5)}" width="${px(OTR_W - 10)}" height="${px(OTR_H - 10)}" fill="none" stroke="#5a7a96" stroke-width="0.8"/>
+      <!-- fan/light strip in bottom (built into OTR) -->
+      <rect x="${xOtr0 + px(2)}" y="${otrBotY - px(4)}" width="${px(OTR_W - 4)}" height="${px(3)}" fill="#0d1b2a" stroke="#f0ad4e" stroke-width="0.8"/>
+      <circle cx="${otrCx - px(6)}" cy="${otrBotY - px(2.5)}" r="${px(1)}" fill="none" stroke="#f0ad4e" stroke-width="0.8"/>
+      <circle cx="${otrCx + px(6)}" cy="${otrBotY - px(2.5)}" r="${px(1)}" fill="none" stroke="#f0ad4e" stroke-width="0.8"/>
+      <text x="${otrCx}" y="${loftY + (otrBotY-loftY)/2 - 2}" fill="#f0ad4e" font-size="8" text-anchor="middle">OTR</text>
+      <text x="${otrCx}" y="${loftY + (otrBotY-loftY)/2 + 10}" fill="#f0ad4e" font-size="5.5" text-anchor="middle">${OTR_W}" × ${OTR_H}"</text>
+      <!-- wall jog mark through OTR (OTR crosses into recess) -->
+      <line x1="${xJog}" y1="${loftY}" x2="${xJog}" y2="${otrBotY}" stroke="#e3b341" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- I — UPPER OVER SINK · ${I_W}" W × ${I_D}" D × ${I_H}" H · between OTR and G -->
+      <rect x="${xI0}" y="${loftY}" width="${px(I_W)}" height="${gBottomY - loftY}" fill="#16222e" stroke="#5a7a96" stroke-width="1.3"/>
+      <rect x="${xI0 + px((I_W - 20.5) / 2)}" y="${loftY + px((I_H - 22.5) / 2)}" width="${px(20.5)}" height="${px(22.5)}" fill="#0d1b2a" stroke="#e3b341" stroke-width="1.2"/>
+      <circle cx="${xI0 + px(I_W - 3)}" cy="${loftY + (gBottomY-loftY)/2}" r="1.6" fill="#e3b341"/>
+      <text x="${iCx}" y="${loftY + (gBottomY-loftY)/2 + 4}" fill="#9fb4c4" font-size="16" text-anchor="middle">I</text>
+
+      <!-- G CORNER · ${G_NLEG_W}" over corner storage · W door on stair face · bottom @ ${G_BOTTOM_AFF}" -->
+      <rect x="${xG0}" y="${loftY}" width="${px(G_NLEG_W)}" height="${gBottomY - loftY}" fill="#16222e" stroke="#5a7a96" stroke-width="1.3"/>
+      <line x1="${xG_stile}" y1="${loftY}" x2="${xG_stile}" y2="${gBottomY}" stroke="#e3b341" stroke-width="1.6"/>
+      <rect x="${xG0 + px(1)}" y="${loftY + px(1)}" width="${px(G_ELEG_D - 2)}" height="${gBottomY - loftY - px(2)}" fill="#101a24" stroke="#5a7a96" stroke-width="1"/>
+      <line x1="${xG_stile + px(0.5)}" y1="${loftY + px((G_HEIGHT - 22.5) / 2)}" x2="${xG_stile + px(0.5)}" y2="${loftY + px((G_HEIGHT - 22.5) / 2 + 22.5)}" stroke="#e3b341" stroke-width="2.5"/>
+      <text x="${gElegCx}" y="${loftY + (gBottomY-loftY)/2 + 4}" fill="#9fb4c4" font-size="14" text-anchor="middle">G</text>
+
+      <!-- kitchenette ${KIT}" -->
+      <rect x="${xKit0}" y="${counterBotY}" width="${px(KIT)}" height="${FLOOR_Y - counterBotY}" fill="#16222e" stroke="#5a7a96" stroke-width="1.3"/>
+
+      <!-- stove section ${STOVE_BASE}" (proud) · 20" base + 4" strip @ jog -->
+      <rect x="${xStove0 + px(1)}" y="${counterBotY + px(2)}" width="${px(STOVE_W - 2)}" height="${FLOOR_Y - counterBotY - px(4)}" fill="#0d1b2a" stroke="#3a4654" stroke-width="0.8"/>
+      <circle cx="${stoveCx}" cy="${(counterBotY + FLOOR_Y)/2 + 10}" r="1.8" fill="#5a7a96"/>
+      <text x="${stoveCx}" y="${(counterBotY + FLOOR_Y)/2}" fill="#f0ad4e" font-size="6.5" text-anchor="middle">STOVE</text>
+      <!-- 4" strip between stove base and jog (proud side) -->
+      <rect x="${xAt(STOVE_W) + px(0.5)}" y="${counterBotY + px(2)}" width="${px(STOVE_BASE - STOVE_W - 1)}" height="${FLOOR_Y - counterBotY - px(4)}" fill="#1a2836" stroke="#3a4654" stroke-width="0.7"/>
+      <!-- wall jog line (behind cabinets — fronts stay flush) -->
+      <line x1="${xJog}" y1="${counterBotY}" x2="${xJog}" y2="${FLOOR_Y}" stroke="#e3b341" stroke-width="1.4" stroke-dasharray="5,3"/>
+
+      <!-- sink zone ${SINK_ZONE}" — pair of doors; sink opening flush to jog -->
+      <rect x="${xSinkZone0 + px(1)}" y="${counterBotY + px(2)}" width="${px(SINK_ZONE/2 - 1.5)}" height="${FLOOR_Y - counterBotY - px(4)}" fill="#0d1b2a" stroke="#3a4654" stroke-width="0.8"/>
+      <rect x="${xSinkZone0 + px(SINK_ZONE/2 + 0.5)}" y="${counterBotY + px(2)}" width="${px(SINK_ZONE/2 - 1.5)}" height="${FLOOR_Y - counterBotY - px(4)}" fill="#0d1b2a" stroke="#3a4654" stroke-width="0.8"/>
+      <circle cx="${xSinkZone0 + px(SINK_ZONE/4)}" cy="${(counterBotY + FLOOR_Y)/2 + 10}" r="1.8" fill="#5a7a96"/>
+      <circle cx="${xSinkZone0 + px(3*SINK_ZONE/4)}" cy="${(counterBotY + FLOOR_Y)/2 + 10}" r="1.8" fill="#5a7a96"/>
+      <text x="${sinkZoneCx}" y="${(counterBotY + FLOOR_Y)/2}" fill="#79b8ff" font-size="6.5" text-anchor="middle">SINK</text>
+
+      <!-- 1" finished end panel · WEST (left) of stove base · covers exposed cabinet side -->
+      <rect x="${xAt(-STOVE_END)}" y="${counterBotY}" width="${px(STOVE_END)}" height="${FLOOR_Y - counterBotY}" fill="#caa46a" stroke="#7a5a26" stroke-width="0.9"/>
+      <text x="${xAt(-STOVE_END) - 4}" y="${(counterBotY + FLOOR_Y)/2}" fill="#caa46a" font-size="5.5" text-anchor="end" transform="rotate(-90,${xAt(-STOVE_END) - 4},${(counterBotY + FLOOR_Y)/2})">1" finished end</text>
+
+      <!-- counter · overhangs west to cover the finished end -->
+      <rect x="${xAt(-STOVE_END)}" y="${counterTopY}" width="${px(TOTAL + STOVE_END)}" height="${px(COUNTER_THICK)}" fill="#caa46a" stroke="#7a5a26" stroke-width="0.8"/>
+
+      <!-- 20" stove -->
+      <rect x="${xStove0}" y="${counterTopY - px(5)}" width="${px(STOVE_W)}" height="${px(5)}" fill="#0d1b2a" stroke="#f0ad4e" stroke-width="1.2" rx="2"/>
+      <circle cx="${stoveCx - px(5)}" cy="${counterTopY - px(2.5)}" r="${px(1.3)}" fill="none" stroke="#f0ad4e" stroke-width="1"/>
+      <circle cx="${stoveCx + px(5)}" cy="${counterTopY - px(2.5)}" r="${px(1.3)}" fill="none" stroke="#f0ad4e" stroke-width="1"/>
+      <text x="${stoveCx}" y="${counterTopY - px(7)}" fill="#f0ad4e" font-size="5.5" text-anchor="middle">${STOVE_W}" STOVE</text>
+
+      <!-- sink opening ${SINK_L} × ${SINK_D_L} · W edge flush to wall jog -->
+      <rect x="${xSink0}" y="${counterTopY - px(5)}" width="${px(SINK)}" height="${px(5)}" fill="#0d1b2a" stroke="#79b8ff" stroke-width="1.3" rx="2"/>
+      <rect x="${xSink0 + px(1.5)}" y="${counterTopY - px(3.5)}" width="${px(SINK - 3)}" height="${px(2.5)}" fill="none" stroke="#79b8ff" stroke-width="0.9" rx="1"/>
+      <line x1="${sinkCx}" y1="${counterTopY}" x2="${sinkCx}" y2="${counterTopY - px(8)}" stroke="#79b8ff" stroke-width="2"/>
+      <path d="M ${sinkCx} ${counterTopY - px(8)} H ${sinkCx - px(3)}" fill="none" stroke="#79b8ff" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="${sinkCx}" cy="${counterTopY}" r="2.5" fill="#79b8ff"/>
+      <text x="${sinkCx}" y="${counterTopY - px(10)}" fill="#79b8ff" font-size="6.5" text-anchor="middle">${SINK_L} × ${SINK_D_L} SINK</text>
+
+      <!-- corner base ${CORNER}" — reach-in storage, accessed through sink base (no blind framing) -->
+      <rect x="${xCorner0}" y="${counterBotY}" width="${px(CORNER)}" height="${FLOOR_Y - counterBotY}" fill="#101a24" stroke="#5a7a96" stroke-width="1.3"/>
+      <text x="${cornerCx}" y="${(counterBotY + FLOOR_Y)/2 - 4}" fill="#6a8fa8" font-size="6" text-anchor="middle">CORNER STORAGE</text>
+      <text x="${cornerCx}" y="${(counterBotY + FLOOR_Y)/2 + 8}" fill="#6a8fa8" font-size="5.5" text-anchor="middle">reach-in via sink base</text>
+
+      <g stroke="#e3b341" stroke-width="0.7" fill="#e3b341" font-size="6">
+        <line x1="${xEnd + 16}" y1="${gBottomY}" x2="${xEnd + 16}" y2="${counterTopY}"/>
+        <line x1="${xEnd + 12}" y1="${gBottomY}" x2="${xEnd + 20}" y2="${gBottomY}"/>
+        <line x1="${xEnd + 12}" y1="${counterTopY}" x2="${xEnd + 20}" y2="${counterTopY}"/>
+        <text x="${xEnd + 28}" y="${(gBottomY+counterTopY)/2}" stroke="none">${G_CLEAR.toFixed(1)}"</text>
+      </g>
+
+      <!-- bay dims — ticks on true edges -->
+      <g stroke="#f0ad4e" stroke-width="0.8" fill="#f0ad4e" font-size="6.5">
+        <line x1="${xStove0}" y1="${FLOOR_Y + 20}" x2="${xStove1}" y2="${FLOOR_Y + 20}"/>
+        <line x1="${xStove0}" y1="${FLOOR_Y + 16}" x2="${xStove0}" y2="${FLOOR_Y + 24}"/>
+        <line x1="${xStove1}" y1="${FLOOR_Y + 16}" x2="${xStove1}" y2="${FLOOR_Y + 24}"/>
+        <text x="${stoveBaseCx}" y="${FLOOR_Y + 34}" text-anchor="middle" stroke="none">${STOVE_BASE}"</text>
+      </g>
+      <g stroke="#79b8ff" stroke-width="0.8" fill="#79b8ff" font-size="6.5">
+        <line x1="${xSink0}" y1="${FLOOR_Y + 20}" x2="${xSink1}" y2="${FLOOR_Y + 20}"/>
+        <line x1="${xSink0}" y1="${FLOOR_Y + 16}" x2="${xSink0}" y2="${FLOOR_Y + 24}"/>
+        <line x1="${xSink1}" y1="${FLOOR_Y + 16}" x2="${xSink1}" y2="${FLOOR_Y + 24}"/>
+        <text x="${sinkCx}" y="${FLOOR_Y + 34}" text-anchor="middle" stroke="none">${SINK_L}</text>
+      </g>
+      <g stroke="#cdd9e5" stroke-width="0.7" fill="#cdd9e5" font-size="6.5">
+        <line x1="${xCorner0}" y1="${FLOOR_Y + 20}" x2="${xCorner1}" y2="${FLOOR_Y + 20}"/>
+        <line x1="${xCorner0}" y1="${FLOOR_Y + 16}" x2="${xCorner0}" y2="${FLOOR_Y + 24}"/>
+        <line x1="${xCorner1}" y1="${FLOOR_Y + 16}" x2="${xCorner1}" y2="${FLOOR_Y + 24}"/>
+        <text x="${cornerCx}" y="${FLOOR_Y + 34}" text-anchor="middle">${CORNER_L}"</text>
+      </g>
+      <g stroke="#f0ad4e" stroke-width="1.1" fill="#f0ad4e" font-size="7">
+        <line x1="${xAt(-STOVE_END)}" y1="${FLOOR_Y + 46}" x2="${xEnd}" y2="${FLOOR_Y + 46}"/>
+        <line x1="${xAt(-STOVE_END)}" y1="${FLOOR_Y + 41}" x2="${xAt(-STOVE_END)}" y2="${FLOOR_Y + 51}"/>
+        <line x1="${xEnd}" y1="${FLOOR_Y + 41}" x2="${xEnd}" y2="${FLOOR_Y + 51}"/>
+        <text x="${(xAt(-STOVE_END)+xEnd)/2}" y="${FLOOR_Y + 62}" text-anchor="middle" stroke="none">80¼" (${TOTAL_L}" cabinets + 1" finished end)</text>
+      </g>
+
+      <g stroke="#cdd9e5" stroke-width="0.6" fill="#cdd9e5" font-size="6.5">
+        <line x1="18" y1="${FLOOR_Y}" x2="18" y2="${loftTopY}"/>
+        <line x1="14" y1="${FLOOR_Y}" x2="22" y2="${FLOOR_Y}"/>
+        <line x1="14" y1="${loftTopY}" x2="22" y2="${loftTopY}"/>
+        <text x="8" y="${(FLOOR_Y+loftTopY)/2}" transform="rotate(90,8,${(FLOOR_Y+loftTopY)/2})">${LOFT_AFF}"</text>
+      </g>
+
+      ${scalePeople(xEnd + 44)}
+    </svg>`;
+
+    document.getElementById('north-elev-root').innerHTML = svg;
+  })();
+  </script>
+
+
+<!-- PLAN VIEW -->
+  <div class="diagram-wrap" style="margin-top:24px;">
+    <p class="diagram-title">Plan view · stair face from E · N recess · counter front STRAIGHT · 80⅛" N–S run</p>
+    <svg viewBox="0 0 560 520" width="560" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New',monospace">
+      <!--
+        Scale 3.5 px/in. E frame x=470. NEW WALL / stair face @ 24" from E → x=353.6.
+        Kitchenette TOTAL 79¼" from E → west end x=192.6. JOG/OTR end @ +24" → x=276.6.
+      -->
+
+      <!-- west wall -->
+      <rect x="34" y="71.9" width="16" height="384.1" fill="#2a3a4a" stroke="#7fb1d8" stroke-width="1.2"/>
+      <text x="42" y="250" fill="#7fb1d8" font-size="6.5" text-anchor="middle" transform="rotate(90,42,250)">WEST WALL</text>
+
+      <!-- bathroom / dividing wall (north) — jog @ 2'-0" east of counter W end -->
+      <rect x="262.6" y="36" width="207.4" height="14" fill="#2a2118" stroke="#8a6a3a" stroke-width="1.2"/>
+      <rect x="262.6" y="36" width="14" height="49.9" fill="#2a2118" stroke="#8a6a3a" stroke-width="1.2"/>
+      <rect x="50" y="71.9" width="226.6" height="14" fill="#2a2118" stroke="#8a6a3a" stroke-width="1.2"/>
+      <text x="55" y="66" fill="#b98a4a" font-size="6.5">BATHROOM WALL</text>
+      <text x="300" y="30" fill="#b98a4a" font-size="6">recess 10¼" N</text>
+
+      <!-- NEW WALL @ 24" from E (stair / G face plane) -->
+      <rect x="350" y="36" width="7" height="14" fill="#8a6a3a" stroke="#e3b341" stroke-width="1.2"/>
+
+      <!-- jog dims — kept above wall so they don't sit on OTR -->
+      <g stroke="#e3b341" stroke-width="0.7" fill="#e3b341" font-size="5.5">
+        <line x1="192.6" y1="22" x2="276.6" y2="22"/>
+        <line x1="192.6" y1="18" x2="192.6" y2="26"/><line x1="276.6" y1="18" x2="276.6" y2="26"/>
+        <text x="234.6" y="16" text-anchor="middle" stroke="none">2'-0" to jog</text>
+        <line x1="256" y1="36" x2="256" y2="85.9"/>
+        <line x1="252" y1="36" x2="260" y2="36"/><line x1="252" y1="85.9" x2="260" y2="85.9"/>
+        <text x="249" y="64" text-anchor="end" stroke="none">10¼"</text>
+      </g>
+      <!-- 24" dim E frame → new wall -->
+      <g stroke="#79b8ff" stroke-width="0.8" fill="#79b8ff" font-size="6">
+        <line x1="353.6" y1="18" x2="470" y2="18"/>
+        <line x1="353.6" y1="14" x2="353.6" y2="22"/><line x1="470" y1="14" x2="470" y2="22"/>
+        <text x="411.8" y="14" text-anchor="middle" stroke="none">24"</text>
+      </g>
+
+      <!-- east wall -->
+      <rect x="470" y="36" width="16" height="420" fill="#2a3a4a" stroke="#7fb1d8" stroke-width="1.2"/>
+      <text x="478" y="250" fill="#7fb1d8" font-size="6.5" text-anchor="middle" transform="rotate(90,478,250)">EAST FRAME (unfin.)</text>
+
+      <!-- overall width dim -->
+      <g stroke="#cdd9e5" stroke-width="0.6" fill="#cdd9e5" font-size="7">
+        <line x1="50" y1="470" x2="470" y2="470"/>
+        <line x1="50" y1="466" x2="50" y2="474"/><line x1="470" y1="466" x2="470" y2="474"/>
+        <text x="260" y="486" text-anchor="middle">10'-0" INTERIOR CLEAR</text>
+      </g>
+
+      <!-- loft overhang · MEASURED: 16" over stove (proud wall) · 24" at E/far corner (recessed) -->
+      <polygon points="50,85.9 276.6,85.9 276.6,50 470,50 470,134 276.6,134 276.6,141.9 50,141.9" fill="#7fb1d8" opacity="0.12"/>
+      <polygon points="50,85.9 276.6,85.9 276.6,50 470,50 470,134 276.6,134 276.6,141.9 50,141.9" fill="none" stroke="#7fb1d8" stroke-width="1.2" stroke-dasharray="5,3"/>
+      <polyline points="50,141.9 276.6,141.9 276.6,134 470,134" fill="none" stroke="#7fb1d8" stroke-width="1.8"/>
+      <text x="160" y="130" fill="#7fb1d8" font-size="6.5" text-anchor="middle">LOFT 16" (stove)</text>
+      <text x="370" y="122" fill="#7fb1d8" font-size="6.5" text-anchor="middle">LOFT 24" (corner)</text>
+
+      <!-- ══ KITCHENETTE ══
+        kit0=192.6 · jog/OTR=276.6 · face/new wall=353.6 · E=470
+        I upper 22" over sink · G corner 24"
+      -->
+
+      <!-- counter · butcher block · STRAIGHT front @ y=162.9 · extends 1" (3.5px) W over finished end -->
+      <polygon points="189.1,85.9 276.6,85.9 276.6,50 470,50 470,162.9 189.1,162.9" fill="#caa46a" stroke="#7a5a26" stroke-width="1"/>
+      <!-- 1" finished end panel · left (west) of stove base -->
+      <rect x="189.1" y="85.9" width="3.5" height="77" fill="#caa46a" stroke="#7a5a26" stroke-width="0.9"/>
+      <text x="186" y="126" fill="#caa46a" font-size="4.5" text-anchor="end" transform="rotate(-90,186,126)">1" fin. end</text>
+      <!-- corner storage under G — reach-in, accessed through sink base (no blind framing) -->
+      <text x="411.8" y="112" fill="#6a8fa8" font-size="5" text-anchor="middle">corner storage</text>
+      <text x="411.8" y="120" fill="#6a8fa8" font-size="4.5" text-anchor="middle">reach-in via sink base</text>
+      <!-- access opening: sink base connects into corner (gap in partition) -->
+      <path d="M 340 130 H 372" fill="none" stroke="#5cb85c" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <polygon points="372,130 366,127 366,133" fill="#5cb85c"/>
+      <!-- new wall / stair face — opens at sink for corner access -->
+      <line x1="353.6" y1="50" x2="353.6" y2="122" stroke="#e3b341" stroke-width="1.6" stroke-dasharray="4,2"/>
+      <line x1="353.6" y1="138" x2="353.6" y2="342.2" stroke="#e3b341" stroke-width="1.6" stroke-dasharray="4,2"/>
+      <text x="348" y="165" fill="#e3b341" font-size="5" text-anchor="end">NEW WALL</text>
+
+      <!-- stove -->
+      <rect x="192.6" y="87.9" width="70" height="75" fill="#0d1b2a" stroke="#f0ad4e" stroke-width="1.3" rx="2"/>
+      <circle cx="210" cy="110" r="7" fill="none" stroke="#f0ad4e" stroke-width="1"/>
+      <circle cx="245" cy="110" r="7" fill="none" stroke="#f0ad4e" stroke-width="1"/>
+      <circle cx="210" cy="140" r="7" fill="none" stroke="#f0ad4e" stroke-width="1"/>
+      <circle cx="245" cy="140" r="7" fill="none" stroke="#f0ad4e" stroke-width="1"/>
+      <text x="227.6" y="158" fill="#f0ad4e" font-size="5.5" text-anchor="middle">20" STOVE</text>
+
+      <!-- OTR outline only — label above, not on burners -->
+      <rect x="192.6" y="50" width="84" height="35.9" fill="none" stroke="#f0ad4e" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="234.6" y="64" fill="#f0ad4e" font-size="6" text-anchor="middle">OTR 24×18</text>
+
+      <!-- I — upper over sink (N of sink, next to G) -->
+      <rect x="276.6" y="50" width="77" height="42" fill="#16222e" opacity="0.7" stroke="#79b8ff" stroke-width="1.5"/>
+      <line x1="276.6" y1="92" x2="353.6" y2="92" stroke="#e3b341" stroke-width="2"/>
+      <text x="315.1" y="76" fill="#9fb4c4" font-size="16" text-anchor="middle">I</text>
+
+      <!-- G corner -->
+      <polygon points="353.6,50 470,50 470,134 353.6,134" fill="#16222e" opacity="0.5" stroke="#e3b341" stroke-width="1.4" stroke-dasharray="4,2"/>
+      <line x1="353.6" y1="50" x2="353.6" y2="134" stroke="#e3b341" stroke-width="2.2"/>
+      <text x="411.8" y="92" fill="#9fb4c4" font-size="14" text-anchor="middle">G</text>
+
+      <!-- sink cutout 20 × 16 (show-through) · overall bowl ~21×23 · W edge flush to jog -->
+      <rect x="276.6" y="73.7" width="70" height="56" fill="#0d1b2a" stroke="#79b8ff" stroke-width="1.2" rx="3"/>
+      <ellipse cx="311.6" cy="101.7" rx="28" ry="20" fill="none" stroke="#79b8ff" stroke-width="1"/>
+      <text x="311.6" y="148" fill="#79b8ff" font-size="5.5" text-anchor="middle">20 × 16</text>
+
+      <!-- bay dims under stove/sink only — stop at new wall so they don't cut stairs -->
+      <g stroke="#cdd9e5" stroke-width="0.6" fill="#cdd9e5" font-size="6">
+        <line x1="192.6" y1="170" x2="276.6" y2="170"/>
+        <line x1="192.6" y1="166" x2="192.6" y2="174"/><line x1="276.6" y1="166" x2="276.6" y2="174"/>
+        <text x="234.6" y="182" text-anchor="middle" fill="#f0ad4e">24"</text>
+        <line x1="276.6" y1="170" x2="353.6" y2="170"/>
+        <line x1="353.6" y1="166" x2="353.6" y2="174"/>
+        <text x="315.1" y="182" text-anchor="middle" fill="#79b8ff">22"</text>
+      </g>
+      <line x1="192.6" y1="85.9" x2="192.6" y2="162.9" stroke="#f0ad4e" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- ══ STAIR RUN · face @ 24" from E ══ -->
+      <!-- Counter slab = 35¼" deep (x=346.6) — 2" overhang past F/E/D @ 353.6 -->
+
+      <rect x="346.6" y="134" width="123.4" height="116.8" fill="#caa46a" stroke="#7a5a26" stroke-width="1"/>
+      <!-- H under-counter (dashed) · F tread above same bay -->
+      <rect x="353.6" y="139" width="116.4" height="36.6" fill="none" stroke="#e3b341" stroke-width="1.1" stroke-dasharray="4,2"/>
+      <rect x="353.6" y="175.6" width="116.4" height="75.2" fill="none" stroke="#5cb85c" stroke-width="1.2" stroke-dasharray="4,2"/>
+
+      <rect x="353.6" y="134" width="116.4" height="41.6" fill="#16222e" stroke="#5a7a96" stroke-width="1.2"/>
+      <rect x="353.6" y="175.6" width="116.4" height="37.6" fill="#16222e" stroke="#5a7a96" stroke-width="1.2"/>
+      <rect x="353.6" y="213.2" width="116.4" height="37.6" fill="#16222e" stroke="#5a7a96" stroke-width="1.2"/>
+
+      <rect x="315.1" y="250.8" width="154.9" height="91.4" fill="#16222e" stroke="#5a7a96" stroke-width="1.4"/>
+      <rect x="346.6" y="250.8" width="123.4" height="45.7" fill="#caa46a" stroke="#7a5a26" stroke-width="1.2"/>
+      <rect x="346.6" y="296.5" width="123.4" height="45.7" fill="#1a2836" stroke="#5a7a96" stroke-width="1.2"/>
+
+      <g stroke="#caa46a" stroke-width="1.3">
+        <line x1="353.6" y1="175.6" x2="470" y2="175.6"/>
+        <line x1="353.6" y1="213.2" x2="470" y2="213.2"/>
+        <line x1="346.6" y1="250.8" x2="470" y2="250.8"/>
+        <line x1="346.6" y1="296.5" x2="470" y2="296.5"/>
+        <line x1="315.1" y1="342.2" x2="470" y2="342.2"/>
+      </g>
+      <line x1="315.1" y1="250.8" x2="315.1" y2="342.2" stroke="#caa46a" stroke-width="1.5"/>
+      <line x1="315.1" y1="296.5" x2="470" y2="296.5" stroke="#e3b341" stroke-width="1" stroke-dasharray="4,2"/>
+
+      <line x1="353.6" y1="134" x2="353.6" y2="250.8" stroke="#79b8ff" stroke-width="1.5"/>
+      <line x1="346.6" y1="250.8" x2="346.6" y2="342.2" stroke="#79b8ff" stroke-width="1.5"/>
+
+      <g fill="#9fb4c4" font-size="10" text-anchor="middle">
+        <text x="411.8" y="158">F</text>
+        <text x="360" y="170" fill="#e3b341" font-size="8">H</text>
+        <text x="411.8" y="198">E</text>
+        <text x="411.8" y="236">D</text>
+        <text x="408" y="278" fill="#7a5a26">C</text>
+        <text x="408" y="322">B</text>
+      </g>
+      <text x="330" y="300" fill="#9fb4c4" font-size="11" text-anchor="middle">A</text>
+
+      <g stroke="#cdd9e5" stroke-width="0.7" fill="#cdd9e5" font-size="5.5">
+        <line x1="480" y1="50" x2="480" y2="342.2"/>
+        <line x1="476" y1="50" x2="484" y2="50"/>
+        <line x1="476" y1="134" x2="484" y2="134"/>
+        <line x1="476" y1="175.6" x2="484" y2="175.6"/>
+        <line x1="476" y1="250.8" x2="484" y2="250.8"/>
+        <line x1="476" y1="342.2" x2="484" y2="342.2"/>
+        <text x="488" y="90" stroke="none" fill="#e3b341">G 24"</text>
+        <text x="488" y="158" stroke="none" fill="#e3b341">H 11⅞"</text>
+        <text x="488" y="215" stroke="none" fill="#5cb85c">fridge 21½"</text>
+        <text x="488" y="296" stroke="none">A 18½"</text>
+      </g>
+      <g stroke="#79b8ff" stroke-width="1.1" fill="#79b8ff" font-size="7">
+        <line x1="540" y1="50" x2="540" y2="342.2"/>
+        <line x1="536" y1="50" x2="544" y2="50"/><line x1="536" y1="342.2" x2="544" y2="342.2"/>
+        <text x="551" y="196" text-anchor="middle" transform="rotate(90,551,196)" stroke="none">80⅛" RUN</text>
+      </g>
+
+      <g fill="#7abfe0" stroke="#7abfe0">
+        <line x1="315.1" y1="354" x2="346.6" y2="354" stroke-width="1"/>
+        <line x1="315.1" y1="350" x2="315.1" y2="358"/><line x1="346.6" y1="350" x2="346.6" y2="358"/>
+        <text x="330.8" y="368" font-size="5.5" text-anchor="middle" stroke="none">~9" ledge</text>
+      </g>
+      <g stroke="#cdd9e5" stroke-width="0.6" fill="#cdd9e5" font-size="5.5">
+        <line x1="346.6" y1="354" x2="470" y2="354"/>
+        <line x1="346.6" y1="350" x2="346.6" y2="358"/><line x1="470" y1="350" x2="470" y2="358"/>
+        <text x="408" y="368" text-anchor="middle">C/B 35¼"</text>
+      </g>
+
+      <line x1="170" y1="322" x2="170" y2="144" stroke="#5cb85c" stroke-width="1.3"/>
+      <polygon points="170,134 166,146 174,146" fill="#5cb85c"/>
+      <text x="160" y="238" fill="#5cb85c" font-size="6.5" text-anchor="middle" transform="rotate(90,160,238)">UP</text>
+
+      <text x="192.6" y="400" fill="#6a8fa8" font-size="5.5">A–I · I = upper over sink · stove/sink bases unlettered · H under F</text>
+      <text x="55" y="500" fill="#6a8fa8" font-size="6">N↑ · S↓ · W← · E→</text>
+    </svg>
+  </div>
+
+  <!-- ═══════════════ CABINET BOX BREAKDOWN ═══════════════ -->
+  <div class="cutlist">
+    <h2>Cabinet Box Breakdown — piece list per box</h2>
+    <p class="note">
+      Default material: ¾" plywood boxes · ¼" ply backs · 1×2 poplar face frames · treads get ¾" hardwood or butcher-block caps.
+      Heights follow the equal-riser schedule (90" ÷ 7 ≈ 12⅞" per rise); box height below = carcass only, cap/tread adds ¾".
+      Letters <strong>A–I</strong> mark every cabinet box (H = under-counter drawer · <strong>I = upper over sink</strong>, N of sink next to G). Verify in the field before cutting.
+      Door sizes are <strong>face-frame overlay</strong> (≈1½" stile/rail reveal from box face) — confirm hinge style before cutting.
+    </p>
+    <p class="note" style="border-color:#1e3a5f;background:#0c1620;color:#8fb8d8;">
+      <strong>FACE FRAMES</strong> — each box below now lists its frame assembly (shaded rows). Stock is <strong>1×2 poplar</strong> (¾" × 1½" actual).
+      Convention: <strong>stiles run the full face height</strong> (2 per box, one each side); <strong>rails fit between the stiles</strong>, so rail length = face width − 3" (two 1½" stiles).
+      Add a <strong>mid rail</strong> for each stacked door/drawer split; double-door boxes butt with no center stile. Assemble with pocket screws or dowels, glue, then attach to the box front flush with the outer edges.
+    </p>
+
+    <div class="doorsched">
+      <h3>Door / Drawer Schedule — all fronts</h3>
+      <table>
+        <tr><th>Cab</th><th>Front</th><th>Qty</th><th>Size (W × H)</th><th>Face / notes</th></tr>
+        <tr><td>A</td><td>Drawer front</td><td>1</td><td class="sz">24¾ × 10½</td><td>W face of seat · under tread</td></tr>
+        <tr><td>B</td><td>Door</td><td>1</td><td class="sz">11⅝ × 11</td><td>W face · sits on A</td></tr>
+        <tr><td>C</td><td>Upper door</td><td>1</td><td class="sz">11⅝ × 10</td><td>W face · under counter</td></tr>
+        <tr><td>C</td><td>Lower door</td><td>1</td><td class="sz">11⅝ × 12</td><td>W face · mid rail between</td></tr>
+        <tr><td>D</td><td>Door</td><td>1</td><td class="sz">9⅜ × 11</td><td>W face · on counter</td></tr>
+        <tr><td>E</td><td>Door</td><td>1</td><td class="sz">9⅜ × 23½</td><td>W face · tall panel over fridge</td></tr>
+        <tr><td>F</td><td>Door</td><td>1</td><td class="sz">10½ × 15</td><td>W face · floating step</td></tr>
+        <tr><td>H</td><td>Drawer front</td><td>1</td><td class="sz">10½ × 10</td><td>W face · top drawer</td></tr>
+        <tr><td>H</td><td>Lower door</td><td>1</td><td class="sz">10½ × 22</td><td>W face · below drawer</td></tr>
+        <tr><td>I</td><td>Door</td><td>1</td><td class="sz">20½ × 22½</td><td>south face · upper over sink · N of sink · next to G</td></tr>
+        <tr><td>G</td><td>W door</td><td>1</td><td class="sz">14½ × 22½</td><td>west face · corner over corner storage · stair plane (= F)</td></tr>
+        <tr><td>Stove base</td><td>Door</td><td>1</td><td class="sz">18 × 24</td><td>S face · or open shelf</td></tr>
+        <tr><td>Sink base</td><td>Door pair</td><td>2</td><td class="sz">10½ × 30</td><td>S face · hinged outer</td></tr>
+        <tr class="none"><td>Corner storage</td><td>—</td><td>—</td><td>—</td><td>no door · reach-in through sink base (open partition)</td></tr>
+        <tr class="none"><td>OTR</td><td>—</td><td>—</td><td>—</td><td>appliance · no cabinet door</td></tr>
+      </table>
+    </div>
+
+    <h3>A — Base step / seat · 44¼" W (E–W) × 26⅛" D (N–S) · top @ 12⅞" AFF</h3>
+    <p class="doorline"><strong>DOORS:</strong> Drawer front 24¾ × 10½</p>
+    <table>
+      <tr><th>Piece</th><th>Qty</th><th>Size (¾" ply unless noted)</th><th>Notes</th></tr>
+      <tr><td>Side panels (N + S)</td><td>2</td><td>26⅛ × 12⅛</td><td>run front-to-back · widened so fridge can sit under F/E line</td></tr>
+      <tr><td>Front + back panels</td><td>2</td><td>42¾ × 12⅛</td><td>fit between sides · deeper bay to new wall</td></tr>
+      <tr><td>Mid divider</td><td>1</td><td>26⅛ × 12⅛</td><td>under tread seam / supports C &amp; B above</td></tr>
+      <tr><td>Tread / seat cap</td><td>1</td><td>44¼ × 26⅛ × ¾ hardwood</td><td>~9" ledge exposed W of C/B</td></tr>
+      <tr><td>Toe cleats, 2×2</td><td>2</td><td>26⅛ long</td><td>anchor to floor</td></tr>
+      <tr class="doorrow"><td>Drawer front</td><td>1</td><td>24¾ × 10½</td><td>W face under tread · face-frame overlay</td></tr>
+      <tr class="ffhead"><td>FACE FRAME</td><td colspan="3">1×2 poplar (¾ × 1½ actual) · W face · overall 26⅛ W × 12⅞ H · 1 drawer opening</td></tr>
+      <tr class="ffrow"><td>Stiles (L + R)</td><td>2</td><td>1½ × 12⅞</td><td>full height · flush to box sides</td></tr>
+      <tr class="ffrow"><td>Rails (top + bottom)</td><td>2</td><td>1½ × 23⅛</td><td>between stiles (26⅛ − 3)</td></tr>
+    </table>
+
+    <h3>B — Step 2 · 35¼" D (E–W) × ~13¹/₁₆" W (N–S) · sits on A · top @ 25¾" AFF</h3>
+    <p class="doorline"><strong>DOORS:</strong> Door 11⅝ × 11</p>
+    <table>
+      <tr><th>Piece</th><th>Qty</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>Side panels (N + S)</td><td>2</td><td>35¼ × 12⅛</td><td>2" proud of F/E/D face plane</td></tr>
+      <tr><td>Front + back panels</td><td>2</td><td>~11½ × 12⅛</td><td>half of A N–S</td></tr>
+      <tr><td>Tread cap</td><td>1</td><td>35¼ × ~13¹/₁₆ × ¾ hardwood</td><td>nosing flush W face</td></tr>
+      <tr class="doorrow"><td>Door</td><td>1</td><td>11⅝ × 11</td><td>W face · face-frame overlay</td></tr>
+      <tr class="ffhead"><td>FACE FRAME</td><td colspan="3">1×2 poplar (¾ × 1½) · W face · overall ~13¹/₁₆ W × 12⅞ H · 1 door opening</td></tr>
+      <tr class="ffrow"><td>Stiles (L + R)</td><td>2</td><td>1½ × 12⅞</td><td>full height</td></tr>
+      <tr class="ffrow"><td>Rails (top + bottom)</td><td>2</td><td>1½ × ~10¹/₁₆</td><td>between stiles (13¹/₁₆ − 3)</td></tr>
+    </table>
+
+    <h3>C — Step 3 / counter-height box · 35¼" D × ~13¹/₁₆" W · sits on A · body stops under counter (top @ 38⅝" incl. counter)</h3>
+    <p class="doorline"><strong>DOORS:</strong> Upper 11⅝ × 10 · Lower 11⅝ × 12</p>
+    <table>
+      <tr><th>Piece</th><th>Qty</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>Side panels (N + S)</td><td>2</td><td>35¼ × 24¼</td><td>height = 38⅝ − 1½ counter − 12⅞ (A)</td></tr>
+      <tr><td>Front + back panels</td><td>2</td><td>~11½ × 24¼</td><td>half of A N–S</td></tr>
+      <tr><td>Top stretchers, 4" wide</td><td>2</td><td>~11½ × 4</td><td>counter screws down into these</td></tr>
+      <tr><td>Cap</td><td>—</td><td>—</td><td>none — stair counter slab is the tread</td></tr>
+      <tr class="doorrow"><td>Upper door</td><td>1</td><td>11⅝ × 10</td><td>W face · above mid rail</td></tr>
+      <tr class="doorrow"><td>Lower door</td><td>1</td><td>11⅝ × 12</td><td>W face · below mid rail</td></tr>
+      <tr class="ffhead"><td>FACE FRAME</td><td colspan="3">1×2 poplar (¾ × 1½) · W face · overall ~13¹/₁₆ W × 24¼ H · 2 stacked door openings</td></tr>
+      <tr class="ffrow"><td>Stiles (L + R)</td><td>2</td><td>1½ × 24¼</td><td>full height</td></tr>
+      <tr class="ffrow"><td>Rails (top + mid + bottom)</td><td>3</td><td>1½ × ~10¹/₁₆</td><td>mid rail splits upper/lower door (13¹/₁₆ − 3)</td></tr>
+    </table>
+
+    <h3>D — Step 4 · 24" D × ~10¾" W · sits ON counter · 12⅞" H (top @ 51⅜")</h3>
+    <p class="doorline"><strong>DOORS:</strong> Door 9⅜ × 11</p>
+    <table>
+      <tr><th>Piece</th><th>Qty</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>Side panels (N + S)</td><td>2</td><td>24 × 12⅛</td><td>face = new wall plane · 2" counter reveal vs C/B</td></tr>
+      <tr><td>Front + back panels</td><td>2</td><td>~13½ × 12⅛</td><td>E bay 15" N–S (stretched) · with D fills 25¾" fridge bay</td></tr>
+      <tr><td>Tread cap</td><td>1</td><td>24 × ~10¾ × ¾ hardwood</td><td>&nbsp;</td></tr>
+      <tr><td>Wall cleat, 2×2</td><td>1</td><td>~10¾ long</td><td>lag to E-wall framing</td></tr>
+      <tr class="doorrow"><td>Door</td><td>1</td><td>9⅜ × 11</td><td>W face · face-frame overlay</td></tr>
+      <tr class="ffhead"><td>FACE FRAME</td><td colspan="3">1×2 poplar (¾ × 1½) · W face · overall ~10¾ W × 12⅞ H · 1 door opening</td></tr>
+      <tr class="ffrow"><td>Stiles (L + R)</td><td>2</td><td>1½ × 12⅞</td><td>full height</td></tr>
+      <tr class="ffrow"><td>Rails (top + bottom)</td><td>2</td><td>1½ × ~7¾</td><td>between stiles (10¾ − 3)</td></tr>
+    </table>
+
+    <h3>E — Step 5 · 24" D × ~10¾" W · sits ON counter · 25¾" H (top @ 64¼")</h3>
+    <p class="doorline"><strong>DOORS:</strong> Door 9⅜ × 23½</p>
+    <table>
+      <tr><th>Piece</th><th>Qty</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>Side panels (N + S)</td><td>2</td><td>24 × 25</td><td>N edge on F/E line (= fridge N edge)</td></tr>
+      <tr><td>Front + back panels</td><td>2</td><td>~9¼ × 25</td><td>half of 21½" fridge bay (with D)</td></tr>
+      <tr><td>Tread cap</td><td>1</td><td>24 × ~10¾ × ¾ hardwood</td><td>&nbsp;</td></tr>
+      <tr><td>Wall cleats, 2×2</td><td>2</td><td>~10¾ long</td><td>top + mid, lag to E wall</td></tr>
+      <tr class="doorrow"><td>Door</td><td>1</td><td>9⅜ × 23½</td><td>W face · tall panel</td></tr>
+      <tr class="ffhead"><td>FACE FRAME</td><td colspan="3">1×2 poplar (¾ × 1½) · W face · overall ~10¾ W × 25 H · 1 tall door opening</td></tr>
+      <tr class="ffrow"><td>Stiles (L + R)</td><td>2</td><td>1½ × 25</td><td>full height</td></tr>
+      <tr class="ffrow"><td>Rails (top + bottom)</td><td>2</td><td>1½ × ~7¾</td><td>between stiles (10¾ − 3)</td></tr>
+    </table>
+
+    <h3>F — Step 6 · floating · 24" D × 11⅞" W · bottom @ 60" (= G bottom) · ≈17⅛" H (top @ 77⅛")</h3>
+    <p class="doorline"><strong>DOORS:</strong> Door 10½ × 15</p>
+    <table>
+      <tr><th>Piece</th><th>Qty</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>Side panels (N + S)</td><td>2</td><td>24 × 16⅜</td><td>N side butts G E-leg S end — faces align @ new wall 24" · S edge = F/E line</td></tr>
+      <tr><td>Front + bottom panels</td><td>2</td><td>10⅜ × 16⅜ / 24 × 10⅜</td><td>bottom shows — finish grade · N–S = 11⅞" (= H below)</td></tr>
+      <tr><td>Tread cap</td><td>1</td><td>24 × 11⅞ × ¾ hardwood</td><td>&nbsp;</td></tr>
+      <tr><td>Wall cleat, 2×2 + steel angle</td><td>2</td><td>11⅞ long</td><td>floating box carries a person — through-bolt to studs</td></tr>
+      <tr class="doorrow"><td>Door</td><td>1</td><td>10½ × 15</td><td>W face · face-frame overlay</td></tr>
+      <tr class="ffhead"><td>FACE FRAME</td><td colspan="3">1×2 poplar (¾ × 1½) · W face · overall 11⅞ W × 16⅜ H · 1 door opening</td></tr>
+      <tr class="ffrow"><td>Stiles (L + R)</td><td>2</td><td>1½ × 16⅜</td><td>full height</td></tr>
+      <tr class="ffrow"><td>Rails (top + bottom)</td><td>2</td><td>1½ × 8⅞</td><td>between stiles (11⅞ − 3)</td></tr>
+    </table>
+
+    <h3>H — Under-counter DRAWER cab · 24" D × 11⅞" W (N–S) · under F · left of fridge · 37⅛" H to counter</h3>
+    <p class="doorline"><strong>DOORS:</strong> Drawer front 10½ × 10 · Lower door 10½ × 22</p>
+    <table>
+      <tr><th>Piece</th><th>Qty</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>Side panels (N + S)</td><td>2</td><td>24 × 37⅛</td><td>N butts corner storage · S butts fridge opening · face = new wall plane</td></tr>
+      <tr><td>Bottom</td><td>1</td><td>10⅜ × 24</td><td>on 2×4 toe-kick frame</td></tr>
+      <tr><td>Top stretchers</td><td>2</td><td>10⅜ × 4</td><td>counter screws down · leave clearance for drawer</td></tr>
+      <tr><td>Back, ¼" ply</td><td>1</td><td>11⅞ × 37⅛</td><td>&nbsp;</td></tr>
+      <tr><td>Drawer box</td><td>1</td><td>~9½ W × ~28 D × ~8 H</td><td>full-extension slides · top drawer under counter</td></tr>
+      <tr class="doorrow"><td>Drawer front</td><td>1</td><td>10½ × 10</td><td>face-frame overlay · top drawer</td></tr>
+      <tr class="doorrow"><td>Lower door</td><td>1</td><td>10½ × 22</td><td>below drawer · optional shelf inside</td></tr>
+      <tr class="ffhead"><td>FACE FRAME</td><td colspan="3">1×2 poplar (¾ × 1½) · W face · overall 11⅞ W × 37⅛ H · drawer over door</td></tr>
+      <tr class="ffrow"><td>Stiles (L + R)</td><td>2</td><td>1½ × 37⅛</td><td>full height</td></tr>
+      <tr class="ffrow"><td>Rails (top + mid + bottom)</td><td>3</td><td>1½ × 8⅞</td><td>mid rail splits drawer / door (11⅞ − 3)</td></tr>
+    </table>
+
+    <h3>I — UPPER OVER SINK · 22" W × 12" D × 24" H · straight N of sink · between OTR and G · bottom @ 60"</h3>
+    <p class="doorline"><strong>DOORS:</strong> Door 20½ × 22½</p>
+    <table>
+      <tr><th>Piece</th><th>Qty</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>Top + bottom</td><td>2</td><td>20½ × 12</td><td>between sides</td></tr>
+      <tr><td>Side panels (W + E)</td><td>2</td><td>12 × 24</td><td>W butts OTR · E butts G</td></tr>
+      <tr><td>Back, ¼" ply</td><td>1</td><td>22 × 24</td><td>against recessed N wall</td></tr>
+      <tr class="doorrow"><td>Door</td><td>1</td><td>20½ × 22½</td><td>south-facing · over sink back counter</td></tr>
+      <tr class="ffhead"><td>FACE FRAME</td><td colspan="3">1×2 poplar (¾ × 1½) · S face · overall 22 W × 24 H · 1 door opening</td></tr>
+      <tr class="ffrow"><td>Stiles (L + R)</td><td>2</td><td>1½ × 24</td><td>full height</td></tr>
+      <tr class="ffrow"><td>Rails (top + bottom)</td><td>2</td><td>1½ × 19</td><td>between stiles (22 − 3)</td></tr>
+      <tr><td>Wall cleats, 2×2</td><td>2</td><td>into N framing</td><td>hang from loft underside @ 84"</td></tr>
+    </table>
+
+    <h3>G — CORNER UPPER · 24" E–W × 24" N–S × 12–24" D · 24" H · over corner storage · bottom @ 60" · W door</h3>
+    <p class="doorline"><strong>DOORS:</strong> W door 14½ × 22½</p>
+    <table>
+      <tr><th>Piece</th><th>Qty</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>Top + bottom</td><td>2</td><td>22½ × 24</td><td>or L-blank for N return 24 × 12</td></tr>
+      <tr><td>S end panel</td><td>1</td><td>24 × 24</td><td>butts F — faces align @ 24" plane</td></tr>
+      <tr><td>W end / N return</td><td>1</td><td>12 × 24</td><td>butts I</td></tr>
+      <tr><td>Back panels, ¼" ply</td><td>2</td><td>24 × 24 + 24 × 24</td><td>against N wall + E wall</td></tr>
+      <tr class="doorrow"><td>W door</td><td>1</td><td>14½ × 22½</td><td>hinged at N stile · swings W over deep counter</td></tr>
+      <tr class="ffhead"><td>FACE FRAME</td><td colspan="3">1×2 poplar (¾ × 1½) · W face on stair plane · overall 24 W (N–S) × 24 H · door @ N + fixed filler @ S</td></tr>
+      <tr class="ffrow"><td>Stiles (N outer + mid)</td><td>2</td><td>1½ × 24</td><td>N stile = inside-corner hinge stile · mid stile between door + filler</td></tr>
+      <tr class="ffrow"><td>Rails (top + bottom)</td><td>2</td><td>1½ × ~14</td><td>bound the 14½ door opening</td></tr>
+      <tr class="ffrow"><td>Fixed filler (S toward F)</td><td>1</td><td>~8 × 24</td><td>frame + panel or ¾ ply · closes W face to F</td></tr>
+      <tr><td>Wall cleats, 2×2</td><td>3</td><td>into N + E framing</td><td>hang from loft underside @ 84"</td></tr>
+    </table>
+
+    <h3>OTR microwave/hood combo · 24" W × 18" H × ~15" D · bottom @ 66" · over 20" stove</h3>
+    <p class="doorline" style="color:#6a8fa8;border-color:#1e3a5f;background:#0a1420;"><strong style="color:#6a8fa8;">DOORS:</strong> none — appliance</p>
+    <table>
+      <tr><th>Piece</th><th>Qty</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>Appliance</td><td>1</td><td>24" W × 18" H × ~15" D</td><td>compact OTR · fan + light in bottom · flush to W wall · overhangs 20" stove · ends at wall jog · butts G N-leg</td></tr>
+      <tr><td>Mounting kit</td><td>1</td><td>per model</td><td>wall plate + loft underside / upper cabinet bracket — follow manufacturer</td></tr>
+      <tr><td>Outlet</td><td>1</td><td>dedicated 20A</td><td>behind unit · confirm cord exit before mounting</td></tr>
+      <tr><td>Vent</td><td>1</td><td>duct or recirc</td><td>decide before install — charcoal filter if recirculating</td></tr>
+    </table>
+
+    <h3>Stove base · 20" W × 23½" D × 37⅛" H (counter 38⅝ incl. 1½" butcher block) · 1" finished end on W</h3>
+    <p class="doorline"><strong>DOORS:</strong> Door 18 × 24 <span style="color:#6a8fa8;">(or open shelf)</span></p>
+    <table>
+      <tr><th>Piece</th><th>Qty</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>Side panels</td><td>2</td><td>23½ × 37⅛</td><td>depth = 23½" stove · W side is exposed (gets finished end)</td></tr>
+      <tr><td><strong>Finished end panel (W)</strong></td><td>1</td><td>1 × 23½ × 37⅛</td><td>applied to exposed W side · finished/veneer face out · counter overhangs it</td></tr>
+      <tr><td>Bottom</td><td>1</td><td>18½ × 22</td><td>on 2×4 toe-kick frame</td></tr>
+      <tr><td>Top stretchers</td><td>2</td><td>18½ × 4</td><td>&nbsp;</td></tr>
+      <tr><td>Back, ¼" ply</td><td>1</td><td>20 × 37⅛</td><td>&nbsp;</td></tr>
+      <tr class="doorrow"><td>Door or open shelf</td><td>1</td><td>18 × 24</td><td>slide-in 20" range sits on counter above</td></tr>
+      <tr class="ffhead"><td>FACE FRAME</td><td colspan="3">1×2 poplar (¾ × 1½) · S face · overall 20 W × 37⅛ H · 1 door opening (wide top rail under range)</td></tr>
+      <tr class="ffrow"><td>Stiles (L + R)</td><td>2</td><td>1½ × 37⅛</td><td>full height · L stile lands on finished end</td></tr>
+      <tr class="ffrow"><td>Rails (top + bottom)</td><td>2</td><td>1½ × 17</td><td>between stiles (20 − 3) · top rail packs out to counter</td></tr>
+      <tr><td>4" strip @ jog</td><td>1</td><td>4 × 37⅛ filler + 2×2 cleat</td><td>between stove base and sink base · front flush with both</td></tr>
+    </table>
+
+    <h3>Sink base · 22" W × 23½" D box × 37⅛" H · front flush w/ stove base · 10¼" recess cavity behind · E side opens to corner storage</h3>
+    <p class="doorline"><strong>DOORS:</strong> Door pair 10½ × 30 ×2</p>
+    <table>
+      <tr><th>Piece</th><th>Qty</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>Side panel (W only)</td><td>1</td><td>23½ × 37⅛</td><td>23½"-deep box, held to the STRAIGHT front line · 10¼" gap to recessed wall behind</td></tr>
+      <tr><td>E side — open</td><td>0</td><td>—</td><td>leave open (or add removable panel) so the NE corner storage is reachable through this cabinet</td></tr>
+      <tr><td>Bottom</td><td>1</td><td>20½ × 22</td><td>on 2×4 toe-kick frame</td></tr>
+      <tr><td>Top stretchers</td><td>2</td><td>20½ × 4</td><td>front one drops for sink bowl · cutout <strong>20 × 16</strong> show-through (overall bowl ~21×23) · W edge flush to wall jog</td></tr>
+      <tr><td>Back, ¼" ply</td><td>1</td><td>22 × 37⅛</td><td>cut for supply + drain</td></tr>
+      <tr><td>Wall standoffs, 2×4</td><td>2</td><td>10¼ blocking</td><td>tie box back to recessed wall · counter above spans the cavity</td></tr>
+      <tr class="doorrow"><td>Doors</td><td>2</td><td>10½ × 30</td><td>pair · hinged outer</td></tr>
+      <tr class="ffhead"><td>FACE FRAME</td><td colspan="3">1×2 poplar (¾ × 1½) · S face · overall 22 W × 37⅛ H · double-door opening</td></tr>
+      <tr class="ffrow"><td>Stiles (L + R)</td><td>2</td><td>1½ × 37⅛</td><td>full height · no center stile (butt doors)</td></tr>
+      <tr class="ffrow"><td>Rails (top + bottom)</td><td>2</td><td>1½ × 19</td><td>between stiles (22 − 3) · top rail drops for sink bowl</td></tr>
+    </table>
+
+    <h3>Corner storage · 24" × 24" footprint · reach-in via sink base (no blind framing)</h3>
+    <p class="doorline" style="color:#6a8fa8;border-color:#1e3a5f;background:#0a1420;"><strong style="color:#6a8fa8;">DOORS:</strong> none — accessed by reaching through the open sink-base partition</p>
+    <table>
+      <tr><th>Piece</th><th>Qty</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>2×4 corner posts</td><td>2</td><td>37⅛ long</td><td>new wall + E frame carry the other corners</td></tr>
+      <tr><td>2×4 rails</td><td>4</td><td>top + base pairs</td><td>counter lands on top rails</td></tr>
+      <tr><td>New wall (2×4)</td><td>1</td><td>24" from unfinished E frame · leave stud bay open at sink</td><td>stair/G face plane · gap by sink base = reach-in access</td></tr>
+      <tr><td>Corner shelf (optional)</td><td>1</td><td>~33 × 22 × ¾ ply</td><td>lay-in shelf on the base rails to hold pots/small appliances</td></tr>
+    </table>
+
+    <h3>Counters — butcher block, 1½"</h3>
+    <table>
+      <tr><th>Piece</th><th>Qty</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>Kitchenette slab (N wall)</td><td>1</td><td>79¼ long · STRAIGHT front · 23½" deep W section / 33¾" deep E of jog</td><td>cut from 79¼ × 33¾ blank, notch the BACK at the stove end · covers corner storage · sink cutout <strong>20 × 16</strong> (show-through; bowl ~21×23) + stove cutout</td></tr>
+      <tr><td>Stair slab (E wall)</td><td>1</td><td>~47½ × 35¼</td><td>from G/F line S through end of C · butt-joins kit slab @ corner</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+(function () {
+  // ── Cut-list illustrations · 2 px = 1" for box pieces; face frames scale separately
+  const S = 2, PAD = 8;
+
+  // Oblique box: W = width (front), D = depth (recedes up-right), H = height.
+  function isoBox(W, D, H, detail) {
+    const w = W * S, h = H * S, dx = D * S * 0.5, dy = D * S * 0.32;
+    const x = PAD, y = PAD + dy;
+    const width = w + dx + 2 * PAD, height = h + dy + 2 * PAD;
+    let det = '';
+    (detail || []).forEach(f => {
+      const fx = x + f.fx * w, fy = y + f.fy * h, fw = f.fw * w, fh = f.fh * h;
+      if (f.t === 'drawer') {
+        det += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="#0d1b2a" stroke="#e3b341" stroke-width="1"/>` +
+               `<rect x="${fx + fw / 2 - 6}" y="${fy + fh / 2 - 1.2}" width="12" height="2.4" fill="#5a7a96"/>`;
+      } else if (f.t === 'door') {
+        det += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="#0d1b2a" stroke="#3a4654" stroke-width="0.9"/>` +
+               `<circle cx="${fx + fw - 4}" cy="${fy + fh / 2}" r="1.6" fill="#5a7a96"/>`;
+      }
+    });
+    return `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="${x},${y} ${x + dx},${y - dy} ${x + dx + w},${y - dy} ${x + w},${y}" fill="#1a2836" stroke="#5a7a96" stroke-width="1"/>
+      <polygon points="${x + w},${y} ${x + dx + w},${y - dy} ${x + dx + w},${y - dy + h} ${x + w},${y + h}" fill="#101a24" stroke="#5a7a96" stroke-width="1"/>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#16222e" stroke="#79b8ff" stroke-width="1.2"/>
+      ${det}</svg>`;
+  }
+
+  // Flat piece. type: panel | tread | door | back | cleat | stile | rail | filler
+  function flat(w, h, type) {
+    const pw = Math.max(w * S, 3), ph = Math.max(h * S, 3);
+    const width = pw + 2 * PAD, height = ph + 2 * PAD;
+    let body;
+    if (type === 'tread') {
+      body = `<rect x="${PAD}" y="${PAD}" width="${pw}" height="${ph}" fill="#caa46a" stroke="#7a5a26" stroke-width="1.2"/>`;
+    } else if (type === 'door') {
+      body = `<rect x="${PAD}" y="${PAD}" width="${pw}" height="${ph}" fill="#0d1b2a" stroke="#e3b341" stroke-width="1.1"/>` +
+             `<circle cx="${PAD + pw - 4}" cy="${PAD + ph / 2}" r="1.8" fill="#5a7a96"/>`;
+    } else if (type === 'back') {
+      body = `<rect x="${PAD}" y="${PAD}" width="${pw}" height="${ph}" fill="#101a24" stroke="#5a7a96" stroke-width="1" stroke-dasharray="4,2"/>`;
+    } else if (type === 'cleat') {
+      body = `<rect x="${PAD}" y="${PAD}" width="${pw}" height="${ph}" fill="#2a2118" stroke="#8a6a3a" stroke-width="1"/>`;
+    } else if (type === 'stile') {
+      body = `<rect x="${PAD}" y="${PAD}" width="${pw}" height="${ph}" fill="#1a3048" stroke="#8fb8d8" stroke-width="1.2"/>` +
+             `<text x="${PAD + pw / 2}" y="${PAD + ph / 2 + 3}" fill="#8fb8d8" font-size="7" font-family="'Courier New',monospace" text-anchor="middle">S</text>`;
+    } else if (type === 'rail') {
+      body = `<rect x="${PAD}" y="${PAD}" width="${pw}" height="${ph}" fill="#1a3048" stroke="#8fb8d8" stroke-width="1.2"/>` +
+             `<text x="${PAD + pw / 2}" y="${PAD + ph / 2 + 3}" fill="#8fb8d8" font-size="7" font-family="'Courier New',monospace" text-anchor="middle">R</text>`;
+    } else if (type === 'filler') {
+      body = `<rect x="${PAD}" y="${PAD}" width="${pw}" height="${ph}" fill="#101a24" stroke="#6a8fa8" stroke-width="1.1"/>` +
+             `<text x="${PAD + pw / 2}" y="${PAD + ph / 2 + 3}" fill="#6a8fa8" font-size="6" font-family="'Courier New',monospace" text-anchor="middle">filler</text>`;
+    } else {
+      body = `<rect x="${PAD}" y="${PAD}" width="${pw}" height="${ph}" fill="#16222e" stroke="#79b8ff" stroke-width="1.1"/>`;
+    }
+    return `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+  }
+
+  // Face-frame assembly elevation with labeled stiles / rails / openings
+  function faceFrame(ff) {
+    const SW = ff.stileW || 1.5;
+    const RH = ff.railH || 1.5;
+    const W = ff.W, H = ff.H;
+    const fs = Math.min(4.2, 150 / Math.max(W, H));
+    const x0 = PAD + 18, y0 = PAD + 14;
+    const w = W * fs, h = H * fs;
+    const sw = SW * fs, rh = RH * fs;
+    const svgW = w + 2 * PAD + 36, svgH = h + 2 * PAD + 28;
+    const font = `font-family="'Courier New',monospace"`;
+    let parts = '';
+
+    parts += `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#0a1420" stroke="#3a4654" stroke-width="0.7" stroke-dasharray="3,2"/>`;
+    parts += `<rect x="${x0}" y="${y0}" width="${sw}" height="${h}" fill="#1a3048" stroke="#8fb8d8" stroke-width="1.1"/>`;
+    parts += `<rect x="${x0 + w - sw}" y="${y0}" width="${sw}" height="${h}" fill="#1a3048" stroke="#8fb8d8" stroke-width="1.1"/>`;
+    parts += `<text x="${x0 + sw / 2}" y="${y0 + h / 2}" fill="#8fb8d8" font-size="6" ${font} text-anchor="middle" transform="rotate(-90,${x0 + sw / 2},${y0 + h / 2})">STILE</text>`;
+    parts += `<text x="${x0 + w - sw / 2}" y="${y0 + h / 2}" fill="#8fb8d8" font-size="6" ${font} text-anchor="middle" transform="rotate(-90,${x0 + w - sw / 2},${y0 + h / 2})">STILE</text>`;
+
+    const innerW = w - 2 * sw;
+    const railX = x0 + sw;
+
+    if (ff.layout === 'stack') {
+      const opens = ff.openings;
+      let y = y0;
+      parts += `<rect x="${railX}" y="${y}" width="${innerW}" height="${rh}" fill="#1a3048" stroke="#8fb8d8" stroke-width="1.1"/>`;
+      parts += `<text x="${railX + innerW / 2}" y="${y + rh / 2 + 2}" fill="#8fb8d8" font-size="5.5" ${font} text-anchor="middle">RAIL</text>`;
+      y += rh;
+      opens.forEach((op, i) => {
+        const oh = op.h * fs;
+        parts += `<rect x="${railX}" y="${y}" width="${innerW}" height="${oh}" fill="#0d1b2a" stroke="#3a4654" stroke-width="0.8"/>`;
+        parts += `<text x="${railX + innerW / 2}" y="${y + oh / 2 + 2}" fill="#e3b341" font-size="6" ${font} text-anchor="middle">${op.label}</text>`;
+        y += oh;
+        if (i < opens.length - 1) {
+          parts += `<rect x="${railX}" y="${y}" width="${innerW}" height="${rh}" fill="#1a3048" stroke="#8fb8d8" stroke-width="1.1"/>`;
+          parts += `<text x="${railX + innerW / 2}" y="${y + rh / 2 + 2}" fill="#8fb8d8" font-size="5.5" ${font} text-anchor="middle">MID</text>`;
+          y += rh;
+        }
+      });
+      parts += `<rect x="${railX}" y="${y0 + h - rh}" width="${innerW}" height="${rh}" fill="#1a3048" stroke="#8fb8d8" stroke-width="1.1"/>`;
+      parts += `<text x="${railX + innerW / 2}" y="${y0 + h - rh / 2 + 2}" fill="#8fb8d8" font-size="5.5" ${font} text-anchor="middle">RAIL</text>`;
+    } else if (ff.layout === 'g') {
+      const doorW = (ff.doorW || 14.5) * fs;
+      const midX = x0 + sw + doorW;
+      parts += `<rect x="${railX}" y="${y0}" width="${doorW}" height="${rh}" fill="#1a3048" stroke="#8fb8d8" stroke-width="1.1"/>`;
+      parts += `<rect x="${railX}" y="${y0 + h - rh}" width="${doorW}" height="${rh}" fill="#1a3048" stroke="#8fb8d8" stroke-width="1.1"/>`;
+      parts += `<text x="${railX + doorW / 2}" y="${y0 + rh / 2 + 2}" fill="#8fb8d8" font-size="5" ${font} text-anchor="middle">RAIL</text>`;
+      parts += `<text x="${railX + doorW / 2}" y="${y0 + h - rh / 2 + 2}" fill="#8fb8d8" font-size="5" ${font} text-anchor="middle">RAIL</text>`;
+      parts += `<rect x="${railX}" y="${y0 + rh}" width="${doorW}" height="${h - 2 * rh}" fill="#0d1b2a" stroke="#3a4654" stroke-width="0.8"/>`;
+      parts += `<text x="${railX + doorW / 2}" y="${y0 + h / 2}" fill="#e3b341" font-size="6" ${font} text-anchor="middle">DOOR</text>`;
+      parts += `<text x="${railX + doorW / 2}" y="${y0 + h / 2 + 10}" fill="#e3b341" font-size="5" ${font} text-anchor="middle">14½ × 22½</text>`;
+      parts += `<rect x="${midX}" y="${y0}" width="${sw}" height="${h}" fill="#1a3048" stroke="#8fb8d8" stroke-width="1.1"/>`;
+      parts += `<text x="${midX + sw / 2}" y="${y0 + h / 2}" fill="#8fb8d8" font-size="5" ${font} text-anchor="middle" transform="rotate(-90,${midX + sw / 2},${y0 + h / 2})">MID</text>`;
+      const fillX = midX + sw;
+      const fillW = x0 + w - sw - fillX;
+      parts += `<rect x="${fillX}" y="${y0}" width="${fillW}" height="${h}" fill="#101a24" stroke="#6a8fa8" stroke-width="1"/>`;
+      parts += `<text x="${fillX + fillW / 2}" y="${y0 + h / 2}" fill="#6a8fa8" font-size="6" ${font} text-anchor="middle">FILLER</text>`;
+      parts += `<text x="${fillX + fillW / 2}" y="${y0 + h / 2 + 10}" fill="#6a8fa8" font-size="5" ${font} text-anchor="middle">~8" × 24"</text>`;
+    } else if (ff.layout === 'pair') {
+      parts += `<rect x="${railX}" y="${y0}" width="${innerW}" height="${rh}" fill="#1a3048" stroke="#8fb8d8" stroke-width="1.1"/>`;
+      parts += `<rect x="${railX}" y="${y0 + h - rh}" width="${innerW}" height="${rh}" fill="#1a3048" stroke="#8fb8d8" stroke-width="1.1"/>`;
+      parts += `<text x="${railX + innerW / 2}" y="${y0 + rh / 2 + 2}" fill="#8fb8d8" font-size="5.5" ${font} text-anchor="middle">RAIL</text>`;
+      parts += `<text x="${railX + innerW / 2}" y="${y0 + h - rh / 2 + 2}" fill="#8fb8d8" font-size="5.5" ${font} text-anchor="middle">RAIL</text>`;
+      const oh = h - 2 * rh;
+      parts += `<rect x="${railX}" y="${y0 + rh}" width="${innerW / 2 - 0.5}" height="${oh}" fill="#0d1b2a" stroke="#3a4654" stroke-width="0.8"/>`;
+      parts += `<rect x="${railX + innerW / 2 + 0.5}" y="${y0 + rh}" width="${innerW / 2 - 0.5}" height="${oh}" fill="#0d1b2a" stroke="#3a4654" stroke-width="0.8"/>`;
+      parts += `<text x="${railX + innerW / 4}" y="${y0 + h / 2 + 2}" fill="#e3b341" font-size="6" ${font} text-anchor="middle">DOOR</text>`;
+      parts += `<text x="${railX + 3 * innerW / 4}" y="${y0 + h / 2 + 2}" fill="#e3b341" font-size="6" ${font} text-anchor="middle">DOOR</text>`;
+      parts += `<text x="${railX + innerW / 2}" y="${y0 + h / 2 + 14}" fill="#6a8fa8" font-size="5" ${font} text-anchor="middle">no center stile</text>`;
+    } else {
+      parts += `<rect x="${railX}" y="${y0}" width="${innerW}" height="${rh}" fill="#1a3048" stroke="#8fb8d8" stroke-width="1.1"/>`;
+      parts += `<rect x="${railX}" y="${y0 + h - rh}" width="${innerW}" height="${rh}" fill="#1a3048" stroke="#8fb8d8" stroke-width="1.1"/>`;
+      parts += `<text x="${railX + innerW / 2}" y="${y0 + rh / 2 + 2}" fill="#8fb8d8" font-size="5.5" ${font} text-anchor="middle">RAIL</text>`;
+      parts += `<text x="${railX + innerW / 2}" y="${y0 + h - rh / 2 + 2}" fill="#8fb8d8" font-size="5.5" ${font} text-anchor="middle">RAIL</text>`;
+      const oh = h - 2 * rh;
+      const lab = (ff.openings && ff.openings[0] && ff.openings[0].label) || 'DOOR';
+      parts += `<rect x="${railX}" y="${y0 + rh}" width="${innerW}" height="${oh}" fill="#0d1b2a" stroke="#3a4654" stroke-width="0.8"/>`;
+      parts += `<text x="${railX + innerW / 2}" y="${y0 + h / 2 + 2}" fill="#e3b341" font-size="7" ${font} text-anchor="middle">${lab}</text>`;
+    }
+
+    parts += `<text x="${x0 + w / 2}" y="${y0 - 4}" fill="#9fb4c4" font-size="6" ${font} text-anchor="middle">${ff.capW || (W + '"')}</text>`;
+    parts += `<text x="${x0 - 4}" y="${y0 + h / 2}" fill="#9fb4c4" font-size="6" ${font} text-anchor="middle" transform="rotate(-90,${x0 - 4},${y0 + h / 2})">${ff.capH || (H + '"')}</text>`;
+
+    return `<svg width="${svgW}" height="${svgH}" xmlns="http://www.w3.org/2000/svg">${parts}</svg>`;
+  }
+
+  function gPlan() {
+    const width = 24 * S + 2 * PAD, height = 24 * S + 2 * PAD;
+    return `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+      <rect x="${PAD}" y="${PAD}" width="${24 * S}" height="${24 * S}" fill="#16222e" stroke="#79b8ff" stroke-width="1.2"/>
+      <line x1="${PAD}" y1="${PAD}" x2="${PAD}" y2="${PAD + 24 * S}" stroke="#e3b341" stroke-width="2.4"/>
+      <text x="${PAD + 16 * S}" y="${PAD + 12 * S}" fill="#9fb4c4" font-size="9" font-family="'Courier New',monospace" text-anchor="middle">G corner 24 × 24</text>
+      <text x="${PAD + 4 * S}" y="${PAD + 14 * S}" fill="#e3b341" font-size="7" font-family="'Courier New',monospace">W door ↑</text>
+    </svg>`;
+  }
+
+  const VIZ = {
+    A: { box: [44.25, 26.125, 12.875], cap: '44¼ W × 26⅛ D × 12⅞ H',
+      detail: [{ t: 'drawer', fx: 0.08, fy: 0.12, fw: 0.84, fh: 0.7 }],
+      ff: {
+        W: 26.125, H: 12.875, layout: 'single', capW: '26⅛"', capH: '12⅞"',
+        openings: [{ label: 'DRAWER' }],
+        pieces: [
+          ['Stile ×2', 1.5, 12.875, 'stile', '1½ × 12⅞'],
+          ['Rail ×2', 23.125, 1.5, 'rail', '1½ × 23⅛']]
+      },
+      pieces: [
+        ['Side panel ×2', 26.125, 12.125, 'panel', '26⅛ × 12⅛'],
+        ['Front / back ×2', 42.75, 12.125, 'panel', '42¾ × 12⅛'],
+        ['Mid divider', 26.125, 12.125, 'panel', '26⅛ × 12⅛'],
+        ['Tread / seat cap', 44.25, 26.125, 'tread', '44¼ × 26⅛ hardwood'],
+        ['Toe cleat 2×2 ×2', 26.125, 1.5, 'cleat', '26⅛ long'],
+        ['Drawer front', 24.75, 10.5, 'door', '24¾ × 10½']]},
+    B: { box: [13.0625, 35.25, 12.875], cap: '~13¹/₁₆ W × 35¼ D × 12⅞ H',
+      detail: [{ t: 'door', fx: 0.1, fy: 0.1, fw: 0.8, fh: 0.8 }],
+      ff: {
+        W: 13.0625, H: 12.875, layout: 'single', capW: '13¹/₁₆"', capH: '12⅞"',
+        openings: [{ label: 'DOOR' }],
+        pieces: [
+          ['Stile ×2', 1.5, 12.875, 'stile', '1½ × 12⅞'],
+          ['Rail ×2', 10.0625, 1.5, 'rail', '1½ × ~10¹/₁₆']]
+      },
+      pieces: [
+        ['Side panel ×2', 35.25, 12.125, 'panel', '35¼ × 12⅛'],
+        ['Front / back ×2', 11.5, 12.125, 'panel', '~11½ × 12⅛'],
+        ['Tread cap', 35.25, 13.0625, 'tread', '35¼ × ~13¹/₁₆ hardwood'],
+        ['Door', 11.625, 11, 'door', '11⅝ × 11']]},
+    C: { box: [13.0625, 35.25, 24.25], cap: '~13¹/₁₆ W × 35¼ D × 24¼ H (counter on top)',
+      detail: [{ t: 'door', fx: 0.1, fy: 0.06, fw: 0.8, fh: 0.38 }, { t: 'door', fx: 0.1, fy: 0.5, fw: 0.8, fh: 0.44 }],
+      ff: {
+        W: 13.0625, H: 24.25, layout: 'stack', capW: '13¹/₁₆"', capH: '24¼"',
+        openings: [{ label: 'UPPER', h: 9 }, { label: 'LOWER', h: 10.75 }],
+        pieces: [
+          ['Stile ×2', 1.5, 24.25, 'stile', '1½ × 24¼'],
+          ['Rail ×3', 10.0625, 1.5, 'rail', '1½ × ~10¹/₁₆ · top/mid/bot']]
+      },
+      pieces: [
+        ['Side panel ×2', 35.25, 24.25, 'panel', '35¼ × 24¼'],
+        ['Front / back ×2', 11.5, 24.25, 'panel', '~11½ × 24¼'],
+        ['Top stretcher ×2', 11.5, 4, 'panel', '~11½ × 4'],
+        ['Upper door', 11.625, 10, 'door', '11⅝ × 10'],
+        ['Lower door', 11.625, 12, 'door', '11⅝ × 12']]},
+    D: { box: [10.75, 24, 12.875], cap: '~10¾ W × 24 D × 12⅞ H',
+      detail: [{ t: 'door', fx: 0.1, fy: 0.1, fw: 0.8, fh: 0.8 }],
+      ff: {
+        W: 10.75, H: 12.875, layout: 'single', capW: '10¾"', capH: '12⅞"',
+        openings: [{ label: 'DOOR' }],
+        pieces: [
+          ['Stile ×2', 1.5, 12.875, 'stile', '1½ × 12⅞'],
+          ['Rail ×2', 7.75, 1.5, 'rail', '1½ × ~7¾']]
+      },
+      pieces: [
+        ['Side panel ×2', 24, 12.125, 'panel', '24 × 12⅛'],
+        ['Front / back ×2', 9.25, 12.125, 'panel', '~9¼ × 12⅛'],
+        ['Tread cap', 24, 10.75, 'tread', '24 × ~10¾ hardwood'],
+        ['Wall cleat 2×2', 10.75, 1.5, 'cleat', '~10¾ long'],
+        ['Door', 9.375, 11, 'door', '9⅜ × 11']]},
+    E: { box: [10.75, 24, 25.75], cap: '~10¾ W × 24 D × 25¾ H',
+      detail: [{ t: 'door', fx: 0.1, fy: 0.06, fw: 0.8, fh: 0.88 }],
+      ff: {
+        W: 10.75, H: 25, layout: 'single', capW: '10¾"', capH: '25"',
+        openings: [{ label: 'DOOR' }],
+        pieces: [
+          ['Stile ×2', 1.5, 25, 'stile', '1½ × 25'],
+          ['Rail ×2', 7.75, 1.5, 'rail', '1½ × ~7¾']]
+      },
+      pieces: [
+        ['Side panel ×2', 24, 25, 'panel', '24 × 25'],
+        ['Front / back ×2', 9.25, 25, 'panel', '~9¼ × 25'],
+        ['Tread cap', 24, 10.75, 'tread', '24 × ~10¾ hardwood'],
+        ['Wall cleat 2×2 ×2', 10.75, 1.5, 'cleat', '~10¾ long'],
+        ['Door', 9.375, 23.5, 'door', '9⅜ × 23½']]},
+    F: { box: [11.875, 24, 17.125], cap: '11⅞ W × 24 D × ≈17⅛ H · floating',
+      detail: [{ t: 'door', fx: 0.1, fy: 0.08, fw: 0.8, fh: 0.84 }],
+      ff: {
+        W: 11.875, H: 16.375, layout: 'single', capW: '11⅞"', capH: '16⅜"',
+        openings: [{ label: 'DOOR' }],
+        pieces: [
+          ['Stile ×2', 1.5, 16.375, 'stile', '1½ × 16⅜'],
+          ['Rail ×2', 8.875, 1.5, 'rail', '1½ × 8⅞']]
+      },
+      pieces: [
+        ['Side panel ×2', 24, 16.375, 'panel', '24 × 16⅜'],
+        ['Front panel', 10.375, 16.375, 'panel', '10⅜ × 16⅜'],
+        ['Bottom (shows)', 24, 10.375, 'panel', '24 × 10⅜'],
+        ['Tread cap', 24, 11.875, 'tread', '24 × 11⅞ hardwood'],
+        ['Cleat + steel ×2', 11.875, 1.5, 'cleat', '11⅞ long'],
+        ['Door', 10.5, 15, 'door', '10½ × 15']]},
+    H: { box: [11.875, 24, 37.125], cap: '11⅞ W × 24 D × 37⅛ H · drawer + door',
+      detail: [{ t: 'drawer', fx: 0.1, fy: 0.06, fw: 0.8, fh: 0.26 }, { t: 'door', fx: 0.1, fy: 0.4, fw: 0.8, fh: 0.54 }],
+      ff: {
+        W: 11.875, H: 37.125, layout: 'stack', capW: '11⅞"', capH: '37⅛"',
+        openings: [{ label: 'DRAWER', h: 9 }, { label: 'DOOR', h: 23.625 }],
+        pieces: [
+          ['Stile ×2', 1.5, 37.125, 'stile', '1½ × 37⅛'],
+          ['Rail ×3', 8.875, 1.5, 'rail', '1½ × 8⅞ · top/mid/bot']]
+      },
+      pieces: [
+        ['Side panel ×2', 24, 37.125, 'panel', '24 × 37⅛'],
+        ['Bottom', 10.375, 24, 'panel', '10⅜ × 24'],
+        ['Top stretcher ×2', 10.375, 4, 'panel', '10⅜ × 4'],
+        ['Back ¼" ply', 11.875, 37.125, 'back', '11⅞ × 37⅛'],
+        ['Drawer front', 10.5, 10, 'door', '10½ × 10'],
+        ['Lower door', 10.5, 22, 'door', '10½ × 22'],
+        ['Drawer box', 9.5, 8, 'panel', '~9½ W × 28 D × 8 H']]},
+    I: { box: [22, 12, 24], cap: 'I · 22 W × 12 D × 24 H · over sink',
+      detail: [{ t: 'door', fx: 0.08, fy: 0.06, fw: 0.84, fh: 0.88 }],
+      ff: {
+        W: 22, H: 24, layout: 'single', capW: '22"', capH: '24"',
+        openings: [{ label: 'DOOR' }],
+        pieces: [
+          ['Stile ×2', 1.5, 24, 'stile', '1½ × 24'],
+          ['Rail ×2', 19, 1.5, 'rail', '1½ × 19']]
+      },
+      pieces: [
+        ['Top/bottom ×2', 20.5, 12, 'panel', '20½ × 12'],
+        ['Side panel ×2', 12, 24, 'panel', '12 × 24'],
+        ['Back ¼" ply', 22, 24, 'back', '22 × 24'],
+        ['Door', 20.5, 22.5, 'door', '20½ × 22½']]},
+    G: { plan: true, cap: 'G corner · 24 × 24 · 24" H · W door',
+      ff: {
+        W: 24, H: 24, layout: 'g', doorW: 14.5, capW: '24" N–S', capH: '24"',
+        pieces: [
+          ['Stile ×2 (N + mid)', 1.5, 24, 'stile', '1½ × 24'],
+          ['Rail ×2', 14, 1.5, 'rail', '1½ × ~14'],
+          ['Fixed filler', 8, 24, 'filler', '~8 × 24']]
+      },
+      pieces: [
+        ['Top/bottom ×2', 31.75, 24, 'panel', '22½ × 24'],
+        ['S end panel', 24, 24, 'panel', '24 × 24'],
+        ['W end / N return', 12, 24, 'panel', '12 × 24'],
+        ['Back ¼" ply (N wall)', 24, 24, 'back', '24 × 24'],
+        ['Back ¼" ply (E wall)', 24, 24, 'back', '24 × 24'],
+        ['W door', 14.5, 22.5, 'door', '14½ × 22½']]},
+    STOVE: { box: [20, 22, 37.125], cap: '20 W × 22 D × 37⅛ H · 1" finished end W',
+      detail: [{ t: 'door', fx: 0.08, fy: 0.3, fw: 0.84, fh: 0.62 }],
+      ff: {
+        W: 20, H: 37.125, layout: 'single', capW: '20"', capH: '37⅛"',
+        openings: [{ label: 'DOOR' }],
+        pieces: [
+          ['Stile ×2', 1.5, 37.125, 'stile', '1½ × 37⅛'],
+          ['Rail ×2', 17, 1.5, 'rail', '1½ × 17']]
+      },
+      pieces: [
+        ['Side panel ×2', 23.5, 37.125, 'panel', '23½ × 37⅛'],
+        ['Finished end (W)', 23.5, 37.125, 'panel', '1 × 23½ × 37⅛ · finished face out'],
+        ['Bottom', 18.5, 22, 'panel', '18½ × 22'],
+        ['Top stretcher ×2', 18.5, 4, 'panel', '18½ × 4'],
+        ['Back ¼" ply', 20, 37.125, 'back', '20 × 37⅛'],
+        ['Door / open shelf', 18, 24, 'door', '18 × 24'],
+        ['4" strip @ jog', 4, 37.125, 'panel', '4 × 37⅛']]},
+    SINK: { box: [22, 22, 37.125], cap: '22 W × 22 D × 37⅛ H',
+      detail: [{ t: 'door', fx: 0.06, fy: 0.14, fw: 0.42, fh: 0.8 }, { t: 'door', fx: 0.52, fy: 0.14, fw: 0.42, fh: 0.8 }],
+      ff: {
+        W: 22, H: 37.125, layout: 'pair', capW: '22"', capH: '37⅛"',
+        pieces: [
+          ['Stile ×2', 1.5, 37.125, 'stile', '1½ × 37⅛'],
+          ['Rail ×2', 19, 1.5, 'rail', '1½ × 19']]
+      },
+      pieces: [
+        ['Side panel W ×1', 23.5, 37.125, 'panel', '23½ × 37⅛ (E side open to corner)'],
+        ['Bottom', 20.5, 22, 'panel', '20½ × 22'],
+        ['Top stretcher ×2', 20.5, 4, 'panel', '20½ × 4'],
+        ['Back ¼" ply', 22, 37.125, 'back', '22 × 37⅛'],
+        ['Door ×2', 10.5, 30, 'door', '10½ × 30'],
+        ['Wall standoff 2×4 ×2', 10.25, 3.5, 'cleat', '10¼ blocking']]}
+  };
+
+  const KEYS = [['A —', 'A'], ['B —', 'B'], ['C —', 'C'], ['D —', 'D'], ['E —', 'E'], ['F —', 'F'],
+                ['H —', 'H'], ['I —', 'I'], ['G —', 'G'], ['Stove base', 'STOVE'], ['Sink base', 'SINK']];
+
+  document.querySelectorAll('.cutlist h3').forEach(h3 => {
+    const hit = KEYS.find(k => h3.textContent.trim().startsWith(k[0]));
+    if (!hit || !VIZ[hit[1]]) return;
+    const spec = VIZ[hit[1]];
+    let table = h3.nextElementSibling;
+    while (table && table.tagName !== 'TABLE') table = table.nextElementSibling;
+    if (!table) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'boxviz';
+
+    const asm = document.createElement('figure');
+    asm.className = 'assembled';
+    asm.innerHTML = (spec.plan ? gPlan() : isoBox(spec.box[0], spec.box[1], spec.box[2], spec.detail)) +
+      `<figcaption>ASSEMBLED · ${spec.cap}</figcaption>`;
+    wrap.appendChild(asm);
+
+    if (spec.ff) {
+      const ffLab = document.createElement('div');
+      ffLab.className = 'fflabel';
+      ffLab.textContent = 'Face frame assembly';
+      wrap.appendChild(ffLab);
+
+      const ffFig = document.createElement('figure');
+      ffFig.className = 'ffasm';
+      ffFig.innerHTML = faceFrame(spec.ff) +
+        `<figcaption>FACE FRAME · ${spec.ff.capW} × ${spec.ff.capH}</figcaption>`;
+      wrap.appendChild(ffFig);
+
+      (spec.ff.pieces || []).forEach(p => {
+        const fig = document.createElement('figure');
+        fig.className = 'ffpiece';
+        fig.innerHTML = flat(p[1], p[2], p[3]) + `<figcaption>${p[0]}<br>${p[4]}</figcaption>`;
+        wrap.appendChild(fig);
+      });
+    }
+
+    const pLab = document.createElement('div');
+    pLab.className = 'piecelabel';
+    pLab.textContent = 'Box + door pieces';
+    wrap.appendChild(pLab);
+
+    spec.pieces.forEach(p => {
+      const fig = document.createElement('figure');
+      fig.innerHTML = flat(p[1], p[2], p[3]) + `<figcaption>${p[0]}<br>${p[4]}</figcaption>`;
+      wrap.appendChild(fig);
+    });
+
+    table.insertAdjacentElement('afterend', wrap);
+  });
+})();
+</script>
+
+</body>
+</html>
