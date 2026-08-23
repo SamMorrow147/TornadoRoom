@@ -27,7 +27,24 @@ All walls are sheathed and wrapped in GP ForceField, windows/doors are set (exce
 3. **Roof as-built** — roof is sheathed/covered with drip edge, 30" W overhang and 18" N/S overhangs built, exposed rafter tails on the W. The blueprint retired the rafter section ("as-built roof differs") but has no as-built roof record.
 4. **SE basement access** — excavation is dug and partially ringed with old/new CMU retaining walls; E basement door is hung. Floor-to-floor drop (the number that sizes the whole stair) still unrecorded.
 5. **Exterior electrical** — service disconnect/meter on the W wall near the S end, underground conduit; exterior lanterns at the W door (and S side). No electrical layer exists in the blueprint.
-6. **Basement (CMU) windows** — hoppers visible in the N, S (below slider), and W (S end) CMU walls. Not drawn on any elevation.
+6. **Basement (CMU) windows** — hoppers visible in the N, S (below slider), and W (S end) CMU walls. S window head is **≈12" below the top of the CMU** (Rev 36; IMG_9944). N/W still plan-only.
 7. **Old foundation remains** — demolished-structure slab, brick rubble, and concrete retaining walls NW/W of the building; more old walls form the S garden edge and parts of the SE pit. Worth a site-plan reference layer if the SE addition footprint needs to tie into them.
 
 *Log created 2026-08-09 from the 10 photos in `images/`. Add new batches below with date + orientation.*
+
+---
+
+# Photo Log — tape + as-built batch (2026-08-13)
+
+> Folded into the hallway detail as **Rev 34**. Interior cabinet/bath tapes (IMG_9934–9942) are logged here but not yet threaded into the cabinet plan.
+
+| # | File | Looking | What it documents |
+|---|---|---|---|
+| — | `IMG_9871`–`IMG_9880` | W / S / E / N / pit | 2026-08-09 site context (same day as the first photo-log batch; includes the new L-footer pour) |
+| — | `IMG_9926`, `IMG_9932`–`IMG_9933` | N / W / N+pit | 2026-08-13 context: door slab hung on W, N loft + casement, pit/footer |
+| 9934–9942 | interior | loft / bath / E wall | Cabinet and bath rough-in tapes (stud bays, outlet heights, loft beam) — **not yet in the cabinet model** |
+| 9943 | S wall, slider over bsmt window | Tape from bsmt-window sill up the wall — **not** 30½" to the window head (that Rev 34 reading was a misread) |
+| 9944 | S wall, SE corner | **~12" (11" tape)** from top of CMU down to S bsmt window head · 24" off SE corner from earlier tape |
+| 9945 | SE corner, vertical | **36"** grade → top of CMU · **46"** grade → main floor (tape on sheathing) |
+| 9946–9947 | into the pit | As-dug pit, E bsmt door, temp wood ladder, old walls · **the bottom of the hole is the demolished structure's OLD CONCRETE FLOOR** (≈5'-0" below grade → ≈−106" AFF, level with the tornado slab) — this is what killed the "≈41" more dig" in Rev 38 |
+| 9948–9949 | along the new S footer | **171" (14'-3")** E–W from the E CMU to the L-footer outer corner |
