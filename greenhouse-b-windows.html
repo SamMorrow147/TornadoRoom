@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greenhouse B · Framing &amp; Windows — Tornado Room</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d1b2a; color: #cdd9e5; font-family: 'Courier New', monospace; line-height: 1.7; }
+    header { padding: 18px 36px; border-bottom: 1px solid #1e3a5f; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    header h1 { font-size: 1.2rem; color: #79b8ff; letter-spacing: 2px; text-transform: uppercase; }
+    header p  { font-size: 0.75rem; color: #6a8fa8; margin-top: 3px; }
+    .site-nav { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .site-nav a { font-size:0.68rem; letter-spacing:0.8px; text-transform:uppercase; padding:7px 12px; border:1px solid #1e3a5f; border-radius:3px; color:#6a8fa8; text-decoration:none; white-space:nowrap; }
+    .site-nav a:hover { color:#79b8ff; border-color:#79b8ff; background:#111f2e; }
+    .site-nav a.active { color:#79b8ff; border-color:#79b8ff; background:#111f2e; font-weight:bold; pointer-events:none; }
+
+    .page { max-width: 1240px; margin: 0 auto; padding: 26px 24px 60px; }
+    h2 { font-size: 0.85rem; color: #79b8ff; text-transform: uppercase; letter-spacing: 2px; margin: 36px 0 12px; border-bottom: 1px solid #1e3a5f; padding-bottom: 6px; }
+    h3 { font-size: 0.82rem; color: #e3b341; margin: 0 0 8px; }
+    p { font-size: 0.8rem; color: #aabbc8; margin-bottom: 10px; }
+    ul { font-size: 0.78rem; color: #aabbc8; padding-left: 18px; }
+    li { margin-bottom: 5px; }
+    strong { color: #cdd9e5; }
+    .hi { color: #e3b341; }
+    .card { background: #111f2e; border: 1px solid #1e3a5f; border-radius: 4px; padding: 16px 18px; }
+    .card.warn { border-color: #7a4f00; background: #1a1400; }
+    .grid-2 { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-detail { display:grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: start; }
+
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin: 8px 0 16px; }
+    .tab { background:#111f2e; border:1px solid #1e3a5f; border-radius:4px; color:#aabbc8; font-family:inherit; font-size:0.74rem; padding:8px 12px; cursor:pointer; text-align:left; min-width: 190px; }
+    .tab b { display:block; color:#cdd9e5; font-size:0.78rem; }
+    .tab span { color:#6a8fa8; font-size:0.66rem; }
+    .tab:hover { border-color:#79b8ff; }
+    .tab[aria-selected="true"] { border-color:#79b8ff; background:#0d2a4a; }
+    .tab[aria-selected="true"] b { color:#79b8ff; }
+
+    .vhead { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+    .vhead h3 { font-size: 0.95rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; margin: 8px 0 4px; }
+    .chip { font-size:0.68rem; border:1px solid #1e3a5f; border-radius:3px; padding:2px 8px; color:#aabbc8; white-space:nowrap; }
+    .chip.good { border-color:#1e5f3a; color:#5cb85c; } .chip.bad { border-color:#5f1e2a; color:#f97583; }
+    .btn { background:#111f2e; border:1px solid #1e3a5f; color:#aabbc8; font-family:inherit; font-size:0.7rem; padding:6px 10px; border-radius:3px; cursor:pointer; }
+    .btn:hover { border-color:#79b8ff; color:#79b8ff; }
+    .btn:disabled { opacity:.4; cursor:default; }
+    label.toggle { font-size: 0.72rem; color: #aabbc8; display:inline-flex; gap:6px; align-items:center; cursor:pointer; }
+
+    .isos { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    .panel { background:#060f1a; border:1px solid #1e3a5f; border-radius:4px; }
+    .cap { font-size:0.6rem; color:#4d6d85; letter-spacing:1px; text-transform:uppercase; padding:5px 10px 0; display:flex; justify-content:space-between; gap:8px; }
+    .panel svg { display:block; width:100%; height:auto; }
+    .walls { display:grid; grid-template-columns: 115fr 121fr 115fr; gap: 12px; margin-top: 12px; align-items:end; }
+    .wall svg { touch-action: none; }
+
+    .toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top: 12px; font-size:0.72rem; color:#6a8fa8; }
+    .tray { display:flex; flex-wrap:wrap; gap:6px; margin-top: 8px; }
+    .tray button { background:#111f2e; border:1px dashed #4d6d85; color:#cdd9e5; font-family:inherit; font-size:0.68rem; padding:4px 8px; border-radius:3px; cursor:pointer; }
+    .tray button:hover { border-color:#79b8ff; color:#79b8ff; }
+    .wall-row { margin-top: 18px; }
+    .wall-row h3 { margin-bottom: 6px; }
+    .wopts { display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .wcard { background:#060f1a; border:1px solid #1e3a5f; border-radius:4px; cursor:pointer; text-align:left; font-family:inherit; color:inherit; padding:0; display:flex; flex-direction:column; }
+    .wcard:hover { border-color:#4d6d85; }
+    .wcard[aria-pressed="true"] { border-color:#79b8ff; box-shadow: 0 0 0 1px #79b8ff inset; }
+    .wcard .wbody { padding: 6px 10px 10px; font-size: 0.68rem; color:#aabbc8; line-height:1.5; }
+    .wcard .wbody b { color:#e3b341; font-size: 0.72rem; display:block; }
+    .wcard .big { color:#cdd9e5; font-size: 0.8rem; }
+    .mixbar { position: sticky; bottom: 0; background:#0d2a4a; border:1px solid #79b8ff; border-radius:4px; padding: 10px 14px; margin-top: 16px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; font-size:0.74rem; z-index: 2; }
+    .legend { display:flex; flex-wrap:wrap; gap: 14px; font-size: 0.68rem; color: #6a8fa8; margin-top: 10px; }
+    .sw { display:inline-block; width: 12px; height: 12px; vertical-align: -2px; margin-right: 5px; border-radius: 2px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+    table th { background: #0d2a4a; color: #79b8ff; padding: 6px 9px; text-align: left; font-weight: normal; white-space: nowrap; }
+    table td { padding: 5px 9px; border-bottom: 1px solid #1a2e40; color: #aabbc8; vertical-align: top; }
+    td.num { text-align:right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .table-scroll { overflow-x:auto; border:1px solid #1e3a5f; border-radius:4px; margin-top: 10px; }
+
+    @media (max-width: 860px) {
+      header { padding: 14px 16px; }
+      .page { padding: 20px 16px 48px; }
+      .walls, .isos, .grid-2, .grid-detail { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Greenhouse B · Framing &amp; Windows</h1>
+    <p>Main-roof extension (E→W shed) · 2×6 treated framing on the 2-course CMU base · salvaged windows in real rough openings</p>
+  </div>
+  <nav class="site-nav" aria-label="Site pages">
+    <a href="foundation-blueprint.html">Blueprint</a>
+    <a href="greenhouse-roof-options.html">Roof Options</a>
+    <a href="greenhouse-b-windows.html" class="active" aria-current="page">B · Framing</a>
+  </nav>
+</header>
+
+<div class="page">
+
+  <!-- ══ DATUMS + SILL DETAIL ═══════════════════════════════════════ -->
+  <h2>Base and datums (field, 2026-09-29)</h2>
+  <div class="grid-detail">
+    <div class="card">
+      <h3>What the heights hang off</h3>
+      <table>
+        <tbody>
+          <tr><td>Patio slider threshold (main floor)</td><td class="num"><strong>0″</strong></td></tr>
+          <tr><td>Top of CMU: the slider is <strong>12″ above it</strong> (field)</td><td class="num">−12″</td></tr>
+          <tr><td>2×6 PT sill plate, top</td><td class="num">−10½″</td></tr>
+          <tr><td>Flat 2×6 PT rough sill, top = bottom of every low rough opening</td><td class="num">−9″</td></tr>
+          <tr><td>Bottom of window unit (¼″ shim / pan)</td><td class="num">−8¾″</td></tr>
+          <tr><td>Ground outside and brick floor inside: <strong>2 courses of 8×8×16 CMU</strong> (7⅝″ block + ⅜″ joint = 8″ each)</td><td class="num">−28″</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:10px">That puts the bottom of the lowest glass <strong>19¼″ above the brick floor</strong>. It clears the 18″ line where code would otherwise require tempered glass in big panes, so the ordinary salvaged windows are fine down low. Stepping from the slider to the floor is <strong>28″</strong>: 4 risers at 7″ inside the greenhouse.</p>
+    </div>
+    <div class="panel"><div class="cap"><span>Sill detail · section through the wall</span><span>typical W / S / E</span></div><div id="sillDetail"></div></div>
+  </div>
+
+  <!-- ══ FRAMING SPEC ════════════════════════════════════════════════ -->
+  <h2>How to frame it · 2×6 pressure-treated</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>On the block</h3>
+      <ul>
+        <li><strong>Grout the cores</strong> at each anchor. <strong>½″ × 10″ J-bolts</strong>, 7″ into grout, <strong>≤ 6′ o.c.</strong> and <strong>≤ 12″ from each plate end</strong> (at least 2 per plate). Nut + 2″ washer.</li>
+        <li><strong>Foam sill gasket</strong> under a <strong>2×6 PT sill plate</strong>. Set it <strong>flush to the outside face</strong> of the 7⅝″ block, which leaves a 2⅛″ ledge inside. Snap the line, drill, set, level with shims under the gasket only.</li>
+        <li>The sill plate is also the wall's bottom plate. Studs land on it directly.</li>
+      </ul>
+      <h3 style="margin-top:14px">Walls (all 2×6 PT, "above ground" UC3B rating is enough)</h3>
+      <ul>
+        <li><strong>E and W walls carry the roof.</strong> The rafters run E–W between them. Every opening gets a <strong>king + jack</strong> each side and a <strong>doubled header</strong> on edge (sizes below). Two openings side by side share a king: jack · king · jack = 4½″ between rough openings. Units <strong>inside one opening</strong> (under one header) sit either side of a <strong>single 2×6 mullion stud</strong>, 2″ unit to unit.</li>
+        <li><strong>S wall is a rake wall</strong> under the gable edge and carries no roof. Openings get a <strong>king each side</strong> and a <strong>flat 2×6 header</strong>, and studs run full height from the sill plate to a sloped double top plate (4.8:12).</li>
+        <li><strong>Rough opening = unit + ½″</strong> each way (¼″ all round for shims). Every opening sits on a <strong>flat 2×6 rough sill</strong>. Stacked units are split by a flat 2×6, which is 2″ unit-to-unit.</li>
+        <li>Field studs: <strong>24″ o.c.</strong> on W and S, <strong>16″ o.c.</strong> on the tall E wall. <strong>Double top plate</strong>, joints lapped 24″.</li>
+        <li>Corners: the S wall runs through full length; W and E butt into it, with a backer stud in the S wall to nail them to. On the building side, the end stud is lagged through the house wrap into the building's framing.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Headers in the E/W walls (doubled, on edge)</h3>
+      <table><thead><tr><th>Rough opening width</th><th>Header</th><th class="num">Depth</th></tr></thead>
+        <tbody>
+          <tr><td>up to 48″</td><td>2 – 2×6</td><td class="num">5½″</td></tr>
+          <tr><td>48–60″</td><td>2 – 2×8</td><td class="num">7¼″</td></tr>
+          <tr><td>60–72″</td><td>2 – 2×10</td><td class="num">9¼″</td></tr>
+          <tr><td>72–86″</td><td>2 – 2×12</td><td class="num">11¼″</td></tr>
+        </tbody></table>
+      <p style="margin-top:8px">Sized for a roof-only wall about 10′ wide. ⚠ <strong>Check these against IRC Table R602.7(1)</strong> at your county's ground snow load before cutting.</p>
+      <h3 style="margin-top:12px">Roof on top</h3>
+      <ul>
+        <li><strong>True extension of the main roof.</strong> The greenhouse plates sit at the <strong>building's own plate heights</strong>: W <strong>+100½″</strong>, E <strong>+148½″</strong>, and the S wall's sloped plate between them. The roof plane runs straight on (4.7:12, field-checked at 162″ / 103″ on the gable). The roof top is 114″ at the W wall and 162″ at the E.</li>
+        <li><strong>Rafters: match the building's</strong> depth and layout, so the new rafters land in the same plane. The 13½″ of build-up over the plate suggests 2×10s; confirm by looking at an existing rafter tail. PT, running E–W, birdsmouthed on the W and E plates, ≈ 9′-2″ clear. ⚠ Verify the span for your snow load.</li>
+        <li><strong>Tie-in:</strong> cut back the building's 18″ south overhang and splice the new rafters to the old tails (sistered, with the ends lapped over the building's S wall). Keep the <strong>30″ W overhang</strong> running the full length, which also shelters the NW door. Where polycarbonate meets shingles, use a flashed transition purlin; the PC can't lap under the shingles.</li>
+        <li>Purlins across the rafters at the polycarbonate maker's spacing. Stainless or hot-dip galvanized (G185) fasteners throughout, because PT eats plain steel.</li>
+      </ul>
+      <div class="card warn" style="margin-top:12px;padding:12px 14px">
+        <p style="margin:0"><strong>⚠ E-wall studs are ≈ 13′-0″ long</strong> (the E wall is as tall as the building's). That's over the 10′ height in the IRC's prescriptive stud tables. Frame it at 16″ o.c. with a row of full-depth blocking at mid-height, and have it checked or add a strongback.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DECK / PORCH ══════════════════════════════════════════════ -->
+  <h2>Doors + deck (the porch between them)</h2>
+  <div class="grid-detail">
+    <div class="panel"><div class="cap"><span>Plan · looking down</span><span>building at top</span></div><div id="deckPlan"></div></div>
+    <div class="card">
+      <h3>From the blueprint concept, set on the real heights</h3>
+      <ul>
+        <li><strong>Deck at 0″</strong>, level with the slider, <strong>40″ deep</strong>, running wall to wall along the building. It's the walkway from the <strong>NW door → slider → NE door</strong>, <strong>28″ above the brick floor</strong>.</li>
+        <li><strong>NW door = #12 (32×81)</strong> in the W wall and <strong>NE door = #3 (36×81)</strong> in the E wall, both 6″ off the building and both on the deck. They swing in and fold back against the building, as on the sheet. Rough opening = unit + ½″, with king + jack + 2–2×6 header. Under each door, cripples run from the sill plate up to a flat 2×6 at the threshold. <em>If either is a bare slab rather than prehung, add a jamb: rough opening = slab + 2½″ wide, + 2″ tall.</em></li>
+        <li><strong>Frame:</strong> 2×6 PT ledger lagged to the building (½″ lags or structural screws, staggered at 16″, with flashing over it), <strong>2×6 PT joists @ 16″</strong> in hangers spanning 37″ north–south, onto a <strong>dropped 2-ply 2×8 PT beam</strong> at the deck edge. Beam on <strong>three 4×4 PT posts</strong> (ends + middle) standing on piers under the brick. Lift the pavers there and pour or set a footing. <strong>5/4×6 PT decking</strong> running E–W.</li>
+        <li><strong>Stair:</strong> along the W wall, dropping south off the deck edge. <strong>4 risers × 7″ = 28″, 3 treads × 11″</strong>, 36″ wide, three 2×12 PT stringers. A <strong>handrail is required</strong> at 4 risers: 34–38″ above the nosings, on the open (E) side.</li>
+        <li><strong>Guard:</strong> at 28″ the deck is under the IRC's 30″ trigger, so a guard isn't required. A rail along the open edge is still smart in a greenhouse full of pots. Leave a gap at the stair.</li>
+        <li><strong>Glass beside the stair</strong> must be tempered unless its bottom is ≥ 36″ above the floor (R308.4.6/.7). The #9 patio panels are tempered, so the layouts put them there, and any ordinary unit on the W wall is flagged orange until it's raised.</li>
+        <li>⚠ <strong>The Class-A flue riser</strong> (Rev 80, still a DECIDE) lands in this corridor right at the NE door's swing. Settle the flue route before framing the E wall.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ STOVE ═══════════════════════════════════════════════════════ -->
+  <h2>Wood stove · Fatso No. 200 in the SE corner, piped up the outside</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>The stove</h3>
+      <ul>
+        <li><strong>Fatso No. 200 laundry stove</strong> by King Stove &amp; Range Co., Sheffield, Alabama, made c. 1905–1917. It's a two-eye cast-iron heater built to heat wash water. The "No 200 … ALA" is cast into its top.</li>
+        <li>Size from auction listings: <strong>≈22″ wide × 17–21″ deep × 25–28½″ tall</strong>. The page plans on 22 × 21 × 28½. <strong>Flue collar ≈5″</strong> (scaled from your photo, not in any listing). Tape it; a 5→6″ increaser goes on the collar either way.</li>
+        <li>An antique with <strong>no safety listing</strong>, so it gets the unlisted-stove clearances: <strong>36″ to anything combustible, 12″ behind a ventilated shield</strong> (NFPA 211). The single-wall connector pipe needs <strong>18″</strong>.</li>
+      </ul>
+      <h3 style="margin-top:12px">Placement (plan above)</h3>
+      <ul>
+        <li>Front faces west into the room, collar at the back. <strong>Tucked into the SE corner, 4″ off the block</strong> on both sides (field decision). The block and brick floor are fine that close.</li>
+        <li style="color:#f97583">⚠ <strong>The block is only 16″ tall and the stove is ≈28½″.</strong> The 2×6 PT sill plate and studs sit right on the block, so the stove's upper body and cooktop, its hottest part, are ≈6″ from wood framing and window frames. Before the first fire, the smallest fix is to <strong>lay more courses of block in just the SE corner</strong> (about 3′ each way, up to ≈36″ above the stove top) so masonry, not wood, sits beside the stove. Glass starts above that.</li>
+        <li><strong>Heat shields: ON HOLD.</strong> As placed, the stove is only ≈6″ from the wood walls above the block. An unshielded antique needs <strong>36″</strong> from the wood framing and twinwall (red ring on the plan). Before the first fire, either add ventilated shields (brick or sheet metal on 1″ spacers, ≈70″ along each wall, up to <span id="shieldH"></span> off the floor), build the lower corner in block, or keep the corner framing and glass 36″ away. The windows below are laid out <em>without</em> shields, so revisit them if shields go in.</li>
+        <li>The brick floor on grade is the hearth. Keep 18″ of it in front of the loading door clear of pots and kindling.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pipe route: out through the E wall, up the outside</h3>
+      <ul>
+        <li><strong>Connector:</strong> use <strong>6″ listed double-wall (close-clearance) stove pipe</strong>, not single-wall. It needs only about 6″ to combustibles instead of 18″, which matters now the shields are on hold. Up from the collar about 13″, a 90° elbow, then a 45° elbow so the level run (¼″/ft rise) angles back toward the corner and into the thimble.</li>
+        <li><strong>Wall pass-through:</strong> a listed <strong>Class A wall thimble</strong> through the 2×6 wall, in a framed opening (≈16″ square) with no glass or twinwall around it. It sits <span id="thimbleAt"></span>.</li>
+        <li><strong>Outside:</strong> a <strong>Class A tee with clean-out cap</strong> on a wall-support bracket. Then <strong>two 30° elbows jog the pipe ≈22″ south</strong>, with an offset strap at the jog, so it ends up <strong>diagonally outside the SE corner</strong>, 6″ off both faces. From there it runs <strong>straight up the corner</strong> with wall bands into the corner studs about every 4′. It isn't in front of any E or S glass, except where the short jog crosses the bottom corner of the lowest E window.</li>
+        <li><strong>Height (3-2-10):</strong> 2′ above any roof within 10′. The E roof edge is 162″, so the <strong>top is at +186″, ≈17′-10″ off the brick floor</strong>. At the corner the chimney sits just past the E roof edge, which has <strong>no overhang</strong>, so it passes the roof with no cut, 2″ clear of the fascia. Brace the top with a roof-brace or guy kit and add a rain cap.</li>
+        <li><strong>Safety:</strong> a CO alarm in the greenhouse, and a spark arrestor on the cap (dry plant matter nearby). Greenhouse humidity rusts black pipe, so inspect and brush it every season.</li>
+      </ul>
+      <h3 style="margin-top:12px">Chimney parts (6″)</h3>
+      <table><tbody id="chimParts"></tbody></table>
+    </div>
+  </div>
+
+  <!-- ══ LAYOUTS ══════════════════════════════════════════════════════ -->
+  <h2>Window layouts in real framing</h2>
+  <p>Each layout is built from sizes that come out even once the framing is counted. The framing, header sizes and cut list below are generated from where the windows sit. The layouts are fixed. To try a different arrangement, use the wall-by-wall picks below.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <section id="variant"></section>
+
+  <!-- ══ WALL-BY-WALL ══════════════════════════════════════════════ -->
+  <h2>Wall-by-wall options · how to fill each side</h2>
+  <p>Each wall is solved on its own. A search packs the whole inventory against that wall's real framing (doors, the stair-safe rule, headers, stud gaps), a few hundred times in different orders and with units turned both ways. It keeps the best fill for each goal: <strong>most glass</strong>, <strong>matched and tidy</strong> (repeated sizes, fewer kinds), <strong>fewest, biggest panes</strong>, and <strong>most venting</strong>. Where two goals land on the same fill, they share a card. <strong>Pick one card per wall</strong>. The <strong>Best together</strong> cards come from a second search that fills all three walls from one shared inventory, so they never clash. The bar at the bottom checks the three picks against the inventory, since two walls can't both use the same four #9s, and can open the combination as its own layout.</p>
+  <div id="wallOpts"><p class="hi">Exploring fills…</p></div>
+  <div class="mixbar" id="mixBar"></div>
+
+  <h2>Cut list · this layout</h2>
+  <p>Every stick in the three walls, generated from the framing above. Rafters, purlins and the roof aren't included. Lengths are cut sizes. Studs under the S wall's sloped plate are listed at their long point.</p>
+  <div class="grid-2">
+    <div class="table-scroll"><table id="cuts"><thead><tr><th>Piece</th><th>Stock</th><th class="num">Qty</th><th class="num">Cut length</th></tr></thead><tbody></tbody></table></div>
+    <div>
+      <div class="table-scroll"><table id="buy"><thead><tr><th>Buy (PT)</th><th class="num">8′</th><th class="num">10′</th><th class="num">12′</th><th class="num">14′</th><th class="num">16′</th></tr></thead><tbody></tbody></table></div>
+      <p style="margin-top:8px">Boards are packed longest-cut-first with ⅛″ kerf and no splices. Add about 10% for crowns and bad ends. Plus: <span id="anchors"></span></p>
+    </div>
+  </div>
+
+  <h2>Inventory used in this layout</h2>
+  <div class="table-scroll"><table id="usage"><thead><tr><th>#</th><th>Unit</th><th>Size</th><th>Kind</th><th class="num">Have</th><th class="num">Used</th><th>Where</th></tr></thead><tbody></tbody></table></div>
+  <p style="margin-top:10px">⚠ Sizes marked ~ and #10 (buried) are unconfirmed, and a rough opening is only ¼″ bigger than the unit on each side. <strong>Tape every unit before cutting a header.</strong></p>
+</div>
+
+<script>
+/* ── INVENTORY ─────────────────────────────────────────────────────── */
+const KINDS = {
+  patio: { fill: '#2f7f86', label: 'patio-door panel (fixed, tempered)' },
+  oper:  { fill: '#3f8f4f', label: 'operable window (vent)' },
+  fixed: { fill: '#3b6ea8', label: 'fixed sash / picture' },
+  pane:  { fill: '#7a5aa8', label: 'frameless pane' },
+  vint:  { fill: '#a8793b', label: 'vintage wood' },
+  door:  { fill: '#6b4a2e', label: 'door' },
+};
+const INV = [
+  { n: 1,  name: 'Slider sash → awning',    w: 30, h: 20, q: 2, kind: 'oper',  rot: false, est: true, note: 'the 39×34 wood slider split into its 2 sashes (≈20×30 each from the photo, tape one), each rehung as a top-hinged awning, 30 wide × 20 tall' },
+  { n: 2,  name: '3-panel w/ side sliders', w: 85, h: 49, q: 1, kind: 'oper',  rot: false },
+  { n: 3,  name: 'Patio door',              w: 36, h: 81, q: 1, kind: 'door',  rot: false, est: true },
+  { n: 4,  name: '2-panel slider',          w: 61, h: 51, q: 1, kind: 'oper',  rot: false, est: true },
+  { n: 5,  name: 'Large picture window',    w: 68, h: 52, q: 1, kind: 'fixed', rot: true,  est: true },
+  { n: 6,  name: 'Window (vinyl, rim on)',  w: 27, h: 65, q: 4, kind: 'fixed', rot: false },
+  { n: 7,  name: 'Frameless glass pane',    w: 42, h: 69, q: 1, kind: 'pane',  rot: true,  est: true },
+  { n: 8,  name: 'Vintage window',          w: 24, h: 55, q: 1, kind: 'vint',  rot: false },
+  { n: 9,  name: 'Old patio door (wood)',   w: 37, h: 80, q: 4, kind: 'patio', rot: true },
+  { n: 10, name: 'Operable window',         w: 29, h: 62, q: 1, kind: 'oper',  rot: false, est: true },
+  { n: 11, name: 'Window (frame removed)',  w: 46, h: 68, q: 5, kind: 'fixed', rot: true },
+  { n: 12, name: 'Vintage patio door',      w: 32, h: 81, q: 1, kind: 'door',  rot: false },
+  { n: 13, name: 'Small window',            w: 24, h: 24, q: 1, kind: 'fixed', rot: true },
+  { n: 14, name: 'Window (= bath / W-wall)', w: 34, h: 48, q: 3, kind: 'oper', rot: false, est: true, note: 'single-sash operable (casement/awning, from the bath-window photo) · width from the bath R.O. 34½″ (taped) − ½″ · height ≈48″ estimated from the photo, NOT taped' },
+  { n: 15, name: '24×32 (E corner)', w: 24, h: 32, q: 1, kind: 'fixed', rot: false, extra: true, note: 'New unit, not from the salvage pile. Sits in the E-wall bay above #9, at the SE corner, in place of the #1 awning. 24″ wide × 32″ tall. The rest of that 37″ bay, beside it, is still open.' },
+];
+const UNITS = INV.flatMap(it => Array.from({ length: it.q }, (_, i) => ({ ...it, id: it.q > 1 ? `${it.n}${'abcde'[i]}` : String(it.n) })));
+const U = Object.fromEntries(UNITS.map(u => [u.id, u]));
+const PANES = UNITS.filter(u => u.kind !== 'door');
+const isOper = u => u.kind === 'oper';
+
+/* ── DATUMS + FRAMING RULES ───────────────────────────────────────────
+   z up, 0 = slider threshold. u runs left→right as seen from OUTSIDE a wall. */
+const WX = 121.25, CMU_TOP = -12, GROUND = -28, PLATE_T = 1.5;
+const SILL_TOP = CMU_TOP + PLATE_T;           // −10½  top of 2×6 PT sill plate
+const RO_BOT = SILL_TOP + 1.5;                // −9    top of flat rough sill
+const BOT = RO_BOT + 0.25;                    // −8¾   lowest unit bottom
+const SHIM = 0.25, STUD = 1.5, FLAT = 1.5;
+// TRUE EXTENSION: the building's own roof plane carried south over the greenhouse.
+// Field 2026-09-29: gable top 162″ (E corner) / 103″ (W, at the tip of the 30″ overhang) → 4.7:12,
+// i.e. 13½″ of roof build-up over the taped 148½″ / 100½″ plates. Greenhouse plates = building plates.
+const ROOF_BUILDUP = 13.5;
+const roofZ = x => 100.5 + ROOF_BUILDUP + 48 * x / WX;   // top of roof · 114″ at the W face, 162″ at the E
+const RAFTER_SEAT = ROOF_BUILDUP;             // roof top → top of top plate (same as the building)
+const hdrDepth = w => w <= 48 ? 5.5 : w <= 60 ? 7.25 : w <= 72 ? 9.25 : 11.25;
+const MAX_RO_BEARING = 86;                   // widest opening the doubled-2× header table covers
+const hdrName  = w => w <= 48 ? '2×6' : w <= 60 ? '2×8' : w <= 72 ? '2×10' : '2×12';
+
+const WALLS = {
+  // W: u = y (building → S). Plates 0 → 114½ (S wall inner face). Bearing.
+  W: { name: 'West wall', from: 'seen from the west', len: 114.5, bearing: true, oc: 24, ocFrom: 'start',
+       uMin: 3.25, uMax: 111.25, plateTop: () => roofZ(0) - RAFTER_SEAT, left: 'BLDG', right: 'S' },
+  // S: u = x (W → E). Full length. Non-bearing rake wall, sloped plate.
+  S: { name: 'South wall', from: 'seen from the garden', len: WX, bearing: false, oc: 24, ocFrom: 'start',
+       uMin: 7.25, uMax: WX - 7.25, plateTop: u => roofZ(u) - RAFTER_SEAT, left: 'W', right: 'E' },
+  // E: u = 120 − y (S → building). Plates 5½ → 120. Bearing, tall.
+  E: { name: 'East wall', from: 'seen from the east', len: 120, start: 5.5, bearing: true, oc: 16, ocFrom: 'end',
+       uMin: 8.75, uMax: 116.75, plateTop: () => roofZ(WX) - RAFTER_SEAT, left: 'S', right: 'BLDG' },
+};
+const WALL_ORDER = ['W', 'S', 'E'];
+// Deck / porch (blueprint Rev 81–91 concept, re-set on the field datums):
+// 40″ corridor along the building at slider height, corner doors in W and E, stair down the W wall.
+const DECK = { top: 0, depth: 40, board: 1, joist: 5.5, beam: 7.25 };
+const STAIR = { risers: 4, rise: 7, tread: 11, width: 36 };      // 4 × 7″ = 28″ to the brick floor
+const NO_GLASS = { W: [{ u: 0, w: 42, z: SILL_TOP, h: -SILL_TOP, label: 'under deck' }], S: [], E: [{ u: 78, w: 42, z: SILL_TOP, h: -SILL_TOP, label: 'under deck' }] };
+// (stove heat-shield zones are appended below, once STOVE is defined)
+// ── STOVE: Fatso No. 200 laundry stove (King Stove & Range Co., Sheffield AL, 1905–17) ──
+// Listings: ≈22″ W × 17–21″ D × 25–28½″ T. Collar on the back of the top, ≈5″ (scaled from photo).
+// Unlisted antique → NFPA 211: 36″ to combustibles, 12″ behind a ventilated shield (1″ air gap, 66% cut).
+// Plan coords: x = E (0 = W face of CMU), y = S (0 = building). Inside wall faces: E x = 115.75, S y = 114.5.
+const STOVE = { w: 22, d: 21, h: 28.5, collar: 5, clear: 36, shielded: 12, shieldT: 1 + 3.625 };
+// Field 2026-09-29: tucked into the corner, 4″ off the CMU's inside faces (CMU 7⅝″, flush outside).
+STOVE.cmuGap = 4;
+STOVE.x1 = (WX - 7.625) - STOVE.cmuGap;                   // E side of stove
+STOVE.x0 = STOVE.x1 - STOVE.d;                            // front faces W (into the room)
+STOVE.y1 = (120 - 7.625) - STOVE.cmuGap;                  // S side
+STOVE.y0 = STOVE.y1 - STOVE.w;
+STOVE.top = GROUND + STOVE.h;
+STOVE.cx = STOVE.x1 - 4; STOVE.cy = (STOVE.y0 + STOVE.y1) / 2;   // collar: back of the top, centered
+STOVE.elbowZ = 14;                                        // 90° elbow → level run (¼″/ft up) to the E-wall thimble
+STOVE.thimbleU = 16.5;                                    // first stud bay at the S end of the E wall (framed u 7–26)
+// Outside: tee + clean-out, then two 30° Class A elbows jog the pipe south to sit diagonally
+// OUTSIDE the SE corner (6″ off both faces), then straight up — clear of the E-wall glass.
+STOVE.off = 6;                                            // pipe centre off each wall face (2″ clearance + 4″ radius)
+STOVE.offZ0 = STOVE.elbowZ + 10;                          // first 30° elbow, just above the tee
+STOVE.offU1 = -STOVE.off;                                 // E-wall u of the corner position (u = 120 − y)
+STOVE.offZ1 = STOVE.offZ0 + (STOVE.thimbleU - STOVE.offU1) * Math.sqrt(3);   // 30° off vertical
+STOVE.chimneyTop = roofZ(WX) + 24;                        // 3-2-10: 2′ above the E roof edge (no roof cut)
+// shield has to cover every bit of wall closer than 36″ to the stove body
+{ const gE = Math.max(1, (WX - 5.5) - STOVE.x1), gS = Math.max(1, (120 - 5.5) - STOVE.y1);
+  const reachE = Math.sqrt(STOVE.clear ** 2 - gE ** 2), reachS = Math.sqrt(STOVE.clear ** 2 - gS ** 2);
+  STOVE.shieldTopZ = STOVE.top + Math.sqrt(STOVE.clear ** 2 - Math.min(gE, gS) ** 2);
+  STOVE.shieldE = { u: 5.5, w: 120 - (STOVE.y0 - reachE) - 5.5 };        // E wall, from the S corner northward
+  STOVE.shieldS = { u: STOVE.x0 - reachS, w: (WX - 5.5) - (STOVE.x0 - reachS) }; }
+const DOORS = [ { id: '12', wall: 'W', u: 6.25, z: 0, label: 'NW door' }, { id: '3', wall: 'E', u: 77.75, z: 0, label: 'NE door' } ];
+const isDoor = p => U[p.id].kind === 'door';
+// Heat shields are ON HOLD (field 2026-09-29). Only the thimble's framed panel has to stay solid.
+const SHIELDS = false;
+if (SHIELDS) {
+  NO_GLASS.E.push({ u: STOVE.shieldE.u, w: STOVE.shieldE.w, z: SILL_TOP, h: STOVE.shieldTopZ - SILL_TOP, label: 'brick heat shield', brick: true });
+  NO_GLASS.S.push({ u: STOVE.shieldS.u, w: STOVE.shieldS.w, z: SILL_TOP, h: STOVE.shieldTopZ - SILL_TOP, label: 'brick heat shield', brick: true });
+}
+NO_GLASS.E.push({ u: STOVE.thimbleU - 9.5, w: 19, z: STOVE.elbowZ - 9.5, h: 19, label: 'thimble' });
+// glass beside the stair: tempered unless its bottom is ≥ 36″ above the floor (IRC R308.4.6/.7)
+const STAIR_SAFE_Z = GROUND + 36;
+const needsTemper = p => p.wall === 'W' && !isDoor(p) && U[p.id].kind !== 'patio' && p.z < STAIR_SAFE_Z - 1e-6 && box(p).r > DECK.depth;
+const plateBot = (W, u) => W.plateTop(u) - 3;
+const dims = p => { const u = U[p.id]; return p.rot ? [u.h, u.w] : [u.w, u.h]; };
+const box = p => { const [w, h] = dims(p); return { l: p.u, r: p.u + w, b: p.z, t: p.z + h, w, h }; };
+const sideGapFor = W => STUD + 2 * SHIM;                 // 2″: a single mullion stud (same opening)
+const BAY_GAP = 4.5 + 2 * SHIM;                          // 5″: jack · king · jack (separate openings, bearing walls)
+
+// Bays = units whose u-ranges overlap (they share kings and a header).
+function bays(layout, k) {
+  const us = layout.filter(p => p.wall === k).map(p => ({ p, ...box(p) })).sort((a, b) => a.l - b.l);
+  const out = [];
+  for (const it of us) {
+    const last = out[out.length - 1];
+    const join = WALLS[k].bearing ? BAY_GAP : 0;        // closer than a jack·king·jack → same opening, one header
+    if (last && it.l < last.r + join - 1e-6) { last.items.push(it); last.r = Math.max(last.r, it.r); last.l = Math.min(last.l, it.l); }
+    else out.push({ l: it.l, r: it.r, items: [it] });
+  }
+  for (const b of out) {
+    b.roL = b.l - SHIM; b.roR = b.r + SHIM; b.roW = b.roR - b.roL;
+    b.items.sort((a, c) => a.b - c.b);
+    b.top = Math.max(...b.items.map(i => i.t)) + SHIM;
+    b.bot = Math.min(...b.items.map(i => i.b)) - SHIM;
+  }
+  return out;
+}
+
+// Returns the set of unit ids that break a rule.
+function check(layout) {
+  const bad = new Set();
+  for (const k of WALL_ORDER) {
+    const W = WALLS[k], items = layout.filter(p => p.wall === k), gap = sideGapFor(W);
+    for (const p of items) {
+      const a = box(p);
+      if (a.l < W.uMin - 1e-6 || a.r > W.uMax + 1e-6 || a.b < BOT - 1e-6) bad.add(p.id);
+      if (!isDoor(p)) for (const e of NO_GLASS[k]) if (a.l < e.u + e.w && a.r > e.u && a.b < e.z + e.h && a.t > e.z) bad.add(p.id);
+      for (const q of items) {
+        if (q === p) continue;
+        const c = box(q);
+        const overlapU = a.l < c.r - 1e-6 && c.l < a.r - 1e-6;
+        if (overlapU) { if (!(a.t + 2 <= c.b + 1e-6 || c.t + 2 <= a.b + 1e-6)) bad.add(p.id); }
+        else if (!(a.r + gap <= c.l + 1e-6 || c.r + gap <= a.l + 1e-6)) bad.add(p.id);
+      }
+    }
+    for (const b of bays(layout, k)) {
+      // bearing openings stop at the 2–2×12 row of the header table; wider needs an engineered (LVL) header
+      if (W.bearing && b.roW > MAX_RO_BEARING + 1e-6) for (const it of b.items) bad.add(it.p.id);
+      for (const it of b.items) {
+        const above = b.items.some(o => o !== it && o.b >= it.t - 1e-6 && o.l < it.r && it.l < o.r);
+        if (above) continue;
+        const need = W.bearing ? hdrDepth(b.roW) : FLAT;
+        const lim = Math.min(plateBot(W, it.l - SHIM - STUD), plateBot(W, it.r + SHIM + STUD));
+        if (it.t + SHIM + need > lim + 1e-6) bad.add(it.p.id);
+      }
+    }
+  }
+  return bad;
+}
+
+/* ── FRAMING GENERATOR ─────────────────────────────────────────────── */
+function ocAll(W) {
+  const s = W.start || 0, out = [];
+  if (W.ocFrom === 'end') for (let u = W.len - STUD - W.oc; u > s + STUD; u -= W.oc) out.push(u);
+  else for (let u = s + W.oc; u < W.len - STUD; u += W.oc) out.push(u);
+  return out;
+}
+function ocInside(W, a, c) {
+  // cripples on the wall's layout inside [a, c], plus one at each end
+  if (c - a < STUD) return [];
+  const out = [a, c - STUD];
+  for (const u of ocAll(W)) if (u > a + STUD && u + STUD < c - STUD) out.push(u);
+  return [...new Set(out.map(v => Math.round(v * 8) / 8))];
+}
+function frame(layout, k) {
+  const W = WALLS[k], start = W.start || 0, end = W.len;
+  const V = [], H = [];
+  const vert = (kind, u, z0, z1, size = '2×6') => V.push({ kind, size, u, z0, z1: z1 ?? plateBot(W, u + STUD / 2), full: z1 == null });
+  const hor = (kind, u0, u1, z, t, size = '2×6', flat = true) => H.push({ kind, size, u0, u1, z, t, flat });
+  hor('sill plate', start, end, CMU_TOP, PLATE_T);
+  const fixed = [[start, 'end stud'], [end - STUD, 'end stud']];
+  if (k === 'S') fixed.push([5.5, 'corner backer'], [WX - 7, 'corner backer']);
+  const B = bays(layout, k), blocked = [], kings = [];
+  for (const b of B) {
+    if (W.bearing) {
+      const hd = hdrDepth(b.roW);
+      vert('jack', b.roL - STUD, SILL_TOP, b.top); vert('jack', b.roR, SILL_TOP, b.top);
+      kings.push(b.roL - 2 * STUD, b.roR + STUD);
+      hor(`header 2–${hdrName(b.roW)}`, b.roL - STUD, b.roR + STUD, b.top, hd, hdrName(b.roW), false);
+      b.hdrTop = b.top + hd; b.frameL = b.roL - 2 * STUD; b.frameR = b.roR + 2 * STUD;
+    } else {
+      kings.push(b.roL - STUD, b.roR);
+      hor('flat header', b.roL, b.roR, b.top, FLAT);
+      b.hdrTop = b.top + FLAT; b.frameL = b.roL - STUD; b.frameR = b.roR + STUD;
+    }
+    hor('rough sill', b.roL, b.roR, b.bot - FLAT, FLAT);
+    if (b.bot - FLAT - SILL_TOP > 0.5) for (const cu of ocInside(W, b.roL, b.roR)) vert('cripple (below)', cu, SILL_TOP, b.bot - FLAT);
+    const [ca, cb] = W.bearing ? [b.roL - STUD, b.roR + STUD] : [b.roL, b.roR];
+    for (const cu of ocInside(W, ca, cb)) { const pz = plateBot(W, cu + STUD / 2); if (pz - b.hdrTop > 0.5) vert('cripple (above)', cu, b.hdrTop); }
+    for (const lo of b.items) for (const hi of b.items) {
+      if (lo === hi || hi.b < lo.t - 1e-6 || !(lo.l < hi.r && hi.l < lo.r)) continue;
+      if (b.items.some(o => o !== lo && o !== hi && o.b >= lo.t - 1e-6 && o.t <= hi.b + 1e-6 && o.l < lo.r && lo.l < o.r)) continue;
+      const u0 = Math.min(lo.l, hi.l) - SHIM, u1 = Math.max(lo.r, hi.r) + SHIM;
+      hor('mullion (flat)', u0, u1, lo.t + SHIM, FLAT);
+      if (hi.b - SHIM - (lo.t + SHIM + FLAT) > 1) hor('rough sill', u0, u1, hi.b - SHIM - FLAT, FLAT);
+    }
+    for (const it of b.items) {
+      const fill = (u, z0, z1) => {
+        const same = V.find(m => m.kind === 'mullion / filler' && Math.abs(m.u - u) < STUD - 1e-6 && z0 < m.z1 && z1 > m.z0);
+        if (same) { same.z0 = Math.min(same.z0, z0); same.z1 = Math.max(same.z1, z1); } else vert('mullion / filler', u, z0, z1);
+      };
+      if (it.l - SHIM - b.roL >= STUD) fill(Math.max(b.roL, it.l - SHIM - STUD), it.b - SHIM, it.t + SHIM);
+      if (it.p.id !== '15' && b.roR - (it.r + SHIM) >= STUD) fill(Math.min(it.r + SHIM, b.roR - STUD), it.b - SHIM, it.t + SHIM);
+    }
+    // A door sharing a bay with lower windows still gets the same under-sill as a
+    // door that is its own opening (the west door): flat 2×6 at the threshold,
+    // cripples down to the sill plate, jack each side.
+    for (const it of b.items) {
+      if (!isDoor(it.p)) continue;
+      const roL = it.l - SHIM, roR = it.r + SHIM;
+      const sillZ = it.b - SHIM - FLAT;
+      if (sillZ - SILL_TOP < 0.5 || Math.abs(sillZ - (b.bot - FLAT)) < 0.2) continue;
+      hor('rough sill', roL, roR, sillZ, FLAT);
+      for (const cu of ocInside(W, roL, roR)) vert('cripple (below)', cu, SILL_TOP, sillZ);
+      const head = it.t + SHIM;
+      for (const u of [roL - STUD, roR]) {
+        const exists = V.some(m => Math.abs(m.u - u) < 0.4 && m.z0 <= SILL_TOP + 0.3 && (m.z1 ?? 0) >= head - 0.3);
+        if (!exists) vert('jack', u, SILL_TOP, head);
+      }
+    }
+    blocked.push([b.frameL, b.frameR]);
+  }
+  // end studs, backers and kings: one stick where they coincide
+  const posts = [...fixed, ...kings.map(u => [u, 'king'])].sort((a, b) => a[0] - b[0]);
+  const kept = [];
+  for (const [u, kind] of posts) {
+    const clash = kept.find(x => Math.abs(x[0] - u) < STUD - 1e-6);
+    if (clash) { if (kind !== 'king') clash[1] = kind + ' / king'; continue; }
+    kept.push([u, kind]);
+  }
+  for (const [u, kind] of kept) vert(kind, u, SILL_TOP);
+  const taken = V.filter(m => m.z0 <= SILL_TOP + 0.01).map(m => m.u);
+  for (const u of ocAll(W)) {
+    if (blocked.some(([a, c]) => u + STUD > a && u < c)) continue;
+    if (taken.some(t => Math.abs(t - u) < STUD)) continue;
+    vert('stud', u, SILL_TOP);
+  }
+  hor('top plate', start, end, null, 3);
+  return { V, H, B };
+}
+
+/* ── CUT LIST ──────────────────────────────────────────────────────── */
+const cosS = Math.cos(Math.atan(48 / WX));
+function cutList(layout) {
+  const rows = new Map();
+  const add = (piece, size, len, qty = 1) => {
+    const L = Math.ceil(len * 8) / 8, key = piece + '|' + size + '|' + L;
+    rows.set(key, { piece, size, len: L, qty: (rows.get(key)?.qty || 0) + qty });
+  };
+  for (const k of WALL_ORDER) {
+    const W = WALLS[k], { V, H } = frame(layout, k), wall = W.name.split(' ')[0];
+    for (const m of V) {
+      const len = k === 'S' && m.full ? plateBot(W, m.u + STUD) - m.z0 : m.z1 - m.z0;
+      add(`${wall} · ${m.kind}`, m.size, len);
+    }
+    for (const m of H) {
+      if (m.kind === 'top plate') { add(`${wall} · top plate${k === 'S' ? ' (sloped)' : ''}`, '2×6', k === 'S' ? (m.u1 - m.u0) / cosS : m.u1 - m.u0, 2); continue; }
+      add(`${wall} · ${m.kind}`, m.size, m.u1 - m.u0, m.flat ? 1 : 2);
+    }
+  }
+  // deck / porch + stair (the same for every layout)
+  const deckLen = WX - 2 * 5.5, joists = Math.floor(deckLen / 16) + 2;
+  add('Deck · ledger on building', '2×6', deckLen);
+  add('Deck · joists @ 16″', '2×6', DECK.depth - 1.5 - 1.5, joists);
+  add('Deck · beam (dropped, 2-ply)', '2×8', deckLen, 2);
+  add('Deck · posts to piers', '4×4', DECK.top - DECK.board - DECK.joist - DECK.beam - GROUND, 3);
+  add('Deck · 5/4×6 decking', '5/4×6', deckLen, Math.ceil(DECK.depth / 5.75));
+  add('Stair · stringers (3)', '2×12', Math.hypot(STAIR.risers * STAIR.rise, (STAIR.risers - 1) * STAIR.tread) + 6, 3);
+  add('Stair · treads (2 boards each)', '5/4×6', STAIR.width, 2 * (STAIR.risers - 1));
+  add('Stair · handrail', '2×4', Math.hypot(STAIR.risers * STAIR.rise, (STAIR.risers - 1) * STAIR.tread) + 12);
+  return [...rows.values()].sort((a, b) => a.size.localeCompare(b.size) || b.len - a.len);
+}
+function buyList(rows) {
+  const STOCK = [96, 120, 144, 168, 192], bySize = {};
+  for (const r of rows) for (let i = 0; i < r.qty; i++) (bySize[r.size] ||= []).push(r.len);
+  const out = {};
+  for (const [size, cuts] of Object.entries(bySize)) {
+    cuts.sort((a, b) => b - a);
+    const boards = [];
+    for (const c of cuts) {
+      const b = boards.find(x => x.cap - x.used >= c + 0.125);
+      if (b) b.used += c + 0.125; else boards.push({ cap: STOCK.find(s => s >= c) || 192, used: c });
+    }
+    for (const b of boards) b.cap = STOCK.find(s => s >= b.used - 0.01) || b.cap;
+    out[size] = STOCK.map(s => boards.filter(b => b.cap === s).length);
+  }
+  return out;
+}
+const ftin = v => { let f = Math.floor(v / 12), i = v - f * 12, w = Math.floor(i), fr = Math.round((i - w) * 8); if (fr === 8) { w++; fr = 0; } if (w === 12) { f++; w = 0; } return (f ? f + '′-' : '') + w + ['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'][fr] + '″'; };
+
+/* ── LAYOUTS ───────────────────────────────────────────────────────── */
+const P = (id, wall, u, z, rot = false) => ({ id, wall, u, z, rot });
+const withDoors = list => [...DOORS.map(d => P(d.id, d.wall, d.u, d.z)), ...list];
+const VARIANTS = [
+  { key: 'most-glass', name: 'Chosen plan', sub: 'Fatso stove · shields on hold · 168 sq ft · 4 vents',
+    desc: 'Filled from one shared inventory in the order that gave the most glass (east, south, then west). The <strong>Fatso No. 200</strong> sits in the SE corner, piped out through the E wall and up the outside. <strong>Heat shields are on hold</strong>, so glass runs right into the corner (see the red 36″ ring on the plan and the stove notes). <strong>East:</strong> the #8 low with the 24×24 above it; the #9 patio panel sitting over the thimble panel, with a <strong>24×32 (#15)</strong> at the top in the SE corner (the #1 awning came out; the rest of that bay beside #15 is still open); the #4 slider over the NE door. <strong>South:</strong> the #5 picture window low with a #11 turned sideways above it; at the corner, the #10 operable low, a #14 (≈34×48, opens) above it, and the remaining #1 awning at the top. <strong>West:</strong> #9 and #6 pushed up so their tops land at 88″ and the 2–2×10 header sits against the plate. #9 bottom is at 8″, #6 bottom at 23″. <strong>Venting:</strong> #10 low (in), and the #14, the south #1 awning and the #4 high (out), plus both doors.',
+    make: () => withDoors([
+      P('9b', 'W', 43.25, 8), P('6d', 'W', 82.25, 23),
+      P('5', 'S', 7.25, BOT), P('11a', 'S', 7.25, 45.25, true), P('10', 'S', 77.25, BOT), P('14a', 'S', 77.25, 55.25), P('1a', 'S', 77.25, 105.25),
+      P('8', 'E', 50.75, BOT), P('13', 'E', 50.75, 48.25), P('9d', 'E', 8.75, 25.25), P('15', 'E', 8.75, 107.25), P('4', 'E', 50.75, 83),
+    ]) },
+];
+
+/* ── STATE ─────────────────────────────────────────────────────────── */
+const NS = 'ghB4:';
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(NS + k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(NS + k); } catch {} },
+};
+let current = (() => { try { return localStorage.getItem(NS + 'tab') || VARIANTS[0].key; } catch { return VARIANTS[0].key; } })();
+if (!VARIANTS.some(v => v.key === current)) current = VARIANTS[0].key;
+let showFrame = true;
+const base = Object.fromEntries(VARIANTS.map(v => [v.key, v.make()]));
+const layouts = Object.fromEntries(VARIANTS.map(v => [v.key, base[v.key].map(p => ({ ...p }))]));   // read-only: no dragging, no saved edits
+let selected = null;
+
+function stats(layout) {
+  const panes = layout.filter(p => !isDoor(p));
+  const glass = panes.reduce((s, p) => s + U[p.id].w * U[p.id].h, 0) / 144;
+  const highVent = panes.filter(p => isOper(U[p.id]) && box(p).t > 60).length;
+  return { onWall: panes.length, glass, highVent, bad: check(layout).size, temper: panes.filter(needsTemper).length };
+}
+
+/* ── DRAWING ───────────────────────────────────────────────────────── */
+const f1 = v => (+v).toFixed(2);
+const ZBOT = GROUND - 6;
+const WOOD = { jack: '#b8904f', 'corner backer': '#b8904f', 'mullion / filler': '#b8904f', 'cripple (below)': '#d4b27a', 'cripple (above)': '#d4b27a' };
+function hatch(id) { return `<pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#0c1a28"/><line x1="0" y1="0" x2="0" y2="5" stroke="#1f3b55" stroke-width="1.4"/></pattern>`; }
+
+function inch8(v) {
+  let n = Math.round(v * 8) / 8, w = Math.floor(n + 1e-6), fr = Math.round((n - w) * 8);
+  if (fr === 8) { w++; fr = 0; }
+  return w + ['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'][fr];
+}
+// Red "ideal" windows: the empty patches on a wall, filled with the biggest
+// rectangle that fits, then the next, until the patch is used up. Field studs
+// and cripples do not count as edges — a new window would replace them.
+// Kings, jacks, headers, sills and intentional fillers do.
+function idealVoids(k, layout) {
+  const W = WALLS[k], STEP = 0.25, MIN_W = 12, MIN_H = 6;
+  const u0 = W.uMin, u1 = W.uMax, z0 = BOT;
+  const z1 = Math.max(plateBot(W, u0), plateBot(W, u1));
+  const nu = Math.round((u1 - u0) / STEP), nz = Math.round((z1 - z0) / STEP);
+  if (nu < 2 || nz < 2) return [];
+  const free = Array.from({ length: nz }, () => new Uint8Array(nu).fill(1));
+  const kill = (l, r, b, t) => {
+    // Clamp both ends. A negative end is read as "from the back of the row"
+    // and would erase the whole wall.
+    let i0 = Math.floor((l - u0) / STEP + 1e-6);
+    let i1 = Math.ceil((r - u0) / STEP - 1e-6);
+    let j0 = Math.floor((b - z0) / STEP + 1e-6);
+    let j1 = Math.ceil((t - z0) / STEP - 1e-6);
+    i0 = Math.max(0, i0); i1 = Math.min(nu, Math.max(0, i1));
+    j0 = Math.max(0, j0); j1 = Math.min(nz, Math.max(0, j1));
+    if (i1 <= i0 || j1 <= j0) return;
+    for (let j = j0; j < j1; j++) free[j].fill(0, i0, i1);
+  };
+  for (const p of layout) if (p.wall === k) { const a = box(p); kill(a.l, a.r, a.b, a.t); }
+  for (const e of NO_GLASS[k]) kill(e.u, e.u + e.w, e.z, e.z + e.h);
+  for (let i = 0; i < nu; i++) {
+    const j0 = Math.floor((plateBot(W, u0 + (i + 0.5) * STEP) - z0) / STEP + 1e-6);
+    for (let j = Math.max(0, j0); j < nz; j++) free[j][i] = 0;
+  }
+  const { V, H } = frame(layout, k);
+  for (const m of H) if (m.z != null && m.kind !== 'sill plate') kill(m.u0, m.u1, m.z, m.z + m.t);
+  for (const m of V) {
+    if (m.kind === 'stud' || m.kind.startsWith('cripple')) continue;
+    kill(m.u, m.u + STUD, m.z0, m.z1);
+  }
+  const rects = [];
+  const colH = new Int16Array(nu);
+  for (let guard = 0; guard < 24; guard++) {
+    colH.fill(0);
+    let best = null;
+    for (let y = 0; y < nz; y++) {
+      for (let x = 0; x < nu; x++) colH[x] = free[y][x] ? colH[x] + 1 : 0;
+      const stack = [];
+      for (let x = 0; x <= nu; x++) {
+        const cur = x < nu ? colH[x] : 0;
+        while (stack.length && colH[stack[stack.length - 1]] > cur) {
+          const top = stack.pop(), hh = colH[top];
+          const left = stack.length ? stack[stack.length - 1] + 1 : 0;
+          const w = (x - left) * STEP, ht = hh * STEP;
+          if (w >= MIN_W && ht >= MIN_H && (!best || (x - left) * hh > best.area)) best = { x0: left, x1: x, y0: y - hh + 1, y1: y + 1, w, h: ht, area: (x - left) * hh };
+        }
+        stack.push(x);
+      }
+    }
+    if (!best) break;
+    for (let y = best.y0; y < best.y1; y++) free[y].fill(0, best.x0, best.x1);
+    rects.push({ l: u0 + best.x0 * STEP, b: z0 + best.y0 * STEP, w: best.w, h: best.h });
+  }
+  return rects;
+}
+function wallSVG(k, layout, bad, ideals) {
+  const W = WALLS[k], s0 = W.start || 0, pad = 6, padL = k === 'E' ? 16 : pad, padR = k === 'S' ? 16 : pad;
+  const zMax = k === 'W' ? W.plateTop(s0) + RAFTER_SEAT + 6 : STOVE.chimneyTop + 8;
+  const Y = z => zMax - z;
+  let s = `<svg viewBox="${-padL} 0 ${W.len + padL + padR} ${f1(Y(ZBOT) + 10)}" data-wall="${k}" role="img" aria-label="${W.name} framing elevation">`;
+  s += `<defs>${hatch('h' + k)}</defs>`;
+  const pt0 = W.plateTop(s0), pt1 = W.plateTop(W.len);
+  s += `<polygon points="${s0},${Y(SILL_TOP)} ${W.len},${Y(SILL_TOP)} ${W.len},${Y(pt1)} ${s0},${Y(pt0)}" fill="url(#h${k})"/>`;
+  // ground + CMU (2 courses, running bond)
+  s += `<rect x="-6" y="${Y(GROUND)}" width="${W.len + 12}" height="${GROUND - ZBOT}" fill="#2a2118"/>`;
+  s += `<rect x="${s0}" y="${Y(CMU_TOP)}" width="${W.len - s0}" height="16" fill="#8f959b" stroke="#5f666d" stroke-width=".4"/>`;
+  s += `<line x1="${s0}" x2="${W.len}" y1="${Y(CMU_TOP - 8)}" y2="${Y(CMU_TOP - 8)}" stroke="#5f666d" stroke-width=".35"/>`;
+  for (let c = 0; c < 2; c++) for (let x = s0 + (c ? 8 : 16); x < W.len; x += 16) s += `<line x1="${x}" x2="${x}" y1="${Y(CMU_TOP - 8 * c)}" y2="${Y(CMU_TOP - 8 * c - 8)}" stroke="#5f666d" stroke-width=".35"/>`;
+  s += `<text x="${(s0 + W.len) / 2}" y="${f1(Y(CMU_TOP - 8) + 5.3)}" fill="#2b3036" font-size="4" text-anchor="middle">2 courses CMU · 16″ · ½″ J-bolts ≤ 6′ o.c.</text>`;
+  s += `<line x1="${s0 - 4}" x2="${W.len + 4}" y1="${Y(pt0 + RAFTER_SEAT)}" y2="${Y(pt1 + RAFTER_SEAT)}" stroke="#dfe9f2" stroke-width="1.6"/>`;
+
+  for (const e of NO_GLASS[k]) {
+    if (e.brick) continue;
+    s += `<rect x="${e.u}" y="${f1(Y(e.z + e.h))}" width="${e.w}" height="${e.h}" fill="#1a1f26" fill-opacity=".85" stroke="#3a4450" stroke-dasharray="2 1.5" stroke-width=".5"/>`;
+    s += `<text x="${e.u + e.w / 2}" y="${f1(Y(e.z + e.h / 2) + 1.4)}" fill="#6a7785" font-size="3.6" text-anchor="middle">${e.label}</text>`;
+    s += `<line x1="${e.u}" x2="${e.u + e.w}" y1="${Y(DECK.top)}" y2="${Y(DECK.top)}" stroke="#e3b341" stroke-width="1.4"/>`;
+  }
+  const F = frame(layout, k);
+  if (showFrame) {
+    for (const m of F.H) {
+      if (m.kind === 'top plate') {
+        s += `<polygon points="${m.u0},${Y(W.plateTop(m.u0))} ${m.u1},${Y(W.plateTop(m.u1))} ${m.u1},${Y(W.plateTop(m.u1) - 3)} ${m.u0},${Y(W.plateTop(m.u0) - 3)}" fill="#c9a46a" stroke="#6b5530" stroke-width=".3"/>`;
+        s += `<line x1="${m.u0}" x2="${m.u1}" y1="${Y(W.plateTop(m.u0) - 1.5)}" y2="${Y(W.plateTop(m.u1) - 1.5)}" stroke="#6b5530" stroke-width=".3"/>`;
+        continue;
+      }
+      const fill = m.kind.startsWith('header') ? '#a87d3f' : m.kind === 'sill plate' ? '#8fae6a' : '#c9a46a';
+      s += `<rect x="${f1(m.u0)}" y="${f1(Y(m.z + m.t))}" width="${f1(m.u1 - m.u0)}" height="${m.t}" fill="${fill}" stroke="#6b5530" stroke-width=".3"/>`;
+      if (m.kind.startsWith('header')) s += `<text x="${f1((m.u0 + m.u1) / 2)}" y="${f1(Y(m.z + m.t / 2) + 1.3)}" fill="#2a1d0c" font-size="3.6" text-anchor="middle">2–${m.size}</text>`;
+    }
+    for (const m of F.V) {
+      const fill = WOOD[m.kind] || '#c9a46a';
+      if (k === 'S' && m.full) s += `<polygon points="${f1(m.u)},${f1(Y(m.z0))} ${f1(m.u + STUD)},${f1(Y(m.z0))} ${f1(m.u + STUD)},${f1(Y(plateBot(W, m.u + STUD)))} ${f1(m.u)},${f1(Y(plateBot(W, m.u)))}" fill="${fill}" stroke="#6b5530" stroke-width=".3"/>`;
+      else s += `<rect x="${f1(m.u)}" y="${f1(Y(m.z1))}" width="${STUD}" height="${f1(m.z1 - m.z0)}" fill="${fill}" stroke="#6b5530" stroke-width=".3"/>`;
+    }
+  } else {
+    s += `<rect x="${s0}" y="${Y(SILL_TOP)}" width="${W.len - s0}" height="1.5" fill="#8fae6a"/>`;
+  }
+  for (const p of layout.filter(p => p.wall === k)) {
+    const u = U[p.id], [w, h] = dims(p), ok = !bad.has(p.id), sel = selected === p.id, warn = needsTemper(p);
+    s += `<g class="${isDoor(p) ? 'door' : 'u'}" data-id="${p.id}">`;
+    s += `<rect x="${f1(p.u)}" y="${f1(Y(p.z + h))}" width="${w}" height="${h}" fill="${KINDS[u.kind].fill}" fill-opacity="${showFrame ? .82 : .92}" stroke="${!ok ? '#ff5b6e' : sel ? '#ffffff' : warn ? '#f0ad4e' : isDoor(p) ? '#c9a27a' : '#9fd0ff'}" stroke-width="${!ok || sel || warn ? 1.4 : .6}"/>`;
+    if (isDoor(p)) s += `<text x="${f1(p.u + w / 2)}" y="${f1(Y(p.z + h / 2) + 12)}" fill="#e0c7a8" font-size="3.8" text-anchor="middle" pointer-events="none">${DOORS.find(d => d.id === p.id).label} · on deck</text>`;
+    if (u.kind === 'oper') s += `<line x1="${f1(p.u + w / 2)}" x2="${f1(p.u + w / 2)}" y1="${f1(Y(p.z + h) + 1)}" y2="${f1(Y(p.z) - 1)}" stroke="#cfe9d4" stroke-width=".45" stroke-dasharray="2 1.5"/>`;
+    const fs = Math.min(6.5, w / 4.2, h / 2.6);
+    s += `<text x="${f1(p.u + w / 2)}" y="${f1(Y(p.z + h / 2) + fs * .35)}" fill="#fff" font-size="${f1(fs)}" text-anchor="middle" pointer-events="none">#${u.n}</text>`;
+    if (h > 26 && w > 22) s += `<text x="${f1(p.u + w / 2)}" y="${f1(Y(p.z + h / 2) + fs * .35 + 5.5)}" fill="#dbe7f2" font-size="3.8" text-anchor="middle" pointer-events="none">${w}×${h}${p.rot ? ' ↻' : ''}</text>`;
+    s += `</g>`;
+  }
+  // stove heat shields (inside face, drawn translucent over the framing) + E-wall thimble and outside chimney
+  for (const e of NO_GLASS[k].filter(e => e.brick)) {
+    s += `<rect x="${f1(e.u)}" y="${f1(Y(e.z + e.h))}" width="${f1(e.w)}" height="${f1(e.h)}" fill="#9a5a44" fill-opacity=".55" stroke="#c98a6a" stroke-width=".6" stroke-dasharray="3 1.5"/>`;
+    s += `<text x="${f1(e.u + e.w / 2)}" y="${f1(Y(e.z + e.h) + 5)}" fill="#f4e3cf" font-size="3.6" text-anchor="middle">brick shield · ${Math.round(STOVE.shieldTopZ - GROUND)}″</text>`;
+  }
+  const pipe = (u0, z0, u1, z1, col = '#c9d1d9') => `<line x1="${f1(u0)}" y1="${f1(Y(z0))}" x2="${f1(u1)}" y2="${f1(Y(z1))}" stroke="${col}" stroke-width="8" stroke-opacity=".92"/>`;
+  if (k === 'E') {
+    const cu = STOVE.thimbleU, cz = STOVE.elbowZ, u1 = STOVE.offU1;
+    s += `<rect x="${f1(cu - 8)}" y="${f1(Y(cz + 8))}" width="16" height="16" fill="#2a2f36" stroke="#c9a46a" stroke-width=".6"/>`;
+    s += `<circle cx="${f1(cu)}" cy="${f1(Y(cz))}" r="4" fill="#111" stroke="#aaa" stroke-width=".6"/>`;
+    s += `<rect x="${f1(cu - 4)}" y="${f1(Y(cz - 10))}" width="8" height="6" fill="#8b949e"/>`;
+    s += pipe(cu, cz - 4, cu, STOVE.offZ0) + pipe(cu, STOVE.offZ0, u1, STOVE.offZ1) + pipe(u1, STOVE.offZ1, u1, STOVE.chimneyTop);
+    for (let zb = STOVE.offZ1 + 24; zb < STOVE.chimneyTop - 16; zb += 48) s += `<rect x="${f1(u1 - 5.5)}" y="${f1(Y(zb))}" width="11" height="1.5" fill="#6b7178"/>`;
+    s += `<path d="M ${f1(u1 - 7)} ${f1(Y(STOVE.chimneyTop))} h 14 l -3 -4 h -8 z" fill="#8b949e"/>`;
+    s += `<text x="${f1(u1 + 6)}" y="${f1(Y(STOVE.chimneyTop - 6))}" fill="#c9d1d9" font-size="3.8">6″ Class A · outside the SE corner · top ${Math.round(STOVE.chimneyTop - GROUND)}″ off floor</text>`;
+    s += `<text x="${f1(u1 + 10)}" y="${f1(Y((STOVE.offZ0 + STOVE.offZ1) / 2))}" fill="#c9d1d9" font-size="3.6">2 × 30° offset → corner</text>`;
+    s += `<text x="${f1(cu + 9)}" y="${f1(Y(cz - 7))}" fill="#c9d1d9" font-size="3.6">thimble · tee + clean-out</text>`;
+  }
+  if (k === 'S') {   // from the garden the chimney stands just past the E end of the wall
+    const x = WX + STOVE.off;
+    s += pipe(x, STOVE.elbowZ - 4, x, STOVE.offZ1, '#aeb6bf') + pipe(x, STOVE.offZ1, x, STOVE.chimneyTop);
+    s += `<path d="M ${f1(x - 7)} ${f1(Y(STOVE.chimneyTop))} h 14 l -3 -4 h -8 z" fill="#8b949e"/>`;
+  }
+  s += `<text x="${s0 + 1}" y="${f1(Y(ZBOT) + 8)}" fill="#6a8fa8" font-size="4.5">${W.left}</text><text x="${W.len - 1}" y="${f1(Y(ZBOT) + 8)}" fill="#6a8fa8" font-size="4.5" text-anchor="end">${W.right}</text>`;
+  for (const z of [0, 60, 120]) if (z < Math.max(pt0, pt1)) s += `<text x="${-pad + .5}" y="${f1(Y(z) + 1.4)}" fill="#35526a" font-size="3.6">${z}″</text>`;
+  if (ideals) for (const v of idealVoids(k, layout)) {
+    const fs = Math.min(7, Math.max(3.2, Math.min(v.w / 4.4, v.h / 1.7)));
+    s += `<g class="ideal">`;
+    s += `<rect x="${f1(v.l)}" y="${f1(Y(v.b + v.h))}" width="${f1(v.w)}" height="${f1(v.h)}" fill="#e10600" fill-opacity=".38" stroke="#ffb4b0" stroke-width=".5"/>`;
+    s += `<text x="${f1(v.l + v.w / 2)}" y="${f1(Y(v.b + v.h / 2) + fs * .35)}" fill="#fff" font-size="${f1(fs)}" text-anchor="middle" pointer-events="none">${inch8(v.w)}×${inch8(v.h)}</text>`;
+    s += `</g>`;
+  }
+  return s + '</svg>';
+}
+
+function isoSVG(layout, fromEast) {
+  const AZ = (fromEast ? -32 : 32) * Math.PI / 180, EL = 24 * Math.PI / 180;
+  const dH = [Math.sin(AZ), -Math.cos(AZ)], rH = [Math.cos(AZ), Math.sin(AZ)];
+  const proj = ([x, y, z]) => [x * rH[0] + y * rH[1], -(z * Math.cos(EL)) - (x * dH[0] + y * dH[1]) * Math.sin(EL)];
+  const map = { S: (u, z) => [u, 120, z], W: (u, z) => [0, u, z], E: (u, z) => [WX, 120 - u, z] };
+  const polys = [], add = (pts, attrs) => polys.push({ pts, attrs });
+  const bld = [
+    [[[0, -140, GROUND - 6], [0, 0, GROUND - 6], [0, 0, 100.5], [0, -140, 100.5]], '#2b3847'],
+    [[[WX, -140, GROUND - 6], [WX, 0, GROUND - 6], [WX, 0, 148.5], [WX, -140, 148.5]], '#2b3847'],
+    [[[0, 0, GROUND - 6], [WX, 0, GROUND - 6], [WX, 0, 148.5], [0, 0, 100.5]], '#3a4a5c'],
+    [[[-30, -150, roofZ(-30)], [WX, -150, roofZ(WX)], [WX, 0, roofZ(WX)], [-30, 0, roofZ(-30)]], '#243140'],
+  ];
+  const side = fromEast ? 'E' : 'W', sx = fromEast ? WX : 0;
+  const nudge = { S: [0, 0.6, 0], W: [-0.6, 0, 0], E: [0.6, 0, 0] };
+  const put = (k, u, z, w, h, attrs) => add([[u, z], [u + w, z], [u + w, z + h], [u, z + h]].map(([a, b]) => { const p = map[k](a, b); return [p[0] + nudge[k][0], p[1] + nudge[k][1], p[2]]; }), attrs);
+  add([[sx, 0, GROUND], [sx, 120, GROUND], [sx, 120, CMU_TOP], [sx, 0, CMU_TOP]], 'fill="#767c82" stroke="#5f666d"');
+  add([[0, 120, GROUND], [WX, 120, GROUND], [WX, 120, CMU_TOP], [0, 120, CMU_TOP]], 'fill="#8f959b" stroke="#5f666d"');
+  for (const k of [side, 'S']) {
+    const wall = k === 'S' ? [[0, 120, CMU_TOP], [WX, 120, CMU_TOP], [WX, 120, roofZ(WX)], [0, 120, roofZ(0)]] : [[sx, 0, CMU_TOP], [sx, 120, CMU_TOP], [sx, 120, roofZ(sx)], [sx, 0, roofZ(sx)]];
+    add(wall, 'fill="#16283a" stroke="#4d6d85" stroke-width=".6"');
+    for (const p of layout.filter(p => p.wall === k)) { const [w, h] = dims(p); put(k, p.u, p.z, w, h, `fill="${KINDS[U[p.id].kind].fill}" stroke="#9fd0ff" stroke-width=".5"`); }
+  }
+  add([[-30, 0, roofZ(-30)], [WX, 0, roofZ(WX)], [WX, 132, roofZ(WX)], [-30, 132, roofZ(-30)]], 'fill="#dfe9f2" fill-opacity=".6" stroke="#9fb4c6" stroke-width=".7"');
+  if (fromEast) {   // outside chimney: tee at the E wall, 30° offset south, straight up outside the SE corner
+    const cx1 = WX + STOVE.off + 4, yT = 120 - STOVE.thimbleU, yC = 120 + STOVE.off, st = 'stroke="#6b7178" stroke-width=".5"';
+    add([[cx1, yT - 4, STOVE.elbowZ - 12], [cx1, yT + 4, STOVE.elbowZ - 12], [cx1, yT + 4, STOVE.offZ0], [cx1, yT - 4, STOVE.offZ0]], `fill="#c9d1d9" ${st}`);
+    add([[cx1, yT - 4, STOVE.offZ0], [cx1, yT + 4, STOVE.offZ0], [cx1, yC + 4, STOVE.offZ1], [cx1, yC - 4, STOVE.offZ1]], `fill="#c9d1d9" ${st}`);
+    add([[cx1 - 8, yC + 4, STOVE.offZ1], [cx1, yC + 4, STOVE.offZ1], [cx1, yC + 4, STOVE.chimneyTop], [cx1 - 8, yC + 4, STOVE.chimneyTop]], `fill="#aeb6bf" ${st}`);
+    add([[cx1, yC - 4, STOVE.offZ1], [cx1, yC + 4, STOVE.offZ1], [cx1, yC + 4, STOVE.chimneyTop], [cx1, yC - 4, STOVE.chimneyTop]], `fill="#c9d1d9" ${st}`);
+  }
+  const all = [...bld.flatMap(b => b[0]), ...polys.flatMap(p => p.pts)].map(proj);
+  const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+  const x0 = Math.min(...xs) - 4, x1 = Math.max(...xs) + 4, y0 = Math.min(...ys) - 4, y1 = Math.max(...ys) + 4;
+  const PP = pts => pts.map(p => proj(p).map(v => v.toFixed(1)).join(',')).join(' ');
+  let s = `<svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${(x1 - x0).toFixed(1)} ${(y1 - y0).toFixed(1)}" role="img" aria-label="Greenhouse B iso ${fromEast ? 'from south-east' : 'from south-west'}">`;
+  for (const [pts, fill] of bld) s += `<polygon points="${PP(pts)}" fill="${fill}" stroke="#1e3a5f" stroke-width=".7"/>`;
+  for (const p of polys) s += `<polygon points="${PP(p.pts)}" ${p.attrs}/>`;
+  return s + '</svg>';
+}
+
+function sillDetail() {
+  // section through a wall at the base · x = inches from the outside face of the CMU (→ inside)
+  const sc = 11, ZT = -2, X = x => 40 + x * sc, Y = z => 20 + (ZT - z) * sc;
+  let s = `<svg viewBox="0 0 ${40 + 34 * sc} ${40 + (ZT - GROUND + 4) * sc}" role="img" aria-label="Sill detail: CMU, sill plate, rough sill and window">`;
+  s += `<rect x="0" y="${Y(GROUND)}" width="${X(0)}" height="${6 * sc}" fill="#2a2118"/>`;
+  s += `<rect x="${X(7.625)}" y="${Y(GROUND)}" width="${12 * sc}" height="${2.25 * sc}" fill="#9a5a44"/>`;
+  s += `<rect x="${X(7.625)}" y="${Y(GROUND - 2.25)}" width="${12 * sc}" height="${4 * sc}" fill="#3b2f22"/>`;
+  for (const c of [0, 1]) {
+    const zt = CMU_TOP - c * 8;
+    s += `<rect x="${X(0)}" y="${Y(zt)}" width="${7.625 * sc}" height="${7.625 * sc}" fill="#8f959b" stroke="#5f666d"/>`;
+    s += `<rect x="${X(1.25)}" y="${Y(zt)}" width="${5.125 * sc}" height="${7.625 * sc}" fill="#6d747b"/>`;
+    s += `<rect x="${X(0)}" y="${Y(zt - 7.625)}" width="${7.625 * sc}" height="${0.375 * sc}" fill="#c0c4c8"/>`;
+  }
+  s += `<text x="${X(3.8)}" y="${Y(CMU_TOP - 4)}" fill="#e8ecef" font-size="11" text-anchor="middle">grout</text>`;
+  s += `<path d="M ${X(3.8)} ${Y(SILL_TOP + 2)} V ${Y(CMU_TOP - 7)} q 0 ${1.2 * sc} ${-1.2 * sc} ${1.2 * sc}" fill="none" stroke="#e3b341" stroke-width="3"/>`;
+  s += `<rect x="${X(0)}" y="${Y(CMU_TOP + 0.25)}" width="${5.5 * sc}" height="${0.25 * sc}" fill="#6fbf73"/>`;
+  s += `<rect x="${X(0)}" y="${Y(SILL_TOP)}" width="${5.5 * sc}" height="${1.5 * sc}" fill="#8fae6a" stroke="#5e7440"/>`;
+  s += `<rect x="${X(0)}" y="${Y(RO_BOT)}" width="${5.5 * sc}" height="${1.5 * sc}" fill="#c9a46a" stroke="#6b5530"/>`;
+  s += `<path d="M ${X(-0.6)} ${Y(RO_BOT - 0.4)} L ${X(0)} ${Y(RO_BOT)} L ${X(5.5)} ${Y(RO_BOT + 0.35)} V ${Y(RO_BOT + 1.4)}" fill="none" stroke="#f97583" stroke-width="2"/>`;
+  s += `<rect x="${X(0.8)}" y="${Y(ZT)}" width="${3.2 * sc}" height="${(ZT - BOT) * sc}" fill="#3b6ea8" fill-opacity=".45" stroke="#9fd0ff"/>`;
+  s += `<rect x="${X(2.2)}" y="${Y(ZT)}" width="${0.4 * sc}" height="${(ZT - BOT - 1.2) * sc}" fill="#cfe6ff" fill-opacity=".7"/>`;
+  s += `<text x="${X(2.4)}" y="${Y(ZT) + 30}" fill="#dbe7f2" font-size="10" text-anchor="middle">unit</text>`;
+  const L = (z, t, c = '#aabbc8', dy = 4) => { s += `<polyline points="${X(5.6)},${Y(z)} ${X(8.2)},${Y(z)} ${X(8.8)},${Y(z) + dy - 4}" fill="none" stroke="#4d6d85" stroke-dasharray="3 2"/><text x="${X(9)}" y="${Y(z) + dy}" fill="${c}" font-size="12">${t}</text>`; };
+  L(BOT, '−8¾ unit bottom · 19¼″ off floor', '#79b8ff', -10);
+  L(RO_BOT, '−9  flat 2×6 PT rough sill + pan', '#aabbc8', 10);
+  L(SILL_TOP, '−10½  2×6 PT sill plate', '#8fae6a', 16);
+  L(CMU_TOP, '−12  top of CMU · sill gasket', '#6fbf73', 20);
+  L(GROUND, '−28  ground / brick floor', '#c98a6a');
+  s += `<text x="${X(3.8)}" y="${Y(CMU_TOP - 12)}" fill="#e3b341" font-size="11" text-anchor="middle">½″ J-bolt</text>`;
+  s += `<text x="${X(-2)}" y="${Y(CMU_TOP - 8)}" fill="#6a8fa8" font-size="11" text-anchor="middle" transform="rotate(-90 ${X(-2)} ${Y(CMU_TOP - 8)})">2 courses · 16″</text>`;
+  s += `<text x="${X(8.2)}" y="${Y(CMU_TOP - 5)}" fill="#6a8fa8" font-size="10">← 2⅛″</text><text x="${X(8.2)}" y="${Y(CMU_TOP - 5) + 12}" fill="#6a8fa8" font-size="10">ledge</text>`;
+  s += `<text x="${X(-3)}" y="${Y(ZT) + 14}" fill="#6a8fa8" font-size="11">OUT ←</text><text x="${X(12)}" y="${Y(ZT) + 14}" fill="#6a8fa8" font-size="11">→ IN</text>`;
+  return s + '</svg>';
+}
+document.getElementById('sillDetail').innerHTML = sillDetail();
+{ const clSec = STOVE.chimneyTop - STOVE.offZ1;           // straight Class A run above the offset
+  const L36 = Math.floor(clSec / 36), rem = clSec - L36 * 36;
+  const parts = [
+    ['5″→6″ increaser (on the collar)', 1], ['6″ double-wall (close-clearance) pipe, 24″', 2], ['6″ double-wall 90° elbow', 1],
+    ['6″ double-wall 45° elbow (inside, toward the corner bay)', 1],
+    ['6″ Class A wall thimble (2×6 wall)', 1], ['6″ Class A tee + clean-out cap', 1], ['Wall-support / tee bracket', 1],
+    ['6″ Class A 30° elbows (the jog to the corner)', 2], ['6″ Class A 18″ section (between the elbows)', 1], ['Offset support strap', 1],
+    [`6″ Class A, 36″ sections (+ ${rem > 0 ? (rem <= 12 ? '12' : rem <= 18 ? '18' : '24') + '″' : 'none'})`, L36 + (rem > 0 ? 1 : 0)],
+    ['Wall bands', Math.ceil(clSec / 48)], ['Roof-brace / guy kit (above the eave)', 1], ['Rain cap with spark arrestor', 1],
+  ];
+  document.getElementById('chimParts').innerHTML = parts.map(([t, q]) => `<tr><td>${t}</td><td class="num">${q}</td></tr>`).join('');
+  document.getElementById('shieldH').textContent = `≈${Math.round(STOVE.shieldTopZ - GROUND)}″`;
+  document.getElementById('thimbleAt').textContent = `in the first stud bay at the S end of the E wall: center ≈${Math.round(STOVE.thimbleU)}″ from the SE corner, ≈${Math.round(STOVE.elbowZ - GROUND)}″ off the floor, below the glass`; }
+
+function deckPlan() {
+  // plan · x = E (0 = W face of CMU) · y = S (0 = building face) · building at the top
+  const sc = 3.2, padX = 78, pad = 26, X = x => padX + x * sc, Y = y => pad + 34 + y * sc;
+  const Wt = 5.5, cmu = 7.625;
+  let s = `<svg viewBox="0 0 ${2 * padX + WX * sc} ${2 * pad + 34 + 120 * sc + 44}" role="img" aria-label="Plan: deck corridor, doors and stair">`;
+  // brick floor
+  s += `<rect x="${X(cmu)}" y="${Y(0)}" width="${(WX - 2 * cmu) * sc}" height="${(120 - cmu) * sc}" fill="#6e3b2e"/>`;
+  for (let y = 0; y < 120 - cmu; y += 8) for (let x = cmu; x < WX - cmu; x += 8) { const v = ((x + y) / 8) % 2; s += `<rect x="${X(x) + 1}" y="${Y(y) + 1}" width="${8 * sc - 2}" height="${8 * sc - 2}" fill="${v ? '#8a4b3a' : '#7c4434'}"/>`; }
+  // building
+  s += `<rect x="${X(-10)}" y="${Y(-34)}" width="${(WX + 20) * sc}" height="${34 * sc}" fill="#3a4a5c"/>`;
+  s += `<rect x="${X(30)}" y="${Y(-8)}" width="${72 * sc}" height="${8 * sc}" fill="#79b8ff" fill-opacity=".35" stroke="#79b8ff"/>`;
+  s += `<text x="${X(66)}" y="${Y(-14)}" fill="#cdd9e5" font-size="11" text-anchor="middle">patio slider (≈ position) · threshold 0″</text>`;
+  s += `<text x="${X(66)}" y="${Y(-24)}" fill="#8fa9bf" font-size="10" text-anchor="middle">BUILDING</text>`;
+  // CMU + stud walls (W, S, E)
+  s += `<path d="M ${X(0)} ${Y(0)} V ${Y(120)} H ${X(WX)} V ${Y(0)} H ${X(WX - cmu)} V ${Y(120 - cmu)} H ${X(cmu)} V ${Y(0)} Z" fill="#8f959b"/>`;
+  s += `<path d="M ${X(0)} ${Y(0)} V ${Y(120)} H ${X(WX)} V ${Y(0)} H ${X(WX - Wt)} V ${Y(120 - Wt)} H ${X(Wt)} V ${Y(0)} Z" fill="#c9a46a" fill-opacity=".85"/>`;
+  // deck
+  const dx0 = Wt, dx1 = WX - Wt;
+  s += `<rect x="${X(dx0)}" y="${Y(0)}" width="${(dx1 - dx0) * sc}" height="${DECK.depth * sc}" fill="#e3b341" fill-opacity=".8"/>`;
+  for (let y = 5.75; y < DECK.depth; y += 5.75) s += `<line x1="${X(dx0)}" x2="${X(dx1)}" y1="${Y(y)}" y2="${Y(y)}" stroke="#b08a2e" stroke-width=".8"/>`;
+  s += `<line x1="${X(dx0)}" x2="${X(dx1)}" y1="${Y(DECK.depth - 0.75)}" y2="${Y(DECK.depth - 0.75)}" stroke="#6b5530" stroke-width="3" stroke-dasharray="8 4"/>`;
+  for (const px of [dx0 + 2, WX / 2, dx1 - 5.5]) s += `<rect x="${X(px)}" y="${Y(DECK.depth - 4)}" width="${3.5 * sc}" height="${3.5 * sc}" fill="#6b5530"/>`;
+  s += `<text x="${X(78)}" y="${Y(22)}" fill="#2a1d0c" font-size="11" text-anchor="middle">DECK 0″ · 40″ deep · 28″ above brick</text>`;
+  // stair (3 treads down to the floor), along the W wall
+  const sx0 = Wt, sx1 = Wt + STAIR.width, sy0 = DECK.depth, sy1 = DECK.depth + (STAIR.risers - 1) * STAIR.tread;
+  s += `<rect x="${X(sx0)}" y="${Y(sy0)}" width="${(sx1 - sx0) * sc}" height="${(sy1 - sy0) * sc}" fill="#d9b35c"/>`;
+  for (let i = 1; i < STAIR.risers; i++) s += `<line x1="${X(sx0)}" x2="${X(sx1)}" y1="${Y(sy0 + i * STAIR.tread)}" y2="${Y(sy0 + i * STAIR.tread)}" stroke="#6b5530" stroke-width="1.2"/>`;
+  s += `<line x1="${X(sx1)}" x2="${X(sx1)}" y1="${Y(sy0)}" y2="${Y(sy1 + 6)}" stroke="#cdd9e5" stroke-width="2.4"/>`;
+  s += `<path d="M ${X(sx0 + 18)} ${Y(sy0 + 4)} V ${Y(sy1 - 3)} m -6 -8 l 6 8 l 6 -8" fill="none" stroke="#2a1d0c" stroke-width="1.6"/>`;
+  s += `<text x="${X(sx1 + 3)}" y="${Y(sy0 + 14)}" fill="#cdd9e5" font-size="10">handrail</text>`;
+  s += `<text x="${X(sx0 + 18)}" y="${Y(sy1 + 10)}" fill="#f4e3cf" font-size="10" text-anchor="middle">4R × 7″ · 3T × 11″</text>`;
+  // doors: R.O. gap in the stud wall + inswing folding back to the building
+  const door = (x, id, dir) => {
+    const d = U[id], ro = d.w + 0.5, y0 = 6, y1 = 6 + ro;
+    s += `<rect x="${X(x - (dir > 0 ? 0 : Wt))}" y="${Y(y0)}" width="${Wt * sc}" height="${ro * sc}" fill="#0d1b2a"/>`;
+    const hx = dir > 0 ? x + Wt : x - Wt;
+    s += `<line x1="${X(hx)}" y1="${Y(y0)}" x2="${X(hx + dir * d.w)}" y2="${Y(y0)}" stroke="#c9a27a" stroke-width="3"/>`;
+    s += `<path d="M ${X(hx + dir * d.w)} ${Y(y0)} A ${d.w * sc} ${d.w * sc} 0 0 ${dir > 0 ? 1 : 0} ${X(hx)} ${Y(y0 + d.w)}" fill="none" stroke="#c9a27a" stroke-dasharray="4 3"/>`;
+    s += `<text x="${X(dir > 0 ? x - 2 : x + 2)}" y="${Y((y0 + y1) / 2) + 14}" fill="#e0c7a8" font-size="10" text-anchor="${dir > 0 ? 'end' : 'start'}">#${id} · ${d.w}×${d.h}</text>`;
+  };
+  door(0, '12', 1); door(WX, '3', -1);
+  s += `<text x="${X(-2)}" y="${Y(22)}" fill="#e0c7a8" font-size="11" text-anchor="end">NW door</text><text x="${X(WX + 2)}" y="${Y(22)}" fill="#e0c7a8" font-size="11">NE door</text>`;
+  // flue riser (Rev 80, DECIDE)
+  s += `<circle cx="${X(WX - 12)}" cy="${Y(6)}" r="${4 * sc}" fill="none" stroke="#f97583" stroke-width="1.6" stroke-dasharray="3 2"/>`;
+  s += `<text x="${X(WX - 12)}" y="${Y(-2)}" fill="#f97583" font-size="9" text-anchor="middle">flue? (DECIDE)</text>`;
+  // stove: 36″ clearance ring, brick shields, stove body, connector, chimney outside the E wall
+  const st = STOVE, iE = WX - 5.5, iS = 120 - 5.5;
+  s += `<rect x="${X(st.x0 - st.clear)}" y="${Y(st.y0 - st.clear)}" width="${(st.d + 2 * st.clear) * sc}" height="${(st.w + 2 * st.clear) * sc}" rx="${st.clear * sc}" fill="none" stroke="${SHIELDS ? '#f0ad4e' : '#f97583'}" stroke-dasharray="4 3" stroke-width="1.2"/>`;
+  if (SHIELDS) {
+    s += `<rect x="${X(iE - st.shieldT)}" y="${Y(120 - st.shieldE.u - st.shieldE.w)}" width="${st.shieldT * sc}" height="${st.shieldE.w * sc}" fill="#9a5a44" stroke="#c98a6a"/>`;
+    s += `<rect x="${X(st.shieldS.u)}" y="${Y(iS - st.shieldT)}" width="${st.shieldS.w * sc}" height="${st.shieldT * sc}" fill="#9a5a44" stroke="#c98a6a"/>`;
+  }
+  s += `<rect x="${X(st.x0)}" y="${Y(st.y0)}" width="${st.d * sc}" height="${st.w * sc}" rx="6" fill="#3b2a22" stroke="#e3b341" stroke-width="1.4"/>`;
+  s += `<text x="${X((st.x0 + st.x1) / 2)}" y="${Y((st.y0 + st.y1) / 2) + 4}" fill="#e3b341" font-size="10" text-anchor="middle">FATSO</text>`;
+  const yT = 120 - st.thimbleU, cxo = WX + st.off, yC = 120 + st.off;
+  s += `<polyline points="${X(st.cx)},${Y(st.cy)} ${X(iE - 6)},${Y(yT)} ${X(cxo)},${Y(yT)}" fill="none" stroke="#c9d1d9" stroke-width="${6 * sc * .5}" stroke-linejoin="round"/>`;
+  s += `<line x1="${X(cxo)}" y1="${Y(yT)}" x2="${X(cxo)}" y2="${Y(yC)}" stroke="#aeb6bf" stroke-width="${6 * sc * .5}" stroke-dasharray="6 3"/>`;
+  s += `<circle cx="${X(cxo)}" cy="${Y(yC)}" r="${4 * sc}" fill="#c9d1d9" stroke="#6b7178"/>`;
+  s += `<text x="${X(cxo) + 12}" y="${Y(yC) + 22}" fill="#c9d1d9" font-size="10" text-anchor="end">chimney up (outside SE corner)</text><text x="${X(cxo) + 4}" y="${Y(yT) - 10}" fill="#aeb6bf" font-size="9" text-anchor="end">tee · 30° jog ↓</text>`;
+  s += `<text x="${X(st.x0 - st.clear + 8)}" y="${Y(st.y0 - 10)}" fill="${SHIELDS ? '#f0ad4e' : '#f97583'}" font-size="9">${SHIELDS ? '36″ unshielded clearance' : '36″ clearance · wood wall ≈6″ from stove ⚠'}</text>`;
+  // labels
+  s += `<text x="${X(WX / 2)}" y="${Y(120) + 20}" fill="#6a8fa8" font-size="10" text-anchor="middle">S wall · garden</text>`;
+  s += `<text x="${X(70)}" y="${Y(80)}" fill="#f4e3cf" font-size="11" text-anchor="middle">brick floor · −28″</text>`;
+  return s + '</svg>';
+}
+document.getElementById('deckPlan').innerHTML = deckPlan();
+
+/* ── RENDER ────────────────────────────────────────────────────────── */
+function renderTabs() {
+  document.getElementById('tabs').innerHTML = VARIANTS.map((v, i) => {
+    const st = stats(layouts[v.key]);
+    return `<button class="tab" role="tab" aria-selected="${v.key === current}" data-key="${v.key}"><b>${i + 1} · ${v.name}</b><span>${st.onWall} units · ${st.glass.toFixed(0)} sq ft · ${v.sub}</span></button>`;
+  }).join('');
+}
+function render() {
+  const v = VARIANTS.find(x => x.key === current), layout = layouts[v.key], st = stats(layout), bad = check(layout);
+  const edited = !!store.get(v.key);
+  const onWall = new Set(layout.map(p => p.id));
+  const left = PANES.filter(u => !onWall.has(u.id));
+  const sel = selected && layout.find(p => p.id === selected && !isDoor(p));
+  const hdrs = WALL_ORDER.filter(k => WALLS[k].bearing).flatMap(k => bays(layout, k).map(b => `${k}: ${ftin(b.roW)} RO → 2–${hdrName(b.roW)}`));
+  document.getElementById('variant').innerHTML = `
+    <div class="vhead">
+      <div style="max-width:800px"><h3>${v.name}</h3><p>${v.desc}</p>
+        <div class="chips">
+          <span class="chip">${st.onWall} of ${PANES.length} units</span>
+          <span class="chip">${st.glass.toFixed(0)} sq ft of unit area</span>
+          <span class="chip">${st.highVent} operable up high</span>
+          ${st.bad ? `<span class="chip bad">${st.bad} break a framing rule</span>` : '<span class="chip good">all frame cleanly</span>'}
+          ${st.temper ? `<span class="chip" style="border-color:#6b5210;color:#f0ad4e">${st.temper} by the stair need tempered glass or raising to 36″</span>` : ''}
+          ${hdrs.map(h => `<span class="chip">${h}</span>`).join('')}
+        </div></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <label class="toggle"><input type="checkbox" id="fr" ${showFrame ? 'checked' : ''}> show framing</label>
+      </div>
+    </div>
+    <div class="isos">
+      <div class="panel"><div class="cap"><span>Iso · from the south-west</span><span>S + W walls</span></div>${isoSVG(layout, false)}</div>
+      <div class="panel"><div class="cap"><span>Iso · from the south-east</span><span>S + E walls</span></div>${isoSVG(layout, true)}</div>
+    </div>
+    <div class="walls">
+      ${WALL_ORDER.map(k => `<div class="panel wall"><div class="cap"><span>${WALLS[k].name} · ${WALLS[k].bearing ? 'bearing' : 'rake, non-bearing'}</span><span>${WALLS[k].from}</span></div>${wallSVG(k, layout, bad, v.key === 'most-glass')}</div>`).join('')}
+    </div>
+    <div class="toolbar"><span>${left.length ? `Not used in this layout (${left.length}): ${left.map(u => `#${u.n}`).join(' ')}` : 'Every unit is on a wall.'}</span></div>
+    <div class="legend">${Object.entries(KINDS).filter(([k]) => k !== 'door').map(([k, x]) => `<span><i class="sw" style="background:${x.fill}"></i>${x.label}</span>`).join('')}
+      <span><i class="sw" style="background:#c9a46a"></i>2×6 PT stud / plate</span><span><i class="sw" style="background:#b8904f"></i>jack / filler</span><span><i class="sw" style="background:#a87d3f"></i>header</span><span><i class="sw" style="background:#8fae6a"></i>sill plate</span><span><i class="sw" style="background:#1f3b55"></i>twinwall infill</span><span><i class="sw" style="background:#e10600"></i>ideal window for an empty spot</span></div>`;
+
+  const rows = cutList(layout);
+  document.querySelector('#cuts tbody').innerHTML = rows.map(r => `<tr><td>${r.piece}</td><td>${r.size}</td><td class="num">${r.qty}</td><td class="num">${ftin(r.len)}</td></tr>`).join('');
+  const buy = buyList(rows);
+  document.querySelector('#buy tbody').innerHTML = Object.entries(buy).map(([size, c]) => `<tr><td>${size}</td>${c.map(n => `<td class="num">${n || '·'}</td>`).join('')}</tr>`).join('');
+  const bolts = WALL_ORDER.reduce((s, k) => { const L = WALLS[k].len - (WALLS[k].start || 0); return s + Math.max(2, Math.ceil((L - 24) / 72) + 1); }, 0);
+  document.getElementById('anchors').textContent = `${bolts} × ½″×10″ J-bolts with nuts and washers, grout for ${bolts} cores, ≈${Math.ceil((WX + 2 * 114.5) / 12)} ft of 5½″ sill gasket, and PT-rated fasteners.`;
+
+  const where = id => layout.find(x => x.id === id)?.wall;
+  document.querySelector('#usage tbody').innerHTML = INV.map(it => {
+    const ids = UNITS.filter(u => u.n === it.n).map(u => u.id);
+    const placed = ids.filter(where);
+    const walls = it.kind === 'door' ? (it.n === 12 ? 'NW door (W wall)' : 'NE door (E wall)') : [...new Set(placed.map(where))].map(w => WALLS[w].name.split(' ')[0]).join(', ');
+    return `<tr><td>${it.n}</td><td>${it.name}</td><td${it.est ? ' class="hi"' : ''}${it.note ? ` title="${it.note}"` : ''}>${it.est ? '~' : ''}${it.w}×${it.h}${it.n === 14 ? ' (h?)' : ''}</td><td>${KINDS[it.kind].label.split(' (')[0]}</td><td class="num">${it.q}</td><td class="num" style="color:${placed.length === it.q ? '#5cb85c' : placed.length ? '#f0ad4e' : '#6a8fa8'}">${placed.length}</td><td>${walls || '—'}</td></tr>`;
+  }).join('');
+  renderTabs();
+  wire();
+}
+
+function wire() {
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => { current = b.dataset.key; try { localStorage.setItem(NS + 'tab', current); } catch {} render(); });
+  document.getElementById('fr').onchange = e => { showFrame = e.target.checked; render(); };
+}
+/* ── WALL-BY-WALL STRATEGIES ───────────────────────────────────────── */
+const areaOf = F => F.reduce((s, p) => s + U[p.id].w * U[p.id].h, 0) / 144;
+const OBJ = [
+  { key: 'max',   name: 'Most glass',            f: F => areaOf(F) },
+  { key: 'clean', name: 'Matched & tidy',        f: F => areaOf(F) - 10 * new Set(F.map(p => U[p.id].n)).size - 2 * F.length },
+  { key: 'big',   name: 'Fewest, biggest panes', f: F => areaOf(F) - 7 * F.length },
+  { key: 'vent',  name: 'Most venting',          f: F => 3 * areaOf(F.filter(p => isOper(U[p.id]))) + 0.5 * areaOf(F) + 5 * F.filter(p => isOper(U[p.id]) && box(p).t > 60).length },
+];
+function packWall(k, order, rotFirst) {
+  const W = WALLS[k], gap = sideGapFor(W), minH = W.bearing ? 5.5 : FLAT;
+  const L = DOORS.filter(d => d.wall === k).map(d => P(d.id, d.wall, d.u, d.z));
+  for (const id of order) {
+    const unit = U[id]; let best = null;
+    const rots = unit.rot ? (rotFirst(id) ? [true, false] : [false, true]) : [false];
+    const boxes = L.map(box);
+    rots.forEach((rot, ri) => {
+      const [w, h] = rot ? [unit.h, unit.w] : [unit.w, unit.h];
+      const us = new Set([W.uMin, W.uMax - w]), zs = new Set([BOT]);
+      if (k === 'W') zs.add(STAIR_SAFE_Z);
+      for (const e of NO_GLASS[k]) zs.add(e.z + e.h + FLAT + SHIM);   // sit on a rough sill just above a no-glass zone (deck, heat shield)
+      for (const c of boxes) { us.add(c.r + BAY_GAP); us.add(c.l - BAY_GAP - w); us.add(c.r + gap); us.add(c.l - gap - w); us.add(c.l); us.add(c.r - w); us.add((c.l + c.r - w) / 2); zs.add(c.t + 2); }
+      for (const u of us) {
+        if (u < W.uMin - 1e-6 || u + w > W.uMax + 1e-6) continue;
+        const lim = Math.min(plateBot(W, u - 2), plateBot(W, u + w + 2));
+        for (const z of zs) {
+          if (z < BOT - 1e-6 || z + h + SHIM + minH > lim + 1e-6) continue;
+          const score = z + u * 0.01 + ri * 0.3;
+          if (best && score >= best.score) continue;
+          const cand = { id, wall: k, u, z, rot };
+          if (needsTemper(cand)) continue;
+          const a = { l: u, r: u + w, b: z, t: z + h };
+          if (NO_GLASS[k].some(e => a.l < e.u + e.w && a.r > e.u && a.b < e.z + e.h && a.t > e.z)) continue;
+          let ok = true;
+          for (const c of boxes) {
+            const ov = a.l < c.r - 1e-6 && c.l < a.r - 1e-6;
+            if (ov ? !(a.t + 2 <= c.b + 1e-6 || c.t + 2 <= a.b + 1e-6) : !(a.r + gap <= c.l + 1e-6 || c.r + gap <= a.l + 1e-6)) { ok = false; break; }
+          }
+          if (!ok || check([...L, cand]).size) continue;
+          best = { score, p: cand };
+        }
+      }
+    });
+    if (best) L.push(best.p);
+  }
+  return L.filter(p => !isDoor(p));
+}
+function wallUsable(k) {
+  const W = WALLS[k]; let a = 0;
+  for (let u = W.uMin; u < W.uMax; u += 1) a += Math.max(0, plateBot(W, u + 0.5) - BOT);
+  for (const d of DOORS.filter(d => d.wall === k)) a -= (U[d.id].w + 4.5) * (plateBot(W, d.u) - BOT);
+  return a / 144;
+}
+function explore(k, iters) {
+  let seed = 9001 + k.charCodeAt(0);
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const ids = PANES.filter(u => !u.extra).map(u => u.id);
+  const typeCount = n => INV.find(i => i.n === n).q;
+  const seeds = [
+    [...ids].sort((a, b) => U[b].w * U[b].h - U[a].w * U[a].h),
+    [...ids].sort((a, b) => Math.max(U[b].w, U[b].h) - Math.max(U[a].w, U[a].h)),
+    [...ids].sort((a, b) => U[b].w - U[a].w),
+    [...ids].sort((a, b) => typeCount(U[b].n) - typeCount(U[a].n) || U[b].w * U[b].h - U[a].w * U[a].h),
+  ];
+  const best = {};
+  const consider = F => { for (const o of OBJ) { const v = o.f(F); if (!best[o.key] || v > best[o.key].v + 1e-9) best[o.key] = { v, F }; } };
+  for (const ord of seeds) { consider(packWall(k, ord, () => false)); consider(packWall(k, ord, () => true)); }
+  for (let i = 0; i < iters; i++) {
+    const ord = ids.map(id => [id, U[id].w * U[id].h * (0.25 + rnd())]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    const rb = {}; consider(packWall(k, ord, id => (rb[id] ??= rnd() < 0.5)));
+  }
+  // one card per distinct fill; goals that landed on the same fill share it
+  const sig = F => F.map(p => `${U[p.id].n}${p.rot ? 'r' : ''}@${Math.round(p.u)},${Math.round(p.z)}`).sort().join('|');
+  const cards = [];
+  for (const o of OBJ) {
+    const F = best[o.key].F; if (!F.length) continue;
+    if (o.key === 'vent' && !F.some(p => isOper(U[p.id]))) continue;
+    const same = cards.find(c => c.sig === sig(F));
+    if (same) same.names.push(o.name); else cards.push({ sig: sig(F), names: [o.name], F });
+  }
+  return cards;
+}
+const WALL_OPTS = {};
+let mixSel = (() => { try { return JSON.parse(localStorage.getItem(NS + 'mixSel')) || {}; } catch { return {}; } })();
+function remap(Fs) {
+  const cnt = {}, out = [];
+  for (const p of Fs) {
+    const it = INV.find(i => i.n === U[p.id].n), i = (cnt[it.n] = (cnt[it.n] || 0) + 1) - 1;
+    out.push({ ...p, id: it.q > 1 ? `${it.n}${'abcde'[i]}` : String(it.n), over: i >= it.q });
+  }
+  return out;
+}
+function renderWallOpts() {
+  const usable = Object.fromEntries(WALL_ORDER.map(k => [k, wallUsable(k)]));
+  document.getElementById('wallOpts').innerHTML = WALL_ORDER.map(k => {
+    const W = WALLS[k], cards = WALL_OPTS[k];
+    return `<div class="wall-row"><h3>${W.name} · ${W.bearing ? 'bearing' : 'rake'} · ≈${usable[k].toFixed(0)} sq ft of fillable wall</h3><div class="wopts">${cards.map((c, i) => {
+      const mini = [...DOORS.filter(d => d.wall === k).map(d => P(d.id, d.wall, d.u, d.z)), ...c.F];
+      const units = c.F.map(p => `#${U[p.id].n}${p.rot ? '↻' : ''}`).join(' ');
+      const hd = W.bearing ? bays(mini, k).map(b => '2–' + hdrName(b.roW)).join(', ') : 'flat 2×6';
+      const vent = c.F.filter(p => isOper(U[p.id])).length;
+      return `<button class="wcard" aria-pressed="${(mixSel[k] ?? 0) === i}" data-wall="${k}" data-i="${i}">
+        <div class="panel" style="border:0">${wallSVG(k, mini, new Set()).replace('data-wall=', 'data-mini=')}</div>
+        <div class="wbody"><b>${c.names.join(' · ')}</b><span class="big">${areaOf(c.F).toFixed(0)} sq ft</span> · ${(areaOf(c.F) / usable[k] * 100).toFixed(0)}% of the wall · ${c.F.length} units${vent ? ` · ${vent} vent` : ''}<br>${units}<br><span style="color:#6a8fa8">headers: ${hd}</span></div>
+      </button>`;
+    }).join('')}</div></div>`;
+  }).join('');
+  document.querySelectorAll('.wcard').forEach(b => b.onclick = () => {
+    mixSel[b.dataset.wall] = +b.dataset.i; mixSel.saved = 1;
+    try { localStorage.setItem(NS + 'mixSel', JSON.stringify(mixSel)); } catch {}
+    renderWallOpts();
+  });
+  renderMix();
+}
+function renderMix() {
+  const picks = WALL_ORDER.map(k => WALL_OPTS[k][mixSel[k] ?? 0]).filter(Boolean);
+  const all = remap(picks.flatMap(c => c.F));
+  const over = [...new Set(all.filter(p => p.over).map(p => U[p.id]?.n ?? p.id.replace(/[a-e]$/, '')))];
+  const need = {}; for (const p of picks.flatMap(c => c.F)) need[U[p.id].n] = (need[U[p.id].n] || 0) + 1;
+  const conflicts = Object.entries(need).filter(([n, c]) => c > INV.find(i => i.n === +n).q).map(([n, c]) => `#${n}: needs ${c}, have ${INV.find(i => i.n === +n).q}`);
+  document.getElementById('mixBar').innerHTML = `<strong>Your mix:</strong>
+    <span>${WALL_ORDER.map(k => `${k} = ${(WALL_OPTS[k][mixSel[k] ?? 0] || { names: ['—'] }).names[0]}`).join(' · ')}</span>
+    <span class="big" style="color:#cdd9e5">${areaOf(picks.flatMap(c => c.F)).toFixed(0)} sq ft · ${all.length} units</span>
+    ${conflicts.length ? `<span style="color:#f97583">⚠ ${conflicts.join(' · ')}. Pick a different card on one wall.</span>` : '<span style="color:#5cb85c">inventory OK</span>'}
+    <button class="btn" id="openMix" ${conflicts.length ? 'disabled' : ''}>Open as a layout ↑</button>`;
+  const b = document.getElementById('openMix');
+  if (b) b.onclick = () => {
+    const L = [...DOORS.map(d => P(d.id, d.wall, d.u, d.z)), ...all.map(({ over, ...p }) => p)];
+    if (!VARIANTS.some(v => v.key === 'mix')) VARIANTS.push({ key: 'mix', name: 'Custom mix', sub: 'from the wall-by-wall picks', desc: 'Built from one wall-by-wall card per side.', make: () => L });
+    base.mix = L.map(p => ({ ...p })); layouts.mix = L.map(p => ({ ...p })); store.set('mix', layouts.mix);
+    current = 'mix'; selected = null; try { localStorage.setItem(NS + 'tab', current); } catch {}
+    render(); document.getElementById('tabs').scrollIntoView({ behavior: 'smooth' });
+  };
+}
+// a previously opened mix comes back as a tab
+(() => { const m = store.get('mix'); if (m) { VARIANTS.push({ key: 'mix', name: 'Custom mix', sub: 'from the wall-by-wall picks', desc: 'Built from one wall-by-wall card per side.', make: () => m }); base.mix = m.map(p => ({ ...p })); layouts.mix = m.map(p => ({ ...p })); } })();
+try { const t = localStorage.getItem(NS + 'tab'); if (VARIANTS.some(v => v.key === t)) current = t; } catch {}
+if (!VARIANTS.some(v => v.key === current)) current = VARIANTS[0].key;
+
+render();
+// Joint search: fill the walls one after another from ONE shared inventory, in every
+// wall order and many unit orders; keep the most glass overall.
+function exploreJoint(iters) {
+  let seed = 424242; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const perms = [['W','S','E'],['W','E','S'],['S','W','E'],['S','E','W'],['E','W','S'],['E','S','W']];
+  let best = null;
+  for (let i = 0; i < iters; i++) {
+    const ord = PANES.filter(u => !u.extra).map(u => u.id).map(id => [id, U[id].w * U[id].h * (0.25 + rnd())]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    const rb = {}, rotFirst = id => (rb[id] ??= rnd() < 0.5);
+    for (const perm of perms) {
+      let left = ord.slice(); const fills = {};
+      for (const k of perm) { fills[k] = packWall(k, left, rotFirst); const used = new Set(fills[k].map(p => p.id)); left = left.filter(id => !used.has(id)); }
+      const total = WALL_ORDER.reduce((s, k) => s + areaOf(fills[k]), 0);
+      if (!best || total > best.total) best = { total, fills };
+    }
+  }
+  return best;
+}
+setTimeout(() => {
+  for (const k of WALL_ORDER) WALL_OPTS[k] = explore(k, 220);
+  const joint = exploreJoint(70);
+  const sig = F => F.map(p => `${U[p.id].n}${p.rot ? 'r' : ''}@${Math.round(p.u)},${Math.round(p.z)}`).sort().join('|');
+  for (const k of WALL_ORDER) {
+    const F = joint.fills[k], same = WALL_OPTS[k].find(c => c.sig === sig(F));
+    if (same) same.names.unshift('Best together'); else WALL_OPTS[k].unshift({ sig: sig(F), names: ['Best together'], F });
+    if (!('saved' in mixSel)) mixSel[k] = WALL_OPTS[k].findIndex(c => c.names.includes('Best together'));
+    if ((mixSel[k] ?? 0) >= WALL_OPTS[k].length) mixSel[k] = 0;
+  }
+  renderWallOpts();
+}, 30);
+</script>
+</body>
+</html>

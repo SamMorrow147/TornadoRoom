@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greenhouse Roof Options — Tornado Room</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d1b2a; color: #cdd9e5; font-family: 'Courier New', monospace; line-height: 1.7; }
+
+    header {
+      padding: 18px 36px; border-bottom: 1px solid #1e3a5f;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    header h1 { font-size: 1.2rem; color: #79b8ff; letter-spacing: 2px; text-transform: uppercase; }
+    header p  { font-size: 0.75rem; color: #6a8fa8; margin-top: 3px; }
+
+    .site-nav { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .site-nav a {
+      font-size:0.68rem; letter-spacing:0.8px; text-transform:uppercase;
+      padding:7px 12px; border:1px solid #1e3a5f; border-radius:3px;
+      color:#6a8fa8; text-decoration:none; font-family:'Courier New', monospace;
+      transition:border-color .15s, color .15s, background .15s; white-space:nowrap;
+    }
+    .site-nav a:hover { color:#79b8ff; border-color:#79b8ff; background:#111f2e; }
+    .site-nav a.active { color:#79b8ff; border-color:#79b8ff; background:#111f2e; font-weight:bold; cursor:default; pointer-events:none; }
+
+    .page { max-width: 1180px; margin: 0 auto; padding: 30px 24px 60px; }
+
+    h2 {
+      font-size: 0.85rem; color: #79b8ff; text-transform: uppercase;
+      letter-spacing: 2px; margin: 40px 0 14px;
+      border-bottom: 1px solid #1e3a5f; padding-bottom: 6px;
+    }
+    h3 { font-size: 0.85rem; color: #e3b341; margin: 0 0 8px; }
+    p { font-size: 0.82rem; color: #aabbc8; margin-bottom: 10px; }
+    ul { font-size: 0.8rem; color: #aabbc8; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+    strong { color: #cdd9e5; }
+    .hi { color: #e3b341; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { background: #111f2e; border: 1px solid #1e3a5f; border-radius: 4px; padding: 18px; }
+    .card.warn { border-color: #7a4f00; background: #1a1400; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+    table th { background: #0d2a4a; color: #79b8ff; padding: 7px 10px; text-align: left; font-weight: normal; letter-spacing: 0.5px; white-space: nowrap; }
+    table td { padding: 6px 10px; border-bottom: 1px solid #1a2e40; color: #aabbc8; vertical-align: top; }
+    table tr:hover td { background: #111f2e; }
+    td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .table-scroll { overflow-x: auto; border: 1px solid #1e3a5f; border-radius: 4px; }
+
+    .pass { color: #5cb85c; } .fail { color: #f97583; } .meh { color: #f0ad4e; }
+
+    /* ── Option cards ─────────────────────────── */
+    .tier-head { display:flex; align-items:baseline; gap:12px; margin: 34px 0 12px; }
+    .tier-head h3 { margin: 0; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; }
+    .tier-head span { font-size: 0.72rem; color: #6a8fa8; }
+    .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+    .opt { background: #111f2e; border: 1px solid #1e3a5f; border-radius: 4px; overflow: hidden; display:flex; flex-direction:column; }
+    .opt.good { border-color: #1e5f3a; }
+    .opt.tradeoff { border-color: #6b5210; }
+    .opt.poor { border-color: #5f1e2a; }
+    .opt-top { padding: 12px 14px 0; display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+    .opt-top h4 { font-size: 0.86rem; color: #cdd9e5; letter-spacing: 0.5px; }
+    .opt-top .letter { color: #79b8ff; margin-right: 6px; }
+    .badge { font-size: 0.6rem; padding: 1px 8px; border-radius: 10px; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.8px; }
+    .badge.cur { background: #0d47a1; color: #fff; }
+    .views { display:grid; grid-template-columns: 1.35fr 1fr; gap: 0; background: #060f1a; margin-top: 10px; border-top: 1px solid #1e3a5f; border-bottom: 1px solid #1e3a5f; }
+    .views svg { display:block; width:100%; height:auto; }
+    .views .sec { border-left: 1px solid #1e3a5f; display:flex; flex-direction:column; }
+    .view-cap { font-size: 0.58rem; color: #4d6d85; letter-spacing: 1px; text-transform: uppercase; padding: 4px 8px 0; }
+    .opt-body { padding: 10px 14px 14px; flex: 1; display:flex; flex-direction:column; gap: 8px; }
+    .opt-body p { margin: 0; font-size: 0.78rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:5px; }
+    .chip { font-size: 0.64rem; border: 1px solid #1e3a5f; border-radius: 3px; padding: 1px 7px; color: #aabbc8; white-space: nowrap; }
+    .chip.pass { border-color: #1e5f3a; color: #5cb85c; }
+    .chip.fail { border-color: #5f1e2a; color: #f97583; }
+    .chip.meh  { border-color: #6b5210; color: #f0ad4e; }
+    .pc { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pc ul { font-size: 0.72rem; padding-left: 14px; }
+    .pc .h { font-size: 0.62rem; letter-spacing: 1px; text-transform: uppercase; color: #6a8fa8; }
+
+    .legend { display:flex; flex-wrap:wrap; gap: 14px; font-size: 0.7rem; color: #6a8fa8; margin: 6px 0 4px; }
+    .sw { display:inline-block; width: 12px; height: 12px; vertical-align: -2px; margin-right: 5px; border-radius: 2px; }
+
+    @media (max-width: 760px) {
+      header { padding: 14px 16px; }
+      .page { padding: 20px 16px 48px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .opts { grid-template-columns: 1fr; }
+      .pc { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Greenhouse · Roof Options</h1>
+    <p>121″ × 120″ on a 2-course CMU base · south side of the building · every roof type, drawn to the same footprint</p>
+  </div>
+  <nav class="site-nav" aria-label="Site pages">
+    <a href="foundation-blueprint.html">Blueprint</a>
+    <a href="foundation-blueprint.html#greenhouse">Greenhouse (sheet)</a>
+    <a href="greenhouse-roof-options.html" class="active" aria-current="page">Roof Options</a>
+    <a href="greenhouse-b-windows.html">B · Windows</a>
+    <a href="window-detail.html">Window Detail</a>
+    <a href="plumbing-detail.html">Plumbing</a>
+  </nav>
+</header>
+
+<div class="page">
+
+  <!-- ══ WHERE THE PLAN STANDS ══════════════════════════════════════ -->
+  <h2>Where the greenhouse plan stands (Revs 81–91)</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>As drawn on the blueprint today</h3>
+      <ul>
+        <li><strong>Footprint 121″ E–W × 120″ N–S</strong> on a <strong>CMU base two courses above the ground (16″)</strong>, standard 8×8×16 block, W / S / E sides. <strong>Field: the slider is 12″ above the top of the block</strong>, so CMU top = <strong>−12″</strong> and the ground / brick basketweave floor = <strong>−28″</strong> (main floor = 0). 2×6 PT sill plate anchor-bolted on top. Framing detail: <a href="greenhouse-b-windows.html" style="color:#79b8ff">B · Framing</a>.</li>
+        <li><strong>Three new walls (W / S / E)</strong>. The building's south wall is the fourth side.</li>
+        <li><strong>Corner doors NW + NE</strong> at 0″ (32×76 leaves), joined by a <strong>40″ deck corridor</strong> along the building. ⚠ <em>Field photos show the brick floor running right to the building with no deck, 28″ below the slider.</em> The door and corridor checks below still test the sheet's plan.</li>
+        <li><strong>Roof: lean-to.</strong> 2×8 ledger at <strong>+97½″</strong>, falling to a <strong>+60″</strong> S plate. That's <strong>3.75:12 (≈17°)</strong>, 16 mm multiwall polycarbonate, 2×6 @ 24″, 12″ S overhang + gutter.</li>
+        <li><strong>Walls</strong> assumed seven salvaged <strong>36×80 patio-door panels</strong>. Your inventory below replaces that assumption.</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <h3>What limits the roof</h3>
+      <ul>
+        <li><strong>The building's S wall is a rake</strong>: the top plate is <strong>100½″ at the W corner</strong> and rises to <strong>148½″ at the E corner</strong>. With 3″ for the seat + counterflashing, a <em>level</em> ledger tops out at <strong>+97½″</strong>. Roofs that attach along a slope or at a center ridge can go higher.</li>
+        <li><strong>The corner doors need ≈80″ of wall</strong> from the building out to the guard line (y = 40″). Anything that drops the W/E walls lower there kills the doors.</li>
+        <li><strong>The main roof sheds west, not south</strong>, so no snow avalanches onto the greenhouse. Snow on the greenhouse is only its own.</li>
+        <li><strong>Polycarbonate wants ≥ 5° slope</strong>. Real snow-shedding starts around 30°+. <strong>Multiwall only cold-bends</strong> to ≈175× its thickness (16 mm ≈ 110″ radius; 8 mm ≈ 55″).</li>
+        <li><strong>The Class-A flue riser</strong> (still a DECIDE) comes up near the SE corner of the building, <em>inside</em> the greenhouse, so every option below needs a flashed roof boot there.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ WINDOW INVENTORY ═══════════════════════════════════════════ -->
+  <h2>Window inventory (field, 2026-09-29)</h2>
+  <div class="table-scroll">
+    <table id="inv">
+      <thead><tr><th>#</th><th>Item</th><th>Qty</th><th>Size (in)</th><th>Material / notes</th><th style="text-align:right">Unit sq ft</th><th style="text-align:right">Total sq ft</th></tr></thead>
+      <tbody></tbody>
+      <tfoot></tfoot>
+    </table>
+  </div>
+  <p style="margin-top:10px">Sizes are overall unit sizes, not glass. <span class="hi">≈ sizes and #10 (buried) need a tape before any framing.</span> For scale: the three walls of the current lean-to add up to only <strong id="leanWall">—</strong> sq ft, and part of that is doors and the corridor. <strong>You have more window than wall</strong>, so roofs that raise the walls put more of the pile to use. Each option's card lists its wall area.</p>
+
+  <!-- ══ COMPARISON ═════════════════════════════════════════════════ -->
+  <h2>All roof options at a glance</h2>
+  <p>All options use the same footprint, sill, deck and doors. The numbers come from the geometry drawn in each card (±, concept). <strong>Door wall</strong> is the lowest W/E wall height between the building and the guard line, less 5½″ of rafter. The corner doors need ≈79½″. <strong>Corridor</strong> is the clear height at the guard line. <strong>Growing</strong> is the clear height above grade 12″ in from the S wall.</p>
+  <div class="table-scroll">
+    <table id="cmp">
+      <thead><tr>
+        <th>Option</th><th>Pitch</th><th style="text-align:right">Door wall</th><th style="text-align:right">Corridor</th><th style="text-align:right">Growing</th><th>Clears main roof</th><th>Snow</th><th style="text-align:right">Roof sq ft</th><th style="text-align:right">Wall sq ft</th><th>Build</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="legend" style="margin-top:22px">
+    <span><i class="sw" style="background:#3a4a5c"></i>existing building</span>
+    <span><i class="sw" style="background:#8f959b"></i>CMU base (2 courses)</span><span><i class="sw" style="background:#9a5a44"></i>brick floor</span>
+    <span><i class="sw" style="background:rgba(120,190,255,.35);border:1px solid #79b8ff"></i>glass walls</span>
+    <span><i class="sw" style="background:#dfe9f2"></i>polycarbonate roof</span>
+    <span><i class="sw" style="background:#e3b341"></i>deck (0″)</span>
+    <span>Iso views are from the garden, looking north-east. The section cuts through the middle.</span>
+  </div>
+
+  <div id="options"></div>
+
+  <h2>Not drawn: freestanding shapes</h2>
+  <p><strong>Geodesic dome, full gothic arch, full hoop house, and freestanding A-frame</strong> all need their own four sides. On this site they'd give up the thing that makes an attached greenhouse worth it: the building's south wall as a heat sink and windbreak, plus the doors straight in from the main floor. Their attached halves are drawn above (arched lean-to, half-hoop, glass-to-grade).</p>
+
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════════
+   GEOMETRY — inches · x = E (0 = W face of building) · y = S (0 = building
+   S face) · z = up (0 = main floor). Same datums as CFG.greenhouse.bld.
+   ════════════════════════════════════════════════════════════════════ */
+const W = 121.25, D = 120, SILL = -12, GRADE = -28, RAFT = 5.5;   // field: slider 12″ above CMU top, 2 courses (16″) to ground
+const DOOR_NEED = 79.5;              // R.O. 78½ + header ≈ what the Rev 81 lean-to just makes
+const rake = x => 100.5 + 48 * x / W;          // building S-wall top plate
+const cap  = x => rake(x) - 3;                  // highest attach line (seat + counterflash)
+const deg = r => r * 180 / Math.PI;
+const to12 = s => (Math.abs(s) * 12).toFixed(s * 12 < 10 ? 1 : 0) + ':12';
+
+// Arc helper: tangent angle φ (from horizontal, descending) runs φ0 → φ1.
+function arc(y0, z0, R, f0, f1, n = 18) {
+  const a0 = f0 * Math.PI / 180, a1 = f1 * Math.PI / 180, pts = [];
+  for (let i = 0; i <= n; i++) {
+    const a = a0 + (a1 - a0) * i / n;
+    pts.push([y0 + R * (Math.sin(a) - Math.sin(a0)), z0 + R * (Math.cos(a) - Math.cos(a0))]);
+  }
+  return pts;
+}
+function interp(prof, t) {
+  if (t <= prof[0][0]) return prof[0][1];
+  let best = null;
+  for (let i = 0; i < prof.length - 1; i++) {
+    const [t0, z0] = prof[i], [t1, z1] = prof[i + 1];
+    if (t >= t0 && t <= t1) {
+      const z = t1 === t0 ? Math.min(z0, z1) : z0 + (z1 - z0) * (t - t0) / (t1 - t0);
+      best = best === null ? z : Math.min(best, z);
+    }
+  }
+  return best === null ? prof[prof.length - 1][1] : best;
+}
+// extend a profile past its ends along the end slopes (overhangs)
+function extend(prof, before, after) {
+  const p = prof.slice();
+  if (after) { const [a, b] = p.slice(-2); const s = (b[1] - a[1]) / (b[0] - a[0] || 1e-9); p.push([b[0] + after, b[1] + s * after]); }
+  if (before) { const [a, b] = p.slice(0, 2); const s = (b[1] - a[1]) / (b[0] - a[0] || 1e-9); p.unshift([a[0] - before, a[1] - s * before]); }
+  return p;
+}
+
+// curved-eave: 3.75:12 run, then a 56″ radius (8 mm twinwall limit) to vertical at the S wall
+const CE_R = 56, CE_A = deg(Math.atan(37.5 / 120));
+const ceYs = D - CE_R * (1 - Math.sin(CE_A * Math.PI / 180));
+const curvedEave = [[0, 97.5], ...arc(ceYs, 97.5 - 37.5 / 120 * ceYs, CE_R, CE_A, 90)];
+// arched lean-to: 10° at the ledger sweeping to 65° at a short S kneewall (R ≈ 164″)
+const AR_R = D / (Math.sin(65 * Math.PI / 180) - Math.sin(10 * Math.PI / 180));
+const arched = arc(0, 97.5, AR_R, 10, 65);
+// half-hoop: quarter circle R = 120, level at the building, plumb at the S kneewall
+const hoop = arc(0, 97.5, 121.8, 0, 80, 22);   // ends ≈3″ above the CMU (R ≈ 122″)
+
+const OPTIONS = [
+  { id: 'A', name: 'Lean-to (shed)', tier: 'good', current: true, axis: 'y',
+    prof: [[0, 97.5], [120, 60]], ov: [0, 12], build: 'Easy',
+    drains: 'South, into one gutter at the tail',
+    blurb: 'One plane from a level ledger on the building down to the S wall. This is what the blueprint draws now.',
+    pros: ['Simplest framing and flashing: one ledger, straight rafters, full PC sheets', 'Faces the winter sun squarely', 'Corner doors fit (just) at 76″ leaves'],
+    cons: ['Capped at 3.75:12 by the W-corner plate. Snow will sit, so rake it off', 'Lowest walls of the "good" group, so the least of your window pile fits'] },
+
+  { id: 'B', name: 'Main-roof extension (E→W shed)', tier: 'tradeoff', axis: 'x', tieIn: true,
+    prof: [[0, 114], [W, 162]], ov: [30, 0], build: 'Moderate',
+    drains: 'West, off the NW-door side',
+    blurb: 'The building\'s own roof plane carried straight on over the greenhouse (true extension, 4.7:12 falling west; gable field-checked at 162″ / 103″). The greenhouse walls get the building\'s plate heights. <a href="greenhouse-b-windows.html" style="color:#79b8ff">Window layouts for this option →</a>',
+    pros: ['Reads as one building: same pitch and direction as the main roof', 'Walls as tall as the building (E 148½″ plate). Huge E wall, lots of glass', 'Level N–S, so no valley against the building'],
+    cons: ['All water and snow drops off the W eave, right on the NW door and the stair', 'Tie-in: cut back the 18″ S overhang and splice rafters; PC-to-shingle transition to flash', 'Tall E wall faces morning sun only. Big glass, modest gain'] },
+
+  { id: 'C', name: 'Gable, ridge N–S', tier: 'good', axis: 'x',
+    prof: [[0, 87], [W / 2, 119], [W, 87]], ov: [12, 12], build: 'Moderate',
+    drains: 'East + west eaves (two gutters)',
+    blurb: 'A classic gable whose ridge runs out from the building, like a small wing. It takes advantage of the rake being tallest near the middle.',
+    pros: ['6.3:12 (≈28°): the steepest good option, and sheds most snow on its own', 'Tall 87″ eaves, so doors fit easily and the walls hold more glass', 'Glazed S gable end catches low winter sun'],
+    cons: ['Two roof-to-wall joints to step-flash (each slope meets the rake)', 'Roof planes face E and W, less direct winter sun than a S-facing lean-to', 'Ridge beam + gable framing is more carpentry'] },
+
+  { id: 'D', name: 'Gable, ridge E–W (double pitch)', tier: 'poor', axis: 'y',
+    prof: [[0, 92], [60, 110], [120, 72]], ov: [0, 12], build: 'Moderate',
+    drains: 'Half of it toward the building wall ✗',
+    blurb: 'A gable turned sideways: the ridge runs parallel to the building halfway out.',
+    pros: ['Headroom everywhere', 'Steep S face (7.6:12)'],
+    cons: ['The N slope drains INTO the building wall. That builds a valley and an ice dam against the siding', 'Needs a cricket or wall gutter + heat to stay dry', 'Only works if pulled off the building (freestanding)'] },
+
+  { id: 'E', name: 'Hip lean-to (conservatory)', tier: 'poor', axis: 'hip', build: 'Hard',
+    drains: 'S, E and W eaves (gutter all round)',
+    blurb: 'A lean-to with the ends hipped back to a short ledger, the classic "conservatory" look.',
+    pros: ['Elegant, sheds from three sides', 'Steep hip ends (≈38°)'],
+    cons: ['Hipping the ends drops the W and E walls to eave height (66″). The corner doors no longer fit', 'Doors would have to move to the S wall, which breaks the deck-corridor plan', 'Hip rafters + triangular PC cuts'] },
+
+  { id: 'F', name: 'Gambrel, ridge N–S', tier: 'tradeoff', axis: 'x',
+    prof: [[0, 87], [26, 106], [W / 2, 119], [W - 26, 106], [W, 87]], ov: [12, 12], build: 'Hard',
+    drains: 'East + west eaves',
+    blurb: 'Barn-style: the gable from option C with a steeper lower slope and a flatter upper slope.',
+    pros: ['Most headroom and interior volume, good for hanging baskets and tall tomatoes', 'Barn look matches rural outbuildings'],
+    cons: ['The flat upper slopes (4.5:12) hold snow right where the roof meets the building', 'Four slopes, two knuckles, and the W knuckle is ≈2″ under the rake cap', 'More joints for PC to leak at'] },
+
+  { id: 'G', name: 'Curved-eave lean-to', tier: 'tradeoff', axis: 'y',
+    prof: curvedEave, ov: [0, 0], build: 'Hard',
+    drains: 'South, the curve carries it to the wall base',
+    blurb: 'Victorian conservatory: the lean-to plane rolls over a curve into the S wall, with no eave corner.',
+    pros: ['Beautiful, and the curve catches low winter sun', 'No S gutter corner to ice up'],
+    cons: ['A 56″ curve is too tight for 16 mm multiwall. You drop to 8 mm twinwall, about half the R-value overhead', 'Bent glazing bars or laminated curved rafters', 'S wall drops to ≈49″, so fewer of your windows fit'] },
+
+  { id: 'H', name: 'Arched lean-to (half gothic)', tier: 'tradeoff', axis: 'y',
+    prof: arched, ov: [0, 0], build: 'Hard',
+    drains: 'South, down the arch to grade',
+    blurb: 'One sweeping arch from the ledger to a short kneewall, the attached half of a gothic greenhouse.',
+    pros: ['Steep lower face (to 65°) sheds snow hard', 'R ≈ 164″ is gentle enough for 16 mm multiwall to cold-bend', 'Strong shape and lots of roof glazing'],
+    cons: ['Shallow (10°) right at the building, so snow lingers at the ledger', 'Curved rafters (laminated or bent steel)', 'The S "wall" is a 35″ kneewall: few of your windows go south'] },
+
+  { id: 'I', name: 'Half-hoop (quonset lean-to)', tier: 'poor', axis: 'y',
+    prof: hoop, ov: [0, 0], build: 'Moderate',
+    drains: 'South. Flat at the top, so the first 2′ barely drains',
+    blurb: 'Nearly a quarter circle: level at the building, almost plumb where it meets the S kneewall. Hoop-house framing.',
+    pros: ['Cheap framing (bent EMT or purlin hoops) and a big volume', 'R ≈ 122″ works with 16 mm PC'],
+    cons: ['Dead flat at the ledger: snow and water sit against the building', 'Hoop frames don\'t mount windows well. The salvage pile mostly goes unused', 'Quonset look vs. the building'] },
+
+  { id: 'J', name: 'Glass-to-grade (A-frame lean-to)', tier: 'poor', axis: 'y',
+    prof: [[0, 97.5], [120, 0]], ov: [0, 0], build: 'Easy',
+    drains: 'South, straight to the ground',
+    blurb: 'The lean-to plane runs all the way down to a 12″ kneewall on the CMU, with no S wall.',
+    pros: ['Steepest roof here (≈44°). Snow slides right off', 'Very simple: long rafters, no S wall'],
+    cons: ['The W/E walls are only ≈59″ at the guard line. The corner doors don\'t fit', 'No vertical S wall, so almost none of your windows get used', 'Hard to stand anywhere but the corridor'] },
+
+  { id: 'K', name: 'Stepped lean-to (clerestory)', tier: 'good', axis: 'y',
+    prof: [[0, 97.5], [60, 80], [60, 68], [120, 50]], ov: [0, 12], build: 'Moderate',
+    drains: 'South. The upper roof drips onto the lower',
+    blurb: 'Two short lean-tos stepped down, with a 12″ vertical glass/vent band facing south between them.',
+    pros: ['A built-in row of high vents, which is exactly what a greenhouse needs in summer', 'Vertical S glass in the step takes a few of your smaller windows (39×34, 24×55)', 'Same simple rafters and full sheets as option A'],
+    cons: ['Same shallow ≈16° pitch as A', 'Extra header + flashing at the step', 'Lower S wall (80″ from sill)'] },
+
+  { id: 'L', name: 'Flat / low-slope', tier: 'poor', axis: 'y',
+    prof: [[0, 97.5], [120, 95]], ov: [0, 12], build: 'Easy',
+    drains: 'Barely (¼″/ft)',
+    blurb: 'Like the addition roof: level structure with a ¼″/ft taper.',
+    pros: ['Tallest, simplest walls. The most of your windows fit', 'Could double as a deck (but not with a glass roof)'],
+    cons: ['Below the ≈5° minimum for polycarbonate. It will leak and pond', 'Full snow load sits on the glazing all winter', 'Only works with an opaque roof, which makes it a sunroom, not a greenhouse'] },
+
+  { id: 'M', name: 'Butterfly (valley)', tier: 'poor', axis: 'x',
+    prof: [[0, 97.5], [W / 2, 82], [W, 110]], ov: [12, 12], build: 'Hard',
+    drains: 'Into a center valley, out a S scupper',
+    blurb: 'Two slopes falling inward to a valley that runs out from the building.',
+    pros: ['Tall W and E walls, good for windows', 'Modern look'],
+    cons: ['The valley collects the snow load and melt/refreeze in the middle of the glazing', 'Only ≈76″ clear under the valley at the corridor', 'The valley meets the building wall, the worst flashing spot there is'] },
+];
+
+// ── per-option height function + faces ─────────────────────────────────
+function zAt(o, x, y) {
+  if (o.axis === 'y') return interp(o.prof, y);
+  if (o.axis === 'x') return interp(o.prof, x);
+  // hip: min of three planes (ledger x 40–81.25 @ 97.5, eaves 66)
+  return Math.min(97.5 - 31.5 / 120 * y, 66 + 0.7875 * x, 66 + 0.7875 * (W - x));
+}
+function roofFaces(o) {
+  const F = [];
+  if (o.axis === 'y') {
+    const p = extend(o.prof, 0, o.ov[1]);
+    for (let i = 0; i < p.length - 1; i++) {
+      const [y0, z0] = p[i], [y1, z1] = p[i + 1];
+      if (Math.abs(y1 - y0) < 1e-6) { F.push({ pts: [[0, y0, z0], [W, y0, z0], [W, y1, z1], [0, y1, z1]], kind: 'glass' }); continue; }
+      F.push({ pts: [[-3, y0, z0], [W + 3, y0, z0], [W + 3, y1, z1], [-3, y1, z1]], kind: 'roof', ribs: 'x' });
+    }
+  } else if (o.axis === 'x') {
+    const p = extend(o.prof, o.ov[0], o.ov[1]);
+    for (let i = 0; i < p.length - 1; i++) {
+      const [x0, z0] = p[i], [x1, z1] = p[i + 1];
+      F.push({ pts: [[x0, 0, z0], [x1, 0, z1], [x1, D + 6, z1], [x0, D + 6, z0]], kind: 'roof', ribs: 'y' });
+    }
+  } else {
+    F.push({ pts: [[0, 0, 66], [40, 0, 97.5], [0, D, 66]], kind: 'roof' });
+    F.push({ pts: [[W, 0, 66], [W, D, 66], [W - 40, 0, 97.5]], kind: 'roof' });
+    F.push({ pts: [[40, 0, 97.5], [W - 40, 0, 97.5], [W, D, 66], [0, D, 66]], kind: 'roof', ribs: 'x' });
+  }
+  return F;
+}
+// wall top lines (inside the footprint)
+function wallTop(o, side) {
+  if (o.axis === 'y') {
+    if (side === 'S') return [[0, zAt(o, 0, D)], [W, zAt(o, W, D)]];
+    return o.prof.map(([y, z]) => [y, z]);           // W / E: along y
+  }
+  if (o.axis === 'x') {
+    if (side === 'S') return o.prof.map(([x, z]) => [x, z]);
+    const x = side === 'W' ? 0 : W; return [[0, zAt(o, x, 0)], [D, zAt(o, x, D)]];
+  }
+  return side === 'S' ? [[0, 66], [W, 66]] : [[0, 66], [D, 66]];
+}
+function polyArea2(pts) { let a = 0; for (let i = 0; i < pts.length; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length]; a += x0 * y1 - x1 * y0; } return Math.abs(a) / 2; }
+function wallArea(o) {
+  let a = 0;
+  for (const s of ['W', 'E', 'S']) { const t = wallTop(o, s); a += polyArea2([[t[0][0], SILL], ...t, [t[t.length - 1][0], SILL]]); }
+  return a / 144;
+}
+function area3(pts) {
+  let nx = 0, ny = 0, nz = 0;
+  for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; nx += (a[1] - b[1]) * (a[2] + b[2]); ny += (a[2] - b[2]) * (a[0] + b[0]); nz += (a[0] - b[0]) * (a[1] + b[1]); }
+  return Math.hypot(nx, ny, nz) / 2;
+}
+function metrics(o) {
+  const m = {};
+  let door = Infinity;
+  for (let y = 6; y <= 40; y += 0.5) door = Math.min(door, zAt(o, 0, y), zAt(o, W, y));
+  m.door = door - RAFT;
+  let cor = Infinity; for (let x = 0; x <= W; x += 0.5) cor = Math.min(cor, zAt(o, x, 40));
+  m.corridor = cor - RAFT;
+  let gr = Infinity; for (let x = 0; x <= W; x += 0.5) gr = Math.min(gr, zAt(o, x, D - 12));
+  m.grow = gr - RAFT - GRADE;
+  let over = -Infinity; for (let x = 0; x <= W; x += 0.5) for (let y = 0; y <= 18; y += 1) over = Math.max(over, zAt(o, x, y) - cap(x));
+  m.clear = -over;
+  // slopes
+  const slopes = [];
+  if (o.axis === 'hip') slopes.push(31.5 / 120, 0.7875);
+  else for (let i = 0; i < o.prof.length - 1; i++) { const [t0, z0] = o.prof[i], [t1, z1] = o.prof[i + 1]; if (Math.abs(t1 - t0) > 1e-6) slopes.push(Math.abs((z1 - z0) / (t1 - t0))); }
+  m.minSlope = Math.min(...slopes); m.maxSlope = Math.max(...slopes);
+  m.roof = roofFaces(o).filter(f => f.kind === 'roof').reduce((s, f) => s + area3(f.pts), 0) / 144;
+  m.wall = wallArea(o);
+  return m;
+}
+function pitchText(o, m) {
+  if (o.id === 'G' || o.id === 'H' || o.id === 'I') return `${Math.round(deg(Math.atan(m.minSlope)))}°→${Math.round(deg(Math.atan(m.maxSlope)))}° curve`;
+  if (Math.abs(m.minSlope - m.maxSlope) < 0.02) return `${to12(m.minSlope)} · ${Math.round(deg(Math.atan(m.minSlope)))}°`;
+  return `${to12(m.minSlope)}–${to12(m.maxSlope)}`;
+}
+function snowRating(o, m) {
+  if (['D', 'M'].includes(o.id)) return ['fail', 'valley'];
+  const d = deg(Math.atan(m.minSlope));
+  if (d < 5) return ['fail', 'ponds'];
+  if (d < 14) return ['meh', 'lingers'];
+  if (d < 27) return ['meh', 'rake it'];
+  return ['pass', 'sheds'];
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   DRAWING
+   ════════════════════════════════════════════════════════════════════ */
+const AZ = 32 * Math.PI / 180, EL = 27 * Math.PI / 180;
+const dH = [Math.sin(AZ), -Math.cos(AZ)], rH = [Math.cos(AZ), Math.sin(AZ)];
+const proj = ([x, y, z]) => [x * rH[0] + y * rH[1], -(z * Math.cos(EL)) - (x * dH[0] + y * dH[1]) * Math.sin(EL)];
+const depth = ([x, y, z]) => (x * dH[0] + y * dH[1]) * Math.cos(EL) - z * Math.sin(EL);
+const LIGHT = (() => { const v = [-0.45, 0.55, 0.7]; const n = Math.hypot(...v); return v.map(c => c / n); })();
+function normal(p) { const [a, b, c] = p; const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]; const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const l = Math.hypot(...n) || 1; let r = n.map(c => c / l); if (r[2] < 0) r = r.map(c => -c); return r; }
+function shade(base, p, lo = 0.55) { const n = normal(p); const k = lo + (1 - lo) * Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]); return `rgb(${base.map(c => Math.round(c * k)).join(',')})`; }
+
+function isoSVG(o) {
+  const polys = [];
+  const add = (pts, style, extra = '') => polys.push({ pts, style, extra, d: pts.reduce((s, p) => s + depth(p), 0) / pts.length });
+  // existing building (drawn first — it is always behind)
+  const bld = [];
+  const BY = -150, BOT = GRADE - 8;
+  bld.push({ pts: [[0, BY, BOT], [0, 0, BOT], [0, 0, 100.5], [0, BY, 100.5]], fill: '#2b3847' });
+  bld.push({ pts: [[0, 0, BOT], [W, 0, BOT], [W, 0, 148.5], [0, 0, 100.5]], fill: '#3a4a5c' });
+  const rz = x => rake(x) + 7;
+  bld.push({ pts: [[-30, BY, rz(-30)], [W, BY, rz(W)], [W, 18, rz(W)], [-30, 18, rz(-30)]], fill: '#243140' });
+  // slider in the S wall
+  bld.push({ pts: [[30, 0, 0], [102, 0, 0], [102, 0, 80], [30, 0, 80]], fill: '#1b2a3a', stroke: '#4d6d85' });
+  // brick floor at ground, then the 2-course CMU base (16″ above ground) with its bed joint
+  add([[0, 0, GRADE], [W, 0, GRADE], [W, D, GRADE], [0, D, GRADE]], `fill="#9a5a44" stroke="#6e3b2e"`);
+  add([[0, D, GRADE], [W, D, GRADE], [W, D, SILL], [0, D, SILL]], `fill="#8f959b" stroke="#5f666d"`);
+  add([[0, 0, GRADE], [0, D, GRADE], [0, D, SILL], [0, 0, SILL]], `fill="#767c82" stroke="#5f666d"`);
+  add([[0, D, SILL + 8], [W, D, SILL + 8]].concat([[W, D, SILL + 8.01], [0, D, SILL + 8.01]]), `fill="none" stroke="#5f666d" stroke-width=".7"`);
+  add([[0, 0, SILL + 8], [0, D, SILL + 8], [0, D, SILL + 8.01], [0, 0, SILL + 8.01]], `fill="none" stroke="#5f666d" stroke-width=".7"`);
+  // deck corridor
+  add([[0, 0, 0], [W, 0, 0], [W, 40, 0], [0, 40, 0]], `fill="#e3b341" fill-opacity=".5" stroke="#b08a2e"`);
+  // walls
+  const glass = `fill="rgba(120,190,255,.16)" stroke="#79b8ff" stroke-width=".9"`;
+  const tW = wallTop(o, 'W'), tS = wallTop(o, 'S');
+  add([[0, tW[tW.length - 1][0], SILL], [0, tW[0][0], SILL], ...tW.map(([y, z]) => [0, y, z])], glass);
+  add([[W, tW[0][0], SILL], [W, tW[tW.length - 1][0], SILL], ...wallTop(o, 'E').slice().reverse().map(([y, z]) => [W, y, z])], glass);
+  add([[0, D, SILL], [W, D, SILL], ...tS.slice().reverse().map(([x, z]) => [x, D, z])], glass);
+  // roof
+  for (const f of roofFaces(o)) {
+    if (f.kind === 'glass') { add(f.pts, `fill="rgba(160,215,255,.45)" stroke="#79b8ff"`); continue; }
+    add(f.pts, `fill="${shade([223, 233, 242], f.pts)}" fill-opacity=".86" stroke="#9fb4c6" stroke-width=".8"`, f);
+  }
+  polys.sort((a, b) => b.d - a.d);
+
+  // bounds
+  const all = [...bld.flatMap(b => b.pts), ...polys.flatMap(p => p.pts)].map(proj);
+  const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+  const minX = Math.min(...xs) - 6, maxX = Math.max(...xs) + 6, minY = Math.min(...ys) - 6, maxY = Math.max(...ys) + 6;
+  const P = pts => pts.map(p => proj(p).map(v => v.toFixed(1)).join(',')).join(' ');
+  let s = `<svg viewBox="${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}" role="img" aria-label="Option ${o.id} ${o.name}, isometric view">`;
+  for (const b of bld) s += `<polygon points="${P(b.pts)}" fill="${b.fill}" stroke="${b.stroke || '#1e3a5f'}" stroke-width=".8"/>`;
+  // rake line on building face
+  s += `<polyline points="${P([[0, 0, 97.5], [W, 0, 145.5]])}" fill="none" stroke="#f97583" stroke-dasharray="4 3" stroke-width=".9"/>`;
+  for (const p of polys) {
+    s += `<polygon points="${P(p.pts)}" ${p.style}/>`;
+    const f = p.extra;
+    if (f && f.ribs) {   // rafter lines @ 24″
+      const pts = f.pts;
+      if (f.ribs === 'x') {
+        const [a, b, c, d] = pts; const x0 = Math.max(a[0], 0), x1 = Math.min(b[0], W);
+        for (let x = 24; x < W; x += 24) {
+          const lerp = (p, q) => { const t = (x - p[0]) / ((q[0] - p[0]) || 1e-9); return [x, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t]; };
+          if (pts.length === 4 && x > x0 && x < x1) {
+            const top = a[0] === b[0] ? null : lerp(a, b), bot = d[0] === c[0] ? null : lerp(d, c);
+            if (top && bot && top[0] >= Math.min(a[0], b[0]) && top[0] <= Math.max(a[0], b[0])) s += `<line x1="${proj(top)[0].toFixed(1)}" y1="${proj(top)[1].toFixed(1)}" x2="${proj(bot)[0].toFixed(1)}" y2="${proj(bot)[1].toFixed(1)}" stroke="#9fb4c6" stroke-width=".5"/>`;
+          }
+        }
+      } else {
+        const [a, b, c, d] = pts;
+        for (let y = 24; y < D; y += 24) { const p1 = [a[0], y, a[2]], p2 = [b[0], y, b[2]]; s += `<line x1="${proj(p1)[0].toFixed(1)}" y1="${proj(p1)[1].toFixed(1)}" x2="${proj(p2)[0].toFixed(1)}" y2="${proj(p2)[1].toFixed(1)}" stroke="#9fb4c6" stroke-width=".5"/>`; }
+      }
+    }
+  }
+  // flue riser (Rev 80) — penetrates every option
+  const fx = W - 12, fy = 6, fz = Math.max(zAt(o, fx, fy), 100) + 26;
+  s += `<line x1="${proj([fx, fy, 0])[0]}" y1="${proj([fx, fy, 0])[1]}" x2="${proj([fx, fy, fz])[0]}" y2="${proj([fx, fy, fz])[1]}" stroke="#c9d1d9" stroke-width="3"/>`;
+  return s + '</svg>';
+}
+
+function sectionSVG(o) {
+  // y-axis roofs → N–S section at mid-width (looking W). x-axis → E–W section looking N.
+  const ns = o.axis !== 'x';
+  const sc = 1.25, pad = 16;
+  const H0 = GRADE - 10, H1 = ns ? 150 : 158;
+  const L0 = ns ? -30 : -18, L1 = ns ? 140 : W + 18;
+  const w = (L1 - L0) * sc + pad * 2, h = (H1 - H0) * sc + pad * 2;
+  const X = t => (pad + (t - L0) * sc).toFixed(1), Y = z => (pad + (H1 - z) * sc).toFixed(1);
+  let s = `<svg viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="Option ${o.id} section">`;
+  s += `<line x1="0" x2="${w}" y1="${Y(GRADE)}" y2="${Y(GRADE)}" stroke="#3b2f22" stroke-width="1"/>`;
+  if (ns) {
+    const xm = W / 2;
+    // building S wall + main roof overhang
+    s += `<rect x="${X(-30)}" y="${Y(rake(xm))}" width="${(30 * sc).toFixed(1)}" height="${((rake(xm) - H0) * sc).toFixed(1)}" fill="#3a4a5c"/>`;
+    s += `<line x1="${X(-30)}" x2="${X(18)}" y1="${Y(rake(xm) + 7)}" y2="${Y(rake(xm) + 7)}" stroke="#4d6d85" stroke-width="3"/>`;
+    // 2-course CMU base + deck
+    s += `<rect x="${X(D - 7.625)}" y="${Y(SILL)}" width="${(7.625 * sc).toFixed(1)}" height="${((SILL - GRADE) * sc).toFixed(1)}" fill="#8f959b" stroke="#5f666d" stroke-width=".6"/>`;
+    s += `<line x1="${X(D - 7.625)}" x2="${X(D)}" y1="${Y(SILL - 8)}" y2="${Y(SILL - 8)}" stroke="#5f666d" stroke-width=".6"/>`;
+    s += `<line x1="${X(0)}" x2="${X(D - 7.625)}" y1="${Y(GRADE)}" y2="${Y(GRADE)}" stroke="#9a5a44" stroke-width="2.5"/>`;
+    s += `<line x1="${X(0)}" x2="${X(40)}" y1="${Y(0)}" y2="${Y(0)}" stroke="#e3b341" stroke-width="2.5"/>`;
+    // S wall + roof
+    const zS = zAt(o, xm, D);
+    s += `<line x1="${X(D - 2)}" x2="${X(D - 2)}" y1="${Y(SILL)}" y2="${Y(zS)}" stroke="#79b8ff" stroke-width="1.5"/>`;
+    let pts;
+    if (o.axis === 'hip') pts = [[0, 97.5], [D, 66], [D + 12, 66 - 31.5 / 10]];
+    else pts = extend(o.prof, 0, o.ov[1]);
+    s += `<polyline points="${pts.map(([t, z]) => X(t) + ',' + Y(z)).join(' ')}" fill="none" stroke="#dfe9f2" stroke-width="2.5" stroke-linejoin="round"/>`;
+    // cap line
+    s += `<line x1="${X(-2)}" x2="${X(10)}" y1="${Y(97.5)}" y2="${Y(97.5)}" stroke="#f97583" stroke-dasharray="3 2"/>`;
+    s += `<text x="${X(-28)}" y="${Y(rake(xm) - 12)}" fill="#8fa9bf" font-size="8">bldg</text>`;
+  } else {
+    // looking N: building rake behind (dashed), walls at x = 0 / W
+    s += `<polygon points="${X(0)},${Y(H0)} ${X(W)},${Y(H0)} ${X(W)},${Y(148.5)} ${X(0)},${Y(100.5)}" fill="#3a4a5c" fill-opacity=".45"/>`;
+    s += `<polyline points="${X(0)},${Y(97.5)} ${X(W)},${Y(145.5)}" fill="none" stroke="#f97583" stroke-dasharray="3 2"/>`;
+    s += `<rect x="${X(0)}" y="${Y(SILL)}" width="${(W * sc).toFixed(1)}" height="${((SILL - GRADE) * sc).toFixed(1)}" fill="#8f959b" stroke="#5f666d" stroke-width=".6"/>`;
+    s += `<line x1="${X(0)}" x2="${X(W)}" y1="${Y(SILL - 8)}" y2="${Y(SILL - 8)}" stroke="#5f666d" stroke-width=".6"/>`;
+    s += `<line x1="${X(0)}" x2="${X(W)}" y1="${Y(0)}" y2="${Y(0)}" stroke="#e3b341" stroke-width="2.5" stroke-dasharray="5 3"/>`;
+    for (const x of [1, W - 1]) s += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(SILL)}" y2="${Y(zAt(o, x, 60))}" stroke="#79b8ff" stroke-width="1.5"/>`;
+    const pts = extend(o.prof, o.ov[0], o.ov[1]);
+    s += `<polyline points="${pts.map(([t, z]) => X(t) + ',' + Y(z)).join(' ')}" fill="none" stroke="#dfe9f2" stroke-width="2.5" stroke-linejoin="round"/>`;
+  }
+  // height ticks
+  for (const z of [0, 60, 97.5, 120]) s += `<text x="${(w - 4).toFixed(0)}" y="${(+Y(z) + 3).toFixed(1)}" fill="#4d6d85" font-size="7" text-anchor="end">${z === 97.5 ? '97½' : z}″</text>`;
+  return s + '</svg>';
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   RENDER
+   ════════════════════════════════════════════════════════════════════ */
+const fmtIn = v => (Math.round(v * 2) / 2).toString().replace('.5', '½') + '″';
+const inv = [
+  [1, 'Sliding window (split into 2 awning sashes)', 1, [39, 34], '39 × 34', 'Wood slider · sashes ≈20×30 each (photo) → rehung as 2 top-hinged awnings'],
+  [2, '3-panel window w/ 2 side sliders', 1, [85, 49], '85 × 49 overall', 'Vinyl · sliders 21″ wide each'],
+  [3, 'Patio door', 1, [36, 81], '~36 × 81', 'Not specified'],
+  [4, '2-panel slider window', 1, [61, 51], '~61 × 51', 'Vinyl'],
+  [5, 'Large picture window', 1, [68, 52], '~68 × 52', 'Wood frame'],
+  [6, 'Windows', 4, [27, 65], '27 × 65 each', 'Vinyl, rim still on'],
+  [7, 'Frameless glass pane', 1, [42, 69], '~42 × 69', 'No frame'],
+  [8, 'Vintage window', 1, [24, 55], '24 × 55', 'Wood frame'],
+  [9, 'Old patio doors', 4, [37, 80], '37 × 80 each', 'Wood frame, not removable'],
+  [10, 'Operable window', 1, [29, 62], '~29 × 62', 'Good condition · measurement unconfirmed (buried)'],
+  [11, 'Windows', 5, [46, 68], '46 × 68 each', 'Frames being removed'],
+  [12, 'Vintage patio door', 1, [32, 81], '32 × 81', 'Vintage'],
+  [13, 'Small window', 1, [24, 24], '24 × 24', 'Added 2026-09-29'],
+  [14, 'Windows (same as bath / W-wall window)', 3, [34, 48], '~34 × 48', 'Single-sash operable. Width from the bath R.O. 34½″ (taped); height ≈48″ from photo, NOT taped'],
+];
+let invTotal = 0, invCount = 0;
+document.querySelector('#inv tbody').innerHTML = inv.map(([n, item, q, [a, b], size, note]) => {
+  const u = a * b / 144; invTotal += u * q; invCount += q;
+  const est = size.includes('~') || n === 10;
+  return `<tr><td>${n}</td><td>${item}</td><td class="num">${q}</td><td${est ? ' class="meh"' : ''}>${size}</td><td>${note}</td><td class="num">${u.toFixed(1)}</td><td class="num">${(u * q).toFixed(1)}</td></tr>`;
+}).join('');
+document.querySelector('#inv tfoot').innerHTML = `<tr><td></td><td><strong>Total</strong></td><td class="num"><strong>${invCount}</strong></td><td colspan="3">6 patio-door units (#3, #9 ×4, #12), 20 windows, 1 loose pane</td><td class="num"><strong>${invTotal.toFixed(0)}</strong></td></tr>`;
+
+const M = Object.fromEntries(OPTIONS.map(o => [o.id, metrics(o)]));
+document.getElementById('leanWall').textContent = M.A.wall.toFixed(0);
+
+const cls = (ok, tight) => ok ? (tight ? 'meh' : 'pass') : 'fail';
+document.querySelector('#cmp tbody').innerHTML = OPTIONS.map(o => {
+  const m = M[o.id], sn = snowRating(o, m);
+  const dOk = m.door >= DOOR_NEED - 0.25;
+  return `<tr>
+    <td><strong>${o.id}</strong> · ${o.name}${o.current ? ' <span class="badge cur">current</span>' : ''}</td>
+    <td>${pitchText(o, m)}</td>
+    <td class="num ${cls(dOk, m.door < DOOR_NEED + 2)}">${fmtIn(m.door)}</td>
+    <td class="num ${cls(m.corridor >= 78, m.corridor < 80)}">${fmtIn(m.corridor)}</td>
+    <td class="num">${fmtIn(m.grow)}</td>
+    <td class="${o.tieIn || m.clear >= -0.25 ? 'pass' : 'fail'}">${o.tieIn ? 'ties in (same plane)' : m.clear >= -0.25 ? '✓' : '✗ ' + fmtIn(-m.clear) + ' into it'}</td>
+    <td class="${sn[0]}">${sn[1]}</td>
+    <td class="num">${m.roof.toFixed(0)}</td>
+    <td class="num">${m.wall.toFixed(0)}</td>
+    <td>${o.build}</td></tr>`;
+}).join('');
+
+const TIERS = [
+  ['good', 'Fits this building well', '#5cb85c', 'doors work, drains away from the building, simple enough to build from salvage'],
+  ['tradeoff', 'Works, with trade-offs', '#f0ad4e', 'buildable, but costs something real (flashing, curves, drainage direction)'],
+  ['poor', 'Poor fit here', '#f97583', 'breaks the doors, traps water against the building, or won\'t shed Minnesota snow'],
+];
+document.getElementById('options').innerHTML = TIERS.map(([tier, title, color, sub]) => {
+  const cards = OPTIONS.filter(o => o.tier === tier).map(o => {
+    const m = M[o.id], sn = snowRating(o, m);
+    const dOk = m.door >= DOOR_NEED - 0.25;
+    return `<article class="opt ${tier}" id="opt-${o.id}">
+      <div class="opt-top"><h4><span class="letter">${o.id}</span>${o.name}</h4>${o.current ? '<span class="badge cur">on the sheet now</span>' : ''}</div>
+      <div class="views">
+        <div><div class="view-cap">Iso · from the garden</div>${isoSVG(o)}</div>
+        <div class="sec"><div class="view-cap">${o.axis === 'x' ? 'Section E–W · looking N' : 'Section N–S · looking W'}</div>${sectionSVG(o)}</div>
+      </div>
+      <div class="opt-body">
+        <p>${o.blurb}</p>
+        <div class="chips">
+          <span class="chip">${pitchText(o, m)}</span>
+          <span class="chip ${cls(dOk, m.door < DOOR_NEED + 2)}">doors ${dOk ? (m.door < DOOR_NEED + 2 ? 'tight' : 'fit') : '✗'} · ${fmtIn(m.door)}</span>
+          <span class="chip ${sn[0]}">snow: ${sn[1]}</span>
+          <span class="chip ${o.tieIn || m.clear >= -0.25 ? 'pass' : 'fail'}">${o.tieIn ? 'ties into main roof' : m.clear >= -0.25 ? 'clears main roof' : 'hits main roof'}</span>
+          <span class="chip">wall ${m.wall.toFixed(0)} sq ft</span>
+          <span class="chip">drains: ${o.drains}</span>
+        </div>
+        <div class="pc">
+          <div><div class="h pass">For</div><ul>${o.pros.map(p => `<li>${p}</li>`).join('')}</ul></div>
+          <div><div class="h fail">Against</div><ul>${o.cons.map(p => `<li>${p}</li>`).join('')}</ul></div>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  return `<div class="tier-head"><h3 style="color:${color}">${title}</h3><span>${sub}</span></div><div class="opts">${cards}</div>`;
+}).join('');
+</script>
+</body>
+</html>
