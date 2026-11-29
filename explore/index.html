@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#b7c9dc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Walk around the Tornado Room concept in 3D.">
+<title>Explore the Tornado Room</title>
+<style>
+  :root { --sky:#b7c9dc; --ink:#f4f2ee; --pad:rgba(24,26,30,.38); --pad-on:rgba(24,26,30,.62); --edge:rgba(255,255,255,.55); }
+  html, body { margin:0; height:100%; background:var(--sky); overflow:hidden; overscroll-behavior:none;
+    font:14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color:var(--ink);
+    -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+  #c { position:fixed; inset:0; width:100%; height:100%; touch-action:none; display:block; }
+  #load { position:fixed; inset:0; display:grid; place-items:center; background:var(--sky); z-index:5; transition:opacity .5s; }
+  #load .card { width:min(300px, calc(100% - 64px)); text-align:center; color:#26303a; }
+  #load b { display:block; font-size:20px; letter-spacing:.02em; margin-bottom:6px; }
+  #load .bar { height:6px; border-radius:3px; background:rgba(38,48,58,.15); overflow:hidden; margin-top:12px; }
+  #load .bar i { display:block; height:100%; width:0; background:#3d6ea8; transition:width .2s; }
+  #title { position:fixed; top:max(12px, env(safe-area-inset-top)); left:16px; z-index:2; font-weight:600; font-size:15px;
+    text-shadow:0 1px 3px rgba(0,0,0,.45); pointer-events:none; }
+  #title span { display:block; font-weight:400; font-size:12px; opacity:.85; }
+  #reset { position:fixed; top:max(10px, env(safe-area-inset-top)); right:16px; z-index:2; border:1px solid var(--edge); background:var(--pad);
+    color:var(--ink); border-radius:18px; padding:7px 13px; font:inherit; font-size:13px; cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  #hint { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(206px + env(safe-area-inset-bottom)); z-index:2; width:max-content; max-width:calc(100% - 32px);
+    text-align:center; font-size:13px; background:var(--pad); border-radius:14px; padding:6px 12px; transition:opacity .8s; pointer-events:none;
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  #pad { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%); width:180px; height:180px; z-index:2; touch-action:none; }
+  .ar { position:absolute; width:56px; height:56px; border-radius:50%; border:1.5px solid var(--edge); background:var(--pad); color:var(--ink);
+    display:grid; place-items:center; padding:0; cursor:pointer; touch-action:none; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  .ar svg { width:22px; height:22px; fill:currentColor; }
+  .ar.on { background:var(--pad-on); }
+  .ar.up { left:62px; top:0; } .ar.down { left:62px; bottom:0; } .ar.left { left:0; top:62px; } .ar.right { right:0; top:62px; }
+  .ar.left svg { transform:rotate(-90deg); } .ar.right svg { transform:rotate(90deg); } .ar.down svg { transform:rotate(180deg); }
+  #stick { position:absolute; left:58px; top:58px; width:64px; height:64px; border-radius:50%; border:1.5px solid var(--edge); background:var(--pad);
+    touch-action:none; cursor:grab; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  #knob { position:absolute; left:50%; top:50%; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%; background:rgba(255,255,255,.85);
+    box-shadow:0 1px 4px rgba(0,0,0,.35); pointer-events:none; }
+  @media (max-width:420px) { #pad { transform:translateX(-50%) scale(.9); transform-origin:50% 100%; } }
+  /* phones on their side: the pad goes to the bottom-right corner so it doesn't sit on the person */
+  @media (orientation:landscape) and (max-height:520px) {
+    #pad { left:auto; right:calc(12px + env(safe-area-inset-right)); bottom:calc(10px + env(safe-area-inset-bottom)); transform:scale(.78); transform-origin:100% 100%; }
+    #hint { bottom:calc(12px + env(safe-area-inset-bottom)); left:calc(16px + env(safe-area-inset-left)); transform:none; max-width:calc(100% - 210px); }
+    #title { left:calc(16px + env(safe-area-inset-left)); } #reset { right:calc(16px + env(safe-area-inset-right)); }
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load"><div class="card"><b>Tornado Room</b><div id="pct">Loading the house… 0%</div><div class="bar"><i id="bar"></i></div></div></div>
+<div id="title">Tornado Room<span>Concept E · a design idea, not final</span></div>
+<button id="reset" type="button">⟲ Start over</button>
+<div id="hint">Drag the circle or hold an arrow to walk · drag anywhere to look around</div>
+<div id="pad">
+  <button class="ar up" data-k="up" aria-label="Walk forward"><svg viewBox="0 0 24 24"><path d="M12 5l8 11H4z"/></svg></button>
+  <button class="ar left" data-k="left" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M12 5l8 11H4z"/></svg></button>
+  <button class="ar right" data-k="right" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="M12 5l8 11H4z"/></svg></button>
+  <button class="ar down" data-k="down" aria-label="Walk back"><svg viewBox="0 0 24 24"><path d="M12 5l8 11H4z"/></svg></button>
+  <div id="stick" aria-label="Joystick"><div id="knob"></div></div>
+</div>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.6/build/index.module.js"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
+THREE.Mesh.prototype.raycast = acceleratedRaycast;
+
+// ── scene ── (glTF is Y-up: model X east → x, model Y north → −z, model Z up → y)
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const COARSE = matchMedia('(pointer: coarse)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, COARSE ? 1.5 : 2));   // phones: a bit softer, much smoother
+document.addEventListener('gesturestart', e => e.preventDefault());       // iOS Safari: pinch zooms the view, not the page
+document.addEventListener('dblclick', e => e.preventDefault());
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xb7c9dc); scene.fog = new THREE.Fog(0xb7c9dc, 90, 380);
+const camera = new THREE.PerspectiveCamera(60, 1, 0.05, 2000);
+scene.add(new THREE.HemisphereLight(0xe6eeff, 0x4a4234, 2.4));
+const sun = new THREE.DirectionalLight(0xfff6e8, 2.0); sun.position.set(-40, 70, 60); scene.add(sun);
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 0.8 ? 78 : 60; camera.updateProjectionMatrix(); }   // wider in portrait (phones)
+addEventListener('resize', resize); resize();
+
+// ── the person: a simple figure with a walk cycle ──
+const person = new THREE.Group(); scene.add(person);
+const M = c => new THREE.MeshLambertMaterial({ color: c });
+const skin = M(0xe2b48c), shirt = M(0x3d6ea8), pants = M(0x2f3540), shoe = M(0x1d1f22), hair = M(0x4a3426);
+function part(geo, mat, x, y, z, parent) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); (parent || person).add(m); return m; }
+const body = new THREE.Group(); person.add(body);
+part(new THREE.CapsuleGeometry(0.17, 0.36, 6, 14), shirt, 0, 1.17, 0, body);
+part(new THREE.SphereGeometry(0.115, 18, 14), skin, 0, 1.61, 0, body);
+const hat = part(new THREE.SphereGeometry(0.124, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), hair, 0, 1.62, 0.012, body); hat.rotation.x = 0.55;   // hair over the top and back
+part(new THREE.SphereGeometry(0.022, 8, 6), skin, 0, 1.6, -0.118, body);                                   // nose: the front is −z
+part(new THREE.CylinderGeometry(0.05, 0.055, 0.08, 10), skin, 0, 1.47, 0, body);
+function limb(x, y, len, r, mat, endMat) {                 // a pivot at the joint, the limb hanging down from it
+  const piv = new THREE.Group(); piv.position.set(x, y, 0); body.add(piv);
+  part(new THREE.CapsuleGeometry(r, len - 2 * r, 4, 10), mat, 0, -len / 2, 0, piv);
+  if (endMat) { const f = part(new THREE.BoxGeometry(0.1, 0.07, 0.22), endMat, 0, -len + 0.01, -0.04, piv); }
+  return piv;
+}
+const legL = limb(-0.09, 0.9, 0.86, 0.075, pants, shoe), legR = limb(0.09, 0.9, 0.86, 0.075, pants, shoe);
+const armL = limb(-0.23, 1.42, 0.62, 0.052, shirt), armR = limb(0.23, 1.42, 0.62, 0.052, shirt);
+armL.rotation.z = -0.08; armR.rotation.z = 0.08;
+
+// ── the house ──
+const SPAWN = { x: 10.1, z: 6.6, heading: 0 };         // on the yard, in line with the S deck's steps, facing N to the house
+let colliders = [];                                      // { mesh, box }
+const loader = new GLTFLoader();
+const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/'); loader.setDRACOLoader(draco);
+const pct = document.getElementById('pct'), bar = document.getElementById('bar');
+loader.load('/explore/model.glb', g => {
+  scene.add(g.scene); g.scene.updateMatrixWorld(true);
+  g.scene.traverse(o => {
+    if (!o.isMesh) return;
+    o.geometry.computeBoundsTree();
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+    colliders.push({ mesh: o, box: o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld) });
+  });
+  pct.textContent = 'Ready';
+  reset(); refreshNear(true);
+  document.getElementById('load').style.opacity = 0; setTimeout(() => document.getElementById('load').remove(), 600);
+  setTimeout(() => document.getElementById('hint').style.opacity = 0, 9000);
+}, e => { if (e.total) { const p = Math.round(e.loaded / e.total * 100); pct.textContent = 'Loading the house… ' + p + '%'; bar.style.width = p + '%'; } },
+   () => { pct.textContent = 'Could not load the model. Check the connection and reload.'; });
+
+// trees: a small library of meshes, instanced at the surveyed positions
+fetch('/explore/trees.json').then(r => r.json()).then(T => loader.load('/explore/trees.glb', g => {
+  const byVar = {}; g.scene.traverse(o => { if (o.isMesh) { let n = o; while (n && !/TreeLibExport_/.test(n.name)) n = n.parent; const v = n ? n.name.replace('TreeLibExport_', '') : o.name; (byVar[v] = byVar[v] || []).push(o); } });
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), pos = new THREE.Vector3();
+  T.variants.forEach((v, vi) => { const list = T.trees.filter(t => t[3] === vi); (byVar[v] || []).forEach(src => {
+    const im = new THREE.InstancedMesh(src.geometry, src.material, list.length);
+    list.forEach((t, k) => { const s = t[4] / 15, sxy = t[6] || s; pos.set(t[0], t[2], -t[1]); e.set(0, t[5] * Math.PI / 180, 0); q.setFromEuler(e); sc.set(sxy, s, sxy); m4.compose(pos, q, sc); im.setMatrixAt(k, m4); });
+    scene.add(im); }); });
+})).catch(() => {});
+
+// ── nearby meshes only (a cheap broadphase so the rays stay fast) ──
+let near = [], nearAt = new THREE.Vector3(1e9, 0, 0);
+const qbox = new THREE.Box3();
+function refreshNear(force) {
+  if (!force && nearAt.distanceToSquared(person.position) < 4) return;
+  nearAt.copy(person.position);
+  qbox.setFromCenterAndSize(person.position.clone().add(new THREE.Vector3(0, 2, 0)), new THREE.Vector3(26, 16, 26));
+  near = colliders.filter(c => c.box.intersectsBox(qbox)).map(c => c.mesh);
+}
+
+// ── input: arrows, joystick, keyboard ──
+const input = { f: 0, t: 0, run: false };
+const held = { up: 0, down: 0, left: 0, right: 0 }, keys = {};
+let stick = { f: 0, t: 0, active: false };
+document.querySelectorAll('.ar').forEach(b => {
+  const k = b.dataset.k;
+  const on = e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (_) {} held[k] = 1; b.classList.add('on'); hideHint(); };
+  const off = () => { held[k] = 0; b.classList.remove('on'); };
+  b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
+  b.addEventListener('contextmenu', e => e.preventDefault());
+});
+const stickEl = document.getElementById('stick'), knob = document.getElementById('knob'); const SR = 34;
+let stickId = null, sc0 = null;
+stickEl.addEventListener('pointerdown', e => { e.preventDefault(); stickId = e.pointerId; try { stickEl.setPointerCapture(e.pointerId); } catch (_) {} const r = stickEl.getBoundingClientRect(); sc0 = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; stick.active = true; moveStick(e); hideHint(); });
+stickEl.addEventListener('pointermove', e => { if (e.pointerId === stickId) moveStick(e); });
+const endStick = e => { if (e.pointerId !== stickId) return; stickId = null; stick = { f: 0, t: 0, active: false }; knob.style.transform = ''; };
+stickEl.addEventListener('pointerup', endStick); stickEl.addEventListener('pointercancel', endStick);
+function moveStick(e) {
+  let dx = e.clientX - sc0.x, dy = e.clientY - sc0.y; const d = Math.hypot(dx, dy);
+  if (d > SR) { dx *= SR / d; dy *= SR / d; }
+  knob.style.transform = `translate(${dx}px, ${dy}px)`;
+  stick.f = -dy / SR; stick.t = dx / SR;
+}
+addEventListener('keydown', e => { keys[e.code] = true; if (/Arrow|Space/.test(e.code)) e.preventDefault(); hideHint(); });
+addEventListener('keyup', e => { keys[e.code] = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; for (const k in held) held[k] = 0; });
+function readInput() {
+  const kf = (keys.ArrowUp || keys.KeyW ? 1 : 0) - (keys.ArrowDown || keys.KeyS ? 1 : 0);
+  const kt = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0);
+  input.f = Math.max(-1, Math.min(1, kf + held.up - held.down + stick.f));
+  input.t = Math.max(-1, Math.min(1, kt + held.right - held.left + stick.t));
+  input.run = keys.ShiftLeft || keys.ShiftRight || Math.hypot(stick.f, stick.t) > 0.92;
+}
+let hintGone = false;
+function hideHint() { if (hintGone) return; hintGone = true; setTimeout(() => document.getElementById('hint').style.opacity = 0, 2500); }
+
+// ── looking around: drag the view, wheel / pinch to zoom ──
+let camYawOff = 0, camPitch = 0.30, camDist = 4.2, lookAt = 0;
+const ptrs = new Map(); let pinch0 = 0, dist0 = camDist;
+canvas.addEventListener('pointerdown', e => { try { canvas.setPointerCapture(e.pointerId); } catch (_) {} ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); dist0 = camDist; } });
+canvas.addEventListener('pointermove', e => { const p = ptrs.get(e.pointerId); if (!p) return;
+  if (ptrs.size === 1) { camYawOff -= (e.clientX - p.x) * 0.006; camPitch = Math.max(-0.35, Math.min(1.25, camPitch + (e.clientY - p.y) * 0.004)); lookAt = performance.now(); }
+  p.x = e.clientX; p.y = e.clientY;
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0 > 0) camDist = Math.max(1.2, Math.min(14, dist0 * pinch0 / d)); } });
+const ptrEnd = e => { ptrs.delete(e.pointerId); pinch0 = 0; };
+canvas.addEventListener('pointerup', ptrEnd); canvas.addEventListener('pointercancel', ptrEnd);
+canvas.addEventListener('wheel', e => { e.preventDefault(); camDist = Math.max(1.2, Math.min(14, camDist * Math.exp(e.deltaY * 0.0012))); }, { passive: false });
+
+// ── moving: walls block (with sliding), floors and stairs carry you, edges drop you ──
+const R = 0.2, STEP = 0.35, ray = new THREE.Raycaster(); ray.firstHitOnly = true;
+const UP = new THREE.Vector3(0, 1, 0), DOWN = new THREE.Vector3(0, -1, 0), tmp = new THREE.Vector3(), nrm = new THREE.Vector3();
+let heading = 0, vy = 0, phase = 0, moveAmt = 0;
+function cast(origin, dir, far) { ray.set(origin, dir); ray.far = far; const h = ray.intersectObjects(near, false); return h.length ? h[0] : null; }
+function groundBelow(p) { const h = cast(tmp.set(p.x, p.y + STEP + 0.02, p.z), DOWN, 80); return h ? h.point.y : null; }
+function slideMove(delta) {
+  const p = person.position;
+  for (let it = 0; it < 3; it++) {
+    const len = delta.length(); if (len < 1e-5) return;
+    const dir = delta.clone().divideScalar(len);
+    let best = null;
+    for (const h of [0.40, 0.95, 1.55]) {
+      const hit = cast(tmp.set(p.x, p.y + h, p.z), dir, len + R);
+      if (hit && (!best || hit.distance < best.distance)) best = hit;
+    }
+    if (!best) { p.add(delta); return; }
+    const allowed = Math.max(0, best.distance - R); p.addScaledVector(dir, allowed);
+    nrm.copy(best.face.normal).transformDirection(best.object.matrixWorld); nrm.y = 0;
+    if (nrm.lengthSq() < 1e-6) return; nrm.normalize(); if (nrm.dot(dir) > 0) nrm.negate();
+    delta = dir.multiplyScalar(len - allowed); delta.addScaledVector(nrm, -delta.dot(nrm));
+  }
+}
+function reset() {
+  person.position.set(SPAWN.x, 40, SPAWN.z); heading = SPAWN.heading; vy = 0; camYawOff = 0; camPitch = 0.30; camDist = 4.2;
+  refreshNear(true); const g = groundBelow(person.position.set(SPAWN.x, 40, SPAWN.z)); person.position.y = g ?? 0;
+}
+document.getElementById('reset').onclick = () => reset();
+if (/debug/.test(location.search)) window.__tr = { person, get heading() { return heading; }, set heading(v) { heading = v; }, reset, cast, refreshNear, get near() { return near; }, THREE };   // ?debug: position readout for testing
+
+// ── camera: behind the person, pulled in so it never goes through a wall ──
+const target = new THREE.Vector3(); let effPitch = 0.30;
+function camDir(yaw, pitch) { return new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)); }
+function clearDist(dir) { const hit = cast(target, dir, camDist + 0.25); return hit ? Math.max(0.15, hit.distance - 0.25) : camDist; }
+function placeCamera(dt) {
+  target.set(person.position.x, person.position.y + 1.45, person.position.z);
+  const yaw = heading + camYawOff;
+  let want = camPitch, bestD = -1;                       // blocked behind? rise up over the obstacle rather than squeeze in
+  for (const p of [camPitch, camPitch + 0.4, camPitch + 0.8]) {
+    const pp = Math.min(1.3, p), d = clearDist(camDir(yaw, pp));
+    if (d > bestD + 0.3) { bestD = d; want = pp; }
+    if (d >= camDist * 0.75) break;
+  }
+  effPitch += (want - effPitch) * Math.min(1, dt * 5);
+  const dir = camDir(yaw, effPitch), d = clearDist(dir);
+  camera.position.copy(target).addScaledVector(dir, d);
+  camera.lookAt(target.x - dir.x * 2, target.y - dir.y * 2 + 0.05, target.z - dir.z * 2);
+  body.visible = d > 0.9;                                // up close (a tight room) the view becomes first-person
+}
+
+// ── loop ──
+let last = performance.now();
+renderer.setAnimationLoop(() => {
+  const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (colliders.length) {
+    readInput(); refreshNear();
+    heading -= input.t * 2.1 * dt;
+    const speed = (input.run ? 3.4 : 1.6) * input.f;
+    if (Math.abs(speed) > 0.01) {
+      slideMove(new THREE.Vector3(-Math.sin(heading), 0, -Math.cos(heading)).multiplyScalar(speed * dt));
+      if (now - lookAt > 900) camYawOff *= Math.exp(-dt * 2.2);          // the view swings back behind you as you walk
+    }
+    const g = groundBelow(person.position);
+    if (g !== null && g >= person.position.y - 0.02) { person.position.y += (g - person.position.y) * Math.min(1, dt * 18); vy = 0; }
+    else { vy -= 9.8 * dt; person.position.y += vy * dt; if (g !== null && person.position.y < g) { person.position.y = g; vy = 0; } }
+    if (person.position.y < -30) reset();
+    person.rotation.y = heading;
+    const m = Math.min(1, Math.abs(speed) / 1.6) + (input.t && !speed ? 0.35 : 0);
+    moveAmt += (Math.min(1, m) - moveAmt) * Math.min(1, dt * 8);
+    phase += dt * (input.run ? 10.5 : 7) * Math.sign(speed || 1) * Math.max(moveAmt, 0.001);
+    const sw = Math.sin(phase) * 0.55 * moveAmt;
+    legL.rotation.x = sw; legR.rotation.x = -sw; armL.rotation.x = -sw * 0.8; armR.rotation.x = sw * 0.8;
+    body.position.y = Math.abs(Math.cos(phase)) * 0.035 * moveAmt;
+    placeCamera(dt);
+  }
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
