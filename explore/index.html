@@ -112,7 +112,7 @@ const armL = limb(-0.23, 1.42, 0.62, 0.052, shirt), armR = limb(0.23, 1.42, 0.62
 armL.rotation.z = -0.08; armR.rotation.z = 0.08;
 
 // ── the house ──
-const SPAWN = { x: 10.1, z: 6.6, heading: 0 };         // on the yard, in line with the S deck's steps, facing N to the house
+const SPAWN = { x: -2.8, z: -10.6, heading: Math.PI + 0.06 };   // by the shipping container, facing S to the barn tiny house + the tiny house (owner)
 let colliders = [];                                      // { mesh, box }
 const loader = new GLTFLoader();
 const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/'); loader.setDRACOLoader(draco);
