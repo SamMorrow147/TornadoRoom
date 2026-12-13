@@ -24,6 +24,9 @@
   #title span { display:block; font-weight:400; font-size:12px; opacity:.85; }
   #reset { position:fixed; top:max(10px, env(safe-area-inset-top)); right:16px; z-index:2; border:1px solid var(--edge); background:var(--pad);
     color:var(--ink); border-radius:18px; padding:7px 13px; font:inherit; font-size:13px; cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  #frame { position:fixed; top:max(10px, env(safe-area-inset-top)); right:132px; z-index:2; border:1px solid var(--edge); background:var(--pad);
+    color:var(--ink); border-radius:18px; padding:7px 13px; font:inherit; font-size:13px; cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  #frame[aria-pressed="true"] { background:var(--pad-on); font-weight:600; }
   #hint { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(206px + env(safe-area-inset-bottom)); z-index:2; width:max-content; max-width:calc(100% - 32px);
     text-align:center; font-size:13px; background:var(--pad); border-radius:14px; padding:6px 12px; transition:opacity .8s; pointer-events:none;
     -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
@@ -43,16 +46,17 @@
   @media (orientation:landscape) and (max-height:520px) {
     #pad { left:auto; right:calc(12px + env(safe-area-inset-right)); bottom:calc(10px + env(safe-area-inset-bottom)); transform:scale(.78); transform-origin:100% 100%; }
     #hint { bottom:calc(12px + env(safe-area-inset-bottom)); left:calc(16px + env(safe-area-inset-left)); transform:none; max-width:calc(100% - 210px); }
-    #title { left:calc(16px + env(safe-area-inset-left)); } #reset { right:calc(16px + env(safe-area-inset-right)); }
+    #title { left:calc(16px + env(safe-area-inset-left)); } #reset { right:calc(16px + env(safe-area-inset-right)); } #frame { right:calc(132px + env(safe-area-inset-right)); }
   }
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
+<canvas id="c" tabindex="0" style="outline:none"></canvas>
 <div id="load"><div class="card"><b>Tornado Room</b><div id="pct">Loading the house… 0%</div><div class="bar"><i id="bar"></i></div></div></div>
 <div id="title">Tornado Room<span>Concept E · a design idea, not final</span></div>
 <button id="reset" type="button">⟲ Start over</button>
-<div id="hint">Drag the circle or hold an arrow to walk · drag anywhere to look around</div>
+<button id="frame" type="button" aria-pressed="false">Framing</button>
+<div id="hint">Drag the circle or hold an arrow to walk (or use the arrow keys / W A S D, Shift to run) · drag anywhere to look around</div>
 <div id="pad">
   <button class="ar up" data-k="up" aria-label="Walk forward"><svg viewBox="0 0 24 24"><path d="M12 5l8 11H4z"/></svg></button>
   <button class="ar left" data-k="left" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M12 5l8 11H4z"/></svg></button>
@@ -64,7 +68,10 @@
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
-  "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.6/build/index.module.js"
+  "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.6/build/index.module.js",
+  "n8ao": "https://cdn.jsdelivr.net/npm/n8ao@1.8.1/dist/N8AO.js",
+  "postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.35.3/build/index.js"
 } }
 </script>
 <script type="module">
@@ -80,14 +87,37 @@ const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 const COARSE = matchMedia('(pointer: coarse)').matches;
 renderer.setPixelRatio(Math.min(devicePixelRatio, COARSE ? 1.5 : 2));   // phones: a bit softer, much smoother
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;   // filmic: bright sky and dim rooms in one view
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.addEventListener('gesturestart', e => e.preventDefault());       // iOS Safari: pinch zooms the view, not the page
 document.addEventListener('dblclick', e => e.preventDefault());
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xb7c9dc); scene.fog = new THREE.Fog(0xb7c9dc, 90, 380);
 const camera = new THREE.PerspectiveCamera(60, 1, 0.05, 2000);
-scene.add(new THREE.HemisphereLight(0xe6eeff, 0x4a4234, 2.4));
-const sun = new THREE.DirectionalLight(0xfff6e8, 2.0); sun.position.set(-40, 70, 60); scene.add(sun);
-function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 0.8 ? 78 : 60; camera.updateProjectionMatrix(); }   // wider in portrait (phones)
+// light: a low December sun from the SW that casts real shadows (and sun patches through the windows), plus sky light
+// from a painted sky dome turned into an environment map — that is also what the glass, steel and floors reflect
+scene.add(new THREE.HemisphereLight(0xf4f1ea, 0xb3a690, 0.75));          // (ground colour = light bouncing up off floors onto ceilings)
+const sun = new THREE.DirectionalLight(0xffefd8, 3.2); scene.add(sun); scene.add(sun.target);
+const SUN_DIR = new THREE.Vector3(-0.62, 0.52, 0.58).normalize();         // from the SW, ~31° up
+sun.castShadow = true; sun.shadow.mapSize.set(COARSE ? 1024 : 2048, COARSE ? 1024 : 2048);
+Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 160 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.035;
+{ const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 256);
+  g.addColorStop(0, '#8fa9cc'); g.addColorStop(0.42, '#cdd8e3'); g.addColorStop(0.5, '#f1f0ec'); g.addColorStop(0.52, '#a49c88'); g.addColorStop(1, '#7d7262');
+  x.fillStyle = g; x.fillRect(0, 0, 512, 256);
+  const sx = 512 * (0.75 - Math.atan2(SUN_DIR.x, SUN_DIR.z) / (2 * Math.PI)) % 512, sy = 128 - Math.asin(SUN_DIR.y) / Math.PI * 256;
+  const r = x.createRadialGradient(sx, sy, 0, sx, sy, 60); r.addColorStop(0, 'rgba(255,245,225,1)'); r.addColorStop(0.15, 'rgba(255,236,200,.55)'); r.addColorStop(1, 'rgba(255,236,200,0)');
+  x.fillStyle = r; x.fillRect(0, 0, 512, 256);
+  const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(t).texture; t.dispose(); pm.dispose(); }
+let composer = null, aoPass = null;                       // screen-space ambient occlusion (corners, under furniture) when it loads
+Promise.all([import('n8ao'), import('three/addons/postprocessing/EffectComposer.js'), import('three/addons/postprocessing/OutputPass.js')]).then(([N, E, O]) => {
+  composer = new E.EffectComposer(renderer); aoPass = new N.N8AOPass(scene, camera, innerWidth, innerHeight);
+  Object.assign(aoPass.configuration, { aoRadius: 1.2, distanceFalloff: 0.6, intensity: 2.2, halfRes: COARSE, aoSamples: COARSE ? 8 : 16, denoiseSamples: COARSE ? 4 : 8, gammaCorrection: false });
+  composer.addPass(aoPass); composer.addPass(new O.OutputPass()); resize(); window.__ao = aoPass;
+}).catch(e => console.warn('ambient occlusion off:', e));
+function resize() { renderer.setSize(innerWidth, innerHeight, false); if (composer) composer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 0.8 ? 78 : 60; camera.updateProjectionMatrix(); }   // wider in portrait (phones)
 addEventListener('resize', resize); resize();
 
 // ── the person: a simple figure with a walk cycle ──
@@ -112,20 +142,25 @@ const armL = limb(-0.23, 1.42, 0.62, 0.052, shirt), armR = limb(0.23, 1.42, 0.62
 armL.rotation.z = -0.08; armR.rotation.z = 0.08;
 
 // ── the house ──
-const SPAWN = { x: -2.8, z: -10.6, heading: Math.PI + 0.06 };   // by the shipping container, facing S to the barn tiny house + the tiny house (owner)
+const SPAWN = { x: 10.6, y: 0.6, z: -2.3, heading: Math.PI / 4 + 0.15 };   // inside the East House on the main floor, by the dining table, looking NW to the sunken living room and the fire (owner 2026-12-11)
 let colliders = [];                                      // { mesh, box }
-const loader = new GLTFLoader();
+const loader = new GLTFLoader(); loader.setRequestHeader({ 'Cache-Control': 'no-cache' });   // always ask whether the model changed (a 304 if not), so an update shows on the next load
 const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/'); loader.setDRACOLoader(draco);
 const pct = document.getElementById('pct'), bar = document.getElementById('bar');
 loader.load('/explore/model.glb', g => {
   scene.add(g.scene); g.scene.updateMatrixWorld(true);
   g.scene.traverse(o => {
     if (!o.isMesh) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    const clear = mats.some(m => m.transparent || m.opacity < 1);
+    o.castShadow = !clear; o.receiveShadow = true;
+    mats.forEach(m => { m.envMapIntensity = clear ? 1.4 : 0.5; if (clear) { m.roughness = 0.04; m.metalness = 0; m.depthWrite = false; } });
     o.geometry.computeBoundsTree();
     if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
     colliders.push({ mesh: o, box: o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld) });
   });
   pct.textContent = 'Ready';
+  person.traverse(o => { if (o.isMesh) o.castShadow = true; });
   reset(); refreshNear(true);
   document.getElementById('load').style.opacity = 0; setTimeout(() => document.getElementById('load').remove(), 600);
   setTimeout(() => document.getElementById('hint').style.opacity = 0, 9000);
@@ -133,7 +168,7 @@ loader.load('/explore/model.glb', g => {
    () => { pct.textContent = 'Could not load the model. Check the connection and reload.'; });
 
 // trees: a small library of meshes, instanced at the surveyed positions
-fetch('/explore/trees.json').then(r => r.json()).then(T => loader.load('/explore/trees.glb', g => {
+fetch('/explore/trees.json', { cache: 'no-cache' }).then(r => r.json()).then(T => loader.load('/explore/trees.glb', g => {
   const byVar = {}; g.scene.traverse(o => { if (o.isMesh) { let n = o; while (n && !/TreeLibExport_/.test(n.name)) n = n.parent; const v = n ? n.name.replace('TreeLibExport_', '') : o.name; (byVar[v] = byVar[v] || []).push(o); } });
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), pos = new THREE.Vector3();
   T.variants.forEach((v, vi) => { const list = T.trees.filter(t => t[3] === vi); (byVar[v] || []).forEach(src => {
@@ -142,6 +177,29 @@ fetch('/explore/trees.json').then(r => r.json()).then(T => loader.load('/explore
     scene.add(im); }); });
 })).catch(() => {});
 
+// woods undergrowth (tall grass, brush, saplings, logs): instanced in 40 m tiles, each kind drawn only near you
+const ugTiles = [];
+fetch('/explore/undergrowth.json', { cache: 'no-cache' }).then(r => r.json()).then(U => loader.load('/explore/undergrowth.glb', g => {
+  const src = {}; g.scene.traverse(o => { if (o.isMesh) { let n = o; while (n && !/UGLibExport_/.test(n.name)) n = n.parent; src[n ? n.name.replace('UGLibExport_', '') : o.name] = o; } });
+  const TS = 40, groups = {};
+  U.items.forEach((t, k) => { if (COARSE && t[3] <= 1 && k % 2) return;            // phones: half the grass
+    const key = t[3] + ':' + Math.floor(t[0] / TS) + ':' + Math.floor(t[1] / TS); (groups[key] = groups[key] || []).push(t); });
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), pos = new THREE.Vector3(), c = new THREE.Color();
+  for (const key in groups) {
+    const list = groups[key], vi = list[0][3], s = src[U.variants[vi]]; if (!s) continue;
+    const im = new THREE.InstancedMesh(s.geometry, s.material, list.length);
+    list.forEach((t, k) => { pos.set(t[0], t[2], -t[1]); e.set(0, t[5] * Math.PI / 180, 0); q.setFromEuler(e); sc.setScalar(t[4]); m4.compose(pos, q, sc); im.setMatrixAt(k, m4);
+      const b = 0.82 + 0.36 * t[6]; c.setRGB(b, b * (0.96 + 0.08 * t[6]), b * 0.95); im.setColorAt(k, c); });
+    im.computeBoundingSphere(); im.receiveShadow = true; im.castShadow = vi >= 2;
+    const [, tx, ty] = key.split(':').map(Number);
+    ugTiles.push({ im, x: (tx + 0.5) * TS, z: -(ty + 0.5) * TS, r: U.vis[vi] + TS * 0.71 }); im.visible = false; scene.add(im);
+  }
+})).catch(() => {});
+let ugAt = 0;
+function updateUndergrowth(p) {
+  for (const t of ugTiles) { const dx = t.x - p.x, dz = t.z - p.z; t.im.visible = dx * dx + dz * dz < t.r * t.r; }
+}
+
 // ── nearby meshes only (a cheap broadphase so the rays stay fast) ──
 let near = [], nearAt = new THREE.Vector3(1e9, 0, 0);
 const qbox = new THREE.Box3();
@@ -149,7 +207,7 @@ function refreshNear(force) {
   if (!force && nearAt.distanceToSquared(person.position) < 4) return;
   nearAt.copy(person.position);
   qbox.setFromCenterAndSize(person.position.clone().add(new THREE.Vector3(0, 2, 0)), new THREE.Vector3(26, 16, 26));
-  near = colliders.filter(c => c.box.intersectsBox(qbox)).map(c => c.mesh);
+  near = colliders.filter(c => c.mesh.visible && c.box.intersectsBox(qbox)).map(c => c.mesh);
 }
 
 // ── input: arrows, joystick, keyboard ──
@@ -175,12 +233,18 @@ function moveStick(e) {
   knob.style.transform = `translate(${dx}px, ${dy}px)`;
   stick.f = -dy / SR; stick.t = dx / SR;
 }
-addEventListener('keydown', e => { keys[e.code] = true; if (/Arrow|Space/.test(e.code)) e.preventDefault(); hideHint(); });
+// keyboard: arrows / WASD (Shift runs). A tap shorter than a frame still counts: each press is held for at least 0.15 s.
+const keyMin = {};
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; keys[e.code] = true; if (!e.repeat) keyMin[e.code] = performance.now() + 150;
+  if (/Arrow|Space/.test(e.code)) e.preventDefault(); hideHint(); });
 addEventListener('keyup', e => { keys[e.code] = false; });
-addEventListener('blur', () => { for (const k in keys) keys[k] = false; for (const k in held) held[k] = 0; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; for (const k in keyMin) keyMin[k] = 0; for (const k in held) held[k] = 0; });
+const kd = c => keys[c] || (keyMin[c] || 0) > performance.now();
+canvas.focus({ preventScroll: true });                                   // so the arrow keys work straight away, without a click first
+canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
 function readInput() {
-  const kf = (keys.ArrowUp || keys.KeyW ? 1 : 0) - (keys.ArrowDown || keys.KeyS ? 1 : 0);
-  const kt = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0);
+  const kf = (kd('ArrowUp') || kd('KeyW') ? 1 : 0) - (kd('ArrowDown') || kd('KeyS') ? 1 : 0);
+  const kt = (kd('ArrowRight') || kd('KeyD') ? 1 : 0) - (kd('ArrowLeft') || kd('KeyA') ? 1 : 0);
   input.f = Math.max(-1, Math.min(1, kf + held.up - held.down + stick.f));
   input.t = Math.max(-1, Math.min(1, kt + held.right - held.left + stick.t));
   input.run = keys.ShiftLeft || keys.ShiftRight || Math.hypot(stick.f, stick.t) > 0.92;
@@ -225,11 +289,37 @@ function slideMove(delta) {
   }
 }
 function reset() {
-  person.position.set(SPAWN.x, 40, SPAWN.z); heading = SPAWN.heading; vy = 0; camYawOff = 0; camPitch = 0.30; camDist = 4.2;
-  refreshNear(true); const g = groundBelow(person.position.set(SPAWN.x, 40, SPAWN.z)); person.position.y = g ?? 0;
+  const y0 = SPAWN.y ?? 40;                                         // indoors: look for the floor from just above it, not from the roof
+  person.position.set(SPAWN.x, y0, SPAWN.z); heading = SPAWN.heading; vy = 0; camYawOff = 0; camPitch = 0.30; camDist = 4.2;
+  refreshNear(true); const g = groundBelow(person.position.set(SPAWN.x, y0, SPAWN.z)); person.position.y = g ?? 0;
 }
 document.getElementById('reset').onclick = () => reset();
-if (/debug/.test(location.search)) window.__tr = { person, get heading() { return heading; }, set heading(v) { heading = v; }, reset, cast, refreshNear, get near() { return near; }, THREE };   // ?debug: position readout for testing
+
+// ── Framing: swap the finished East House for its frame (studs, joists, rafters, block) from the blueprint set ──
+const frBtn = document.getElementById('frame');
+const KEEP = /\/(Greenhouse|Drainage|Drive|Hearth)$/, KEEP_NAME = /^K_(GH_|Basement_WalkoutPad)/;
+let frame = null, framing = false, house = null;
+function layerOf(o) { while (o) { if (o.userData && o.userData.layer) return o.userData.layer; o = o.parent; } return ''; }
+function nameOf(o) { while (o) { if (/^K_/.test(o.name)) return o.name; o = o.parent; } return ''; }
+function setFraming(on) {
+  if (!house) { house = []; scene.traverse(o => { if (!o.isMesh) return; const L = layerOf(o); if (L.startsWith('CONCEPT_EastHouse/') && !KEEP.test(L) && !KEEP_NAME.test(nameOf(o))) house.push(o); }); }
+  framing = on; house.forEach(o => o.visible = !on); if (frame) frame.traverse(o => { if (o.isMesh) o.visible = on; });
+  frBtn.setAttribute('aria-pressed', on); frBtn.textContent = on ? 'Finished house' : 'Framing';
+  refreshNear(true);
+}
+frBtn.onclick = () => {
+  if (frame) return setFraming(!framing);
+  frBtn.textContent = 'Loading…';
+  loader.load('/explore/framing.glb', g => {
+    frame = g.scene; scene.add(frame); frame.updateMatrixWorld(true);
+    frame.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true;
+      o.geometry.computeBoundsTree(); if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      colliders.push({ mesh: o, box: o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld) }); });
+    setFraming(true);
+  }, undefined, () => { frBtn.textContent = 'Framing'; });
+};
+if (/[?&]framing/.test(location.search)) setTimeout(() => frBtn.click(), 1500);
+if (/debug/.test(location.search)) window.__tr = { setFraming, get frame() { return frame; }, person, get heading() { return heading; }, set heading(v) { heading = v; }, reset, cast, refreshNear, get near() { return near; }, THREE };   // ?debug: position readout for testing
 
 // ── camera: behind the person, pulled in so it never goes through a wall ──
 const target = new THREE.Vector3(); let effPitch = 0.30;
@@ -276,7 +366,9 @@ renderer.setAnimationLoop(() => {
     body.position.y = Math.abs(Math.cos(phase)) * 0.035 * moveAmt;
     placeCamera(dt);
   }
-  renderer.render(scene, camera);
+  if (now - ugAt > 400) { ugAt = now; updateUndergrowth(person.position); }
+  sun.target.position.copy(person.position); sun.position.copy(person.position).addScaledVector(SUN_DIR, 80);   // the shadow box follows you
+  if (composer) composer.render(); else renderer.render(scene, camera);
 });
 </script>
 </body>
