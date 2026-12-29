@@ -6,7 +6,7 @@
 
 > 🔨 **PHASE 2 · CABINETRY (Rev 24, 2026-08-05).** Phase 1 framing is built. The kitchenette
 > section below is **superseded** by the cabinet-stair combo — see *Phase 2 — Cabinet Stairs*
-> near the end of this file and `stair-cabinet-plan.html`. The as-built roof differs from the
+> near the end of this file and the Cabinet Plan on `foundation-blueprint.html`. The as-built roof differs from the
 > typical rafter section that was drawn (section removed from the blueprint; roof layer kept
 > as reference only).
 

@@ -41,6 +41,7 @@
     touch-action:none; cursor:grab; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
   #knob { position:absolute; left:50%; top:50%; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%; background:rgba(255,255,255,.85);
     box-shadow:0 1px 4px rgba(0,0,0,.35); pointer-events:none; }
+  @media (max-width:480px) { #title { max-width:150px; } }
   @media (max-width:420px) { #pad { transform:translateX(-50%) scale(.9); transform-origin:50% 100%; } }
   /* phones on their side: the pad goes to the bottom-right corner so it doesn't sit on the person */
   @media (orientation:landscape) and (max-height:520px) {
@@ -142,7 +143,7 @@ const armL = limb(-0.23, 1.42, 0.62, 0.052, shirt), armR = limb(0.23, 1.42, 0.62
 armL.rotation.z = -0.08; armR.rotation.z = 0.08;
 
 // ── the house ──
-const SPAWN = { x: 10.6, y: 0.6, z: -2.3, heading: Math.PI / 4 + 0.15 };   // inside the East House on the main floor, by the dining table, looking NW to the sunken living room and the fire (owner 2026-12-11)
+const SPAWN = { x: 10.6, y: 1.0, z: -2.3, heading: Math.PI / 4 + 0.15 };   // inside the East House on the main floor, by the dining table, looking NW to the sunken living room and the fire (owner 2026-12-11)
 let colliders = [];                                      // { mesh, box }
 const loader = new GLTFLoader(); loader.setRequestHeader({ 'Cache-Control': 'no-cache' });   // always ask whether the model changed (a 304 if not), so an update shows on the next load
 const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/'); loader.setDRACOLoader(draco);
@@ -266,18 +267,20 @@ canvas.addEventListener('pointerup', ptrEnd); canvas.addEventListener('pointerca
 canvas.addEventListener('wheel', e => { e.preventDefault(); camDist = Math.max(1.2, Math.min(14, camDist * Math.exp(e.deltaY * 0.0012))); }, { passive: false });
 
 // ── moving: walls block (with sliding), floors and stairs carry you, edges drop you ──
-const R = 0.2, STEP = 0.35, ray = new THREE.Raycaster(); ray.firstHitOnly = true;
+const R = 0.2, STEP = 0.38, ray = new THREE.Raycaster(); ray.firstHitOnly = true;
 const UP = new THREE.Vector3(0, 1, 0), DOWN = new THREE.Vector3(0, -1, 0), tmp = new THREE.Vector3(), nrm = new THREE.Vector3();
 let heading = 0, vy = 0, phase = 0, moveAmt = 0;
 function cast(origin, dir, far) { ray.set(origin, dir); ray.far = far; const h = ray.intersectObjects(near, false); return h.length ? h[0] : null; }
 function groundBelow(p) { const h = cast(tmp.set(p.x, p.y + STEP + 0.02, p.z), DOWN, 80); return h ? h.point.y : null; }
+// the tiny house loft is low: duck there instead of bumping your head on the rafters
+let duck = 0; const inLoft = p => p.y > 1.9 && p.x > 0.19 && p.x < 2.89 && p.z < -3.0 && p.z > -5.95 && p.y < 3;
 function slideMove(delta) {
   const p = person.position;
   for (let it = 0; it < 3; it++) {
     const len = delta.length(); if (len < 1e-5) return;
     const dir = delta.clone().divideScalar(len);
     let best = null;
-    for (const h of [0.40, 0.95, 1.55]) {
+    for (const h of inLoft(p) ? [0.40, 0.80] : [0.40, 0.95, 1.55]) {
       const hit = cast(tmp.set(p.x, p.y + h, p.z), dir, len + R);
       if (hit && (!best || hit.distance < best.distance)) best = hit;
     }
@@ -326,7 +329,7 @@ const target = new THREE.Vector3(); let effPitch = 0.30;
 function camDir(yaw, pitch) { return new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)); }
 function clearDist(dir) { const hit = cast(target, dir, camDist + 0.25); return hit ? Math.max(0.15, hit.distance - 0.25) : camDist; }
 function placeCamera(dt) {
-  target.set(person.position.x, person.position.y + 1.45, person.position.z);
+  target.set(person.position.x, person.position.y + 1.45 * (1 - 0.42 * duck), person.position.z);
   const yaw = heading + camYawOff;
   let want = camPitch, bestD = -1;                       // blocked behind? rise up over the obstacle rather than squeeze in
   for (const p of [camPitch, camPitch + 0.4, camPitch + 0.8]) {
@@ -357,7 +360,7 @@ renderer.setAnimationLoop(() => {
     if (g !== null && g >= person.position.y - 0.02) { person.position.y += (g - person.position.y) * Math.min(1, dt * 18); vy = 0; }
     else { vy -= 9.8 * dt; person.position.y += vy * dt; if (g !== null && person.position.y < g) { person.position.y = g; vy = 0; } }
     if (person.position.y < -30) reset();
-    person.rotation.y = heading;
+    person.rotation.y = heading; duck += ((inLoft(person.position) ? 1 : 0) - duck) * Math.min(1, dt * 6); body.scale.y = 1 - 0.38 * duck;
     const m = Math.min(1, Math.abs(speed) / 1.6) + (input.t && !speed ? 0.35 : 0);
     moveAmt += (Math.min(1, m) - moveAmt) * Math.min(1, dt * 8);
     phase += dt * (input.run ? 10.5 : 7) * Math.sign(speed || 1) * Math.max(moveAmt, 0.001);

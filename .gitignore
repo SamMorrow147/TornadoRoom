@@ -2,3 +2,14 @@
 Thumbs.db
 *.log
 .vercel
+scan/
+blender/*.blend
+blender/*.blend1
+blender/renders/
+blender/live/model.glb
+blender/live/version.txt
+tornado-room-explorer.zip
+plan-explorer-src/node_modules
+plan-explorer-src/3d-house/dist/
+plan-explorer-src/3d-house/work/
+plan-explorer-src/explorer/dist/

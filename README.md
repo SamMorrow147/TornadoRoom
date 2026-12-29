@@ -2,7 +2,7 @@
 
 Live construction blueprint and field documentation for a CMU block basement being converted into a tornado shelter (lower level) and utility room / tiny home (upper level).
 
-**Live site → [tornadoroom.vercel.app](https://tornadoroom.vercel.app)**
+**Live site → [tornado-room.vercel.app](https://tornado-room.vercel.app)**
 
 > **PHASE 2 · CABINETRY (Rev 24, 2026-08-05).** Phase 1 (foundation + floor + walls) is built.
 > The app now centers on the next phase: the **cabinet-stair combo** — a storage staircase in the
@@ -17,8 +17,13 @@ Live construction blueprint and field documentation for a CMU block basement bei
 
 | File | Purpose |
 |---|---|
-| `foundation-blueprint.html` | Interactive, to-scale floor plan — parametric geometry engine, layer toggles, self-check |
-| `stair-cabinet-plan.html` | **Phase 2** — cabinet-stairs to the loft: elevations, plan, box breakdown A–I, cut lists (from the Cabinets project) |
+| `index.html` | Front page: links to every page on the site. Add new pages here |
+| `explore/` | Current 3D walk-through |
+| `east-house-blueprint.html` | New house blueprint and framing set (made by `blender/model/east_blueprint.py`) |
+| `main-floor-ideas.html` | Three main floor layouts; B was chosen |
+| `plan-explorer/` | Tom's explorer, 3D house, page and film. Shows our plan of December 29, 2026; only the film is older (December 13). Generated, don't edit by hand |
+| `plan-explorer-src/` | Source of `plan-explorer/`: Tom's package, changed to read our model. After a model change run `tools/update-plan-explorer.sh` |
+| `foundation-blueprint.html` | Interactive, to-scale floor plan — parametric geometry engine, layer toggles, self-check. Phase 2 cabinet-stairs (elevations, plan, box breakdown A–I, cut lists) live on this sheet. |
 | `sill-plate-cutlist.html` | Auto-generated sill plate cut list from the same geometry model |
 | `window-detail.html` | Window rough opening detail / installation reference |
 | `kitchenette-detail.html` | ⚠ SUPERSEDED by the cabinet-stairs — kept for reference |
