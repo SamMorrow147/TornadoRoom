@@ -202,26 +202,116 @@ function animateMan(dt, now, speed, turn) {
 }
 
 // ── the house ──
-const SPAWN = { x: 10.6, y: 1.0, z: -2.3, heading: Math.PI / 4 + 0.15 };   // inside the East House on the main floor, by the dining table, looking NW to the sunken living room and the fire (owner 2026-12-11)
+const SPAWN = { x: 1.59, y: -0.8, z: -36.29, heading: -2.889 };   // on the driveway N of the house, facing it: the rock garden, chimney, front steps and barn ahead (owner 2026-12-30, from his own picture; was inside by the dining table)
 let colliders = [];                                      // { mesh, box }
 const loader = new GLTFLoader(); loader.setRequestHeader({ 'Cache-Control': 'no-cache' });   // always ask whether the model changed (a 304 if not), so an update shows on the next load
 const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/'); loader.setDRACOLoader(draco);
+// doors: every one shut; each opens as you come up to it and shuts behind you. The model says how each leaf moves (blender/model/doors.py):
+// hinge + turn = swings · slide = runs along the wall · roll = a garage door section riding up its track
+let doors = []; const doorMesh = new Set(), byHand = [];
+function hangDoors(root) {
+  const found = [], sets = {}; root.updateMatrixWorld(true); root.traverse(q => { if (q.userData.hinge) found.push(q); });
+  for (const o of found) {
+    const u = o.userData, h = u.hinge, pivot = new THREE.Group(), box = new THREE.Box3().setFromObject(o); pivot.position.set(h[0], h[2], -h[1]); scene.add(pivot); pivot.updateMatrixWorld(true); pivot.attach(o);
+    o.traverse(q => { if (q.isMesh) doorMesh.add(q); });
+    const key = u.set || o.name + doors.length; let d = sets[key]; if (!d) { d = sets[key] = { name: key, box: box.clone(), leaves: [], k: 0, by: !!u.byhand }; doors.push(d); } else d.box.union(box);
+    if (d.by) o.traverse(q => { if (q.isMesh) { q.userData.by = d; byHand.push({ q, d }); } });   // this one waits for your click, and stands in the way until then
+    d.leaves.push({ pivot, home: pivot.position.clone(), turn: u.turn, slide: u.slide, roll: u.roll });
+  }
+}
+const dLine = new THREE.Line3(), dPt = new THREE.Vector3(), dRay = new THREE.Ray();
+function doorWants(d) {
+  const P = person.position, b = d.box;
+  if (d.by) { if (d.open && Math.hypot(Math.max(b.min.x - P.x, 0, P.x - b.max.x), Math.max(b.min.z - P.z, 0, P.z - b.max.z)) > 2.6) d.open = false; return !!d.open; }
+  if (P.y > b.max.y - 0.3 || P.y < b.min.y - 1.1) return false;
+  const gap = Math.hypot(Math.max(b.min.x - P.x, 0, P.x - b.max.x), Math.max(b.min.z - P.z, 0, P.z - b.max.z)); if (gap < (d.k > 0.5 ? 1.9 : 1.5)) return true;
+  if (d.k < 0.3 || gap > 5) return false;                             // still between you and the camera? then it waits
+  const c = camera.position; dRay.origin.copy(c); dRay.direction.set(P.x - c.x, P.y + 1.2 - c.y, P.z - c.z); const L = dRay.direction.length(); if (L < 0.2) return false; dRay.direction.divideScalar(L);
+  return b.distanceToPoint(c) < 0.3 || (dRay.intersectBox(b, dPt) !== null && dPt.distanceTo(c) < L);
+}
+function setDoor(d, e) {
+  for (const l of d.leaves) {
+    if (l.turn !== undefined) l.pivot.rotation.y = l.turn * e;
+    else if (l.slide) l.pivot.position.set(l.home.x + l.slide[0] * e, l.home.y, l.home.z - l.slide[1] * e);
+    else if (l.roll) { const [top, r, run] = l.roll, u = l.home.y + run * e, q = Math.PI / 2 * r;                  // up the track, round the bend, back under the joists
+      if (u <= top) { l.pivot.position.set(l.home.x, u, l.home.z); l.pivot.rotation.z = 0; } else { const a = Math.min((u - top) / r, Math.PI / 2), more = Math.max(0, u - top - q); l.pivot.position.set(l.home.x - r * (1 - Math.cos(a)) - more, top + r * Math.sin(a), l.home.z); l.pivot.rotation.z = a; } }
+  }
+}
+const dSee = new THREE.Raycaster(), dDir = new THREE.Vector3();
+function seePastDoors() {                                      // an open leaf that ends up between you and him steps out of the picture
+  const c = camera.position, P = person.position; dDir.set(P.x - c.x, P.y + 1.45 - c.y, P.z - c.z); const L = dDir.length(); if (L > 0.05) dDir.divideScalar(L);
+  for (const d of doors) if (d.k > 0 || d.hid) { let any = false; for (const l of d.leaves) { let hit = false; if (d.k > 0.2 && L > 0.35) { dSee.set(c, dDir); dSee.near = 0; dSee.far = L; hit = dSee.intersectObject(l.pivot, true).length > 0; } l.pivot.visible = !hit; any = any || hit; } d.hid = any; }
+}
+function swingDoors(dt) {
+  for (const d of doors) {
+    const want = doorWants(d) ? 1 : 0; if (d.k === want) continue; const slow = d.leaves[0].roll ? 0.55 : 1;
+    d.k = CALM.matches ? want : d.k + (want - d.k) * (1 - Math.exp(-dt * (want ? 6 : 3.2) * slow)); if (Math.abs(d.k - want) < 0.002) d.k = want; setDoor(d, d.k);
+  }
+}
+// the ground is an aerial photo, 8 inches to the dot: up close it gets grass and leaf grain so you are not walking on a blur
+function groundUp(o) {
+  if (!o.isMesh || !/^Ground_Photo/.test(o.material.name) || o.material.userData.grain) return; const m = o.material; m.userData.grain = 1;
+  m.onBeforeCompile = sh => {
+    sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = (modelMatrix * vec4(transformed, 1.)).xyz;');
+    sh.fragmentShader = `varying vec3 vWp;
+      float gh(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+      float gn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(gh(i), gh(i + vec2(1, 0)), f.x), mix(gh(i + vec2(0, 1)), gh(i + vec2(1, 1)), f.x), f.y); }
+      ` + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+      { vec2 q = vWp.xz; float d = length(vViewPosition), k = 1. - smoothstep(9., 46., d), kf = 1. - smoothstep(3., 15., d);
+        float a = gn(q * 2.1) * .6 + gn(q * 5.3 + 7.) * .4, b = gn(vec2(q.x * 26. + gn(q * 9.) * 3., q.y * 11.)) * .55 + gn(vec2(q.x * 15., q.y * 41.) + 3.) * .45;
+        float brown = 1. - smoothstep(-.015, .03, diffuseColor.g - diffuseColor.r), leaf = brown * smoothstep(.015, .05, diffuseColor.r - diffuseColor.b); diffuseColor.rgb *= 1. + (a - .5) * .42 * k + (b - .5) * mix(.75, .55, brown) * kf;
+        float kl = leaf * (1. - smoothstep(7., 26., d)); if (kl > .01) { vec2 u = q * 9.5, i0 = floor(u); float m1 = 9., id = 0.; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = i0 + vec2(x, y), o = vec2(gh(g), gh(g + 17.)), r = g + o - u; float an = gh(g + 5.) * 6.28; r = mat2(cos(an), -sin(an), sin(an), cos(an)) * r; r.x *= 1.7; float e = dot(r, r) + gh(g + 31.) * .25; if (e < m1) { m1 = e; id = gh(g + 9.); } }   // one leaf to a cell, each its own brown
+          vec3 lc = id < .3 ? vec3(.62, .58, .55) : id < .62 ? vec3(1.05, .98, .88) : id < .86 ? vec3(1.45, 1.22, .92) : vec3(1.95, 1.22, .62); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * lc * (1.08 - .38 * smoothstep(.12, .75, m1)), kl); }
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.35, 1.12, .62), smoothstep(.60, .78, a) * k * (1. - brown) * .45); }`);
+  };
+  m.customProgramCacheKey = () => 'ground'; m.needsUpdate = true;
+}
+// bark: streaks up a standing trunk, knots and furrows on a log
+function barkUp(o, up) {
+  const m = o.material; if (!m || m.userData.grain || !/^(L_bark|L_dead|L_char|L_straw|L_plank|Bark)/.test(m.name)) return; m.userData.grain = 1; const st = /straw/.test(m.name);
+  m.onBeforeCompile = sh => {
+    sh.vertexShader = 'varying vec3 vBp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vBp = transformed;');
+    sh.fragmentShader = `varying vec3 vBp; float bh(vec3 p){ p = fract(p * vec3(.1031, .1130, .1379)); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
+      float bn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(bh(i), bh(i + vec3(1,0,0)), f.x), mix(bh(i + vec3(0,1,0)), bh(i + vec3(1,1,0)), f.x), f.y), mix(mix(bh(i + vec3(0,0,1)), bh(i + vec3(1,0,1)), f.x), mix(bh(i + vec3(0,1,1)), bh(i + vec3(1,1,1)), f.x), f.y), f.z); }
+      ` + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+      { float k = 1. - smoothstep(6., 34., length(vViewPosition)); if (k > .01) { float a = ${up ? 'bn(vBp * vec3(30., 4., 30.)) * .6 + bn(vBp * vec3(62., 13., 62.)) * .4' : st ? 'bn(vBp * vec3(26., 70., 26.)) * .5 + bn(vBp * vec3(90., 30., 90.)) * .5' : 'bn(vBp * vec3(26., 44., 26.)) * .5 + bn(vBp * 83.) * .5'}; diffuseColor.rgb *= 1. + (smoothstep(.2, .8, a) - .5) * ${/plank/.test(m.name) ? '.3' : up || st ? '1.0' : '.85'} * k; } }`);
+  };
+  m.customProgramCacheKey = () => 'bark' + (up ? 1 : 0) + (st ? 1 : 0) + (/plank/.test(m.name) ? 1 : 0); m.needsUpdate = true;
+}
+// the cooking fire at the fire pit: one flame that always faces you, and one of the lent lights when you are near it
+let flame = null;
+function lightFire(root) {
+  let e = null; root.traverse(o => { if (/^Land_Soft_Embers/.test(nameUp(o))) e = o; }); if (!e) return; const c = new THREE.Box3().setFromObject(e).getCenter(new THREE.Vector3());
+  flame = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.15), new THREE.ShaderMaterial({ uniforms: { t: glowT }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `uniform float t; varying vec2 vUv; float h(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+      float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+      void main(){ vec2 p = vec2((vUv.x - .5) * 2., vUv.y); float w = n(vec2(p.x * 3., p.y * 2.6 - t * 2.4)) * .6 + n(vec2(p.x * 7., p.y * 6. - t * 4.2)) * .4; p.x += (w - .5) * .7 * p.y;
+        float tongue = .55 + .45 * n(vec2(p.x * 3.2 + 4., t * 1.6)), f = (1. - smoothstep(.0, .62 * (1.05 - p.y), abs(p.x))) * (1. - smoothstep(tongue * .45, tongue, p.y + (w - .5) * .35)) * smoothstep(0., .06, p.y);
+        vec3 c = mix(vec3(1., .16, .02), vec3(1., .78, .30), smoothstep(.25, .9, f)); gl_FragColor = vec4(c * f * 1.5, f); }` }));
+  flame.position.set(c.x, c.y + .50, c.z); flame.raycast = () => {}; scene.add(flame);
+}
+const nameUp = o => o.name || (o.parent && o.parent.name) || '';
 const pct = document.getElementById('pct'), bar = document.getElementById('bar');
 loader.load('/explore/model.glb', g => {
   scene.add(g.scene); g.scene.updateMatrixWorld(true);
-  lightUp(g.scene);
-  g.scene.traverse(o => {
-    if (!o.isMesh) return;
+  lightUp(g.scene); g.scene.traverse(o => { if (o.isMesh) { groundUp(o); if (/^Land_/.test(nameUp(o))) barkUp(o, false); } }); lightFire(g.scene);
+  hangDoors(g.scene); const parts = []; g.scene.traverse(o => { if (o.isMesh) parts.push(o); });
+  [...parts, ...doorMesh].forEach(o => {
     const mats = Array.isArray(o.material) ? o.material : [o.material];
     const clear = mats.some(m => m.transparent || m.opacity < 1);
     o.castShadow = !clear; o.receiveShadow = true;
     mats.forEach(m => { if (m.name.startsWith('K_neon_')) return; m.envMapIntensity = m.userData.env0 = clear ? 1.4 : 0.5; envMats.add(m); if (clear) { m.roughness = 0.04; m.metalness = 0; m.depthWrite = false; } });
     o.geometry.computeBoundsTree();
     if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+    if (/^(Garden_(Cucumbers|Tomatoes|Plants|Hose)|Land_Soft_)/.test(nameUp(o))) return;   // leaves and twigs brush past you
+    if (doorMesh.has(o)) return;                                       // doors open for you, so they never block the way
+    const guard = !!(o.userData.guard || (o.parent && o.parent.userData.guard)); if (guard) { mats.forEach(m => m.visible = false); o.castShadow = false; o.userData.guard = 1; }   // the garden fence: open wire to look through, not to walk through
     colliders.push({ mesh: o, clear, box: o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld) });
   });
   pct.textContent = 'Ready';
   person.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  byHand.forEach(({ q, d }) => colliders.push({ mesh: q, clear: false, door: d, box: d.box.clone() }));
   reset(); refreshNear(true);
   document.getElementById('load').style.opacity = 0; setTimeout(() => document.getElementById('load').remove(), 600);
   setTimeout(() => document.getElementById('hint').style.opacity = 0, 9000);
@@ -232,16 +322,19 @@ loader.load('/explore/model.glb', g => {
 fetch('/explore/trees.json', { cache: 'no-cache' }).then(r => r.json()).then(T => loader.load('/explore/trees.glb', g => {
   const byVar = {}; g.scene.traverse(o => { if (o.isMesh) { let n = o; while (n && !/TreeLibExport_/.test(n.name)) n = n.parent; const v = n ? n.name.replace('TreeLibExport_', '') : o.name; (byVar[v] = byVar[v] || []).push(o); } });
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), pos = new THREE.Vector3();
-  T.variants.forEach((v, vi) => { const list = T.trees.filter(t => t[3] === vi); (byVar[v] || []).forEach(src => {
+  const TT = 110, sets = {}; T.trees.forEach(t => { const k = t[3] + ':' + Math.floor(t[0] / TT) + ':' + Math.floor(t[1] / TT); (sets[k] = sets[k] || []).push(t); });   // in 110 m squares, so the ones behind you are not drawn
+  Object.values(byVar).forEach(l => l.forEach(src => barkUp(src, true)));
+  for (const k in sets) { const list = sets[k]; (byVar[T.variants[list[0][3]]] || []).forEach(src => {
     const im = new THREE.InstancedMesh(src.geometry, src.material, list.length);
     list.forEach((t, k) => { const s = t[4] / 15, sxy = t[6] || s; pos.set(t[0], t[2], -t[1]); e.set(0, t[5] * Math.PI / 180, 0); q.setFromEuler(e); sc.set(sxy, s, sxy); m4.compose(pos, q, sc); im.setMatrixAt(k, m4); });
-    scene.add(im); }); });
+    im.computeBoundingSphere(); scene.add(im); }); }
 })).catch(() => {});
 
 // woods undergrowth (tall grass, brush, saplings, logs): instanced in 40 m tiles, each kind drawn only near you
 const ugTiles = [];
 fetch('/explore/undergrowth.json', { cache: 'no-cache' }).then(r => r.json()).then(U => loader.load('/explore/undergrowth.glb', g => {
   const src = {}; g.scene.traverse(o => { if (o.isMesh) { let n = o; while (n && !/UGLibExport_/.test(n.name)) n = n.parent; src[n ? n.name.replace('UGLibExport_', '') : o.name] = o; } });
+  if (src.log) { src.log.material = src.log.material.clone(); src.log.material.name = 'Bark_log'; barkUp(src.log, false); }
   const TS = 40, groups = {};
   U.items.forEach((t, k) => { if (COARSE && t[3] <= 1 && k % 2) return;            // phones: half the grass
     const key = t[3] + ':' + Math.floor(t[0] / TS) + ':' + Math.floor(t[1] / TS); (groups[key] = groups[key] || []).push(t); });
@@ -297,8 +390,9 @@ const HALO_F = `varying vec2 vP; varying float vL; uniform float wide, amt; unif
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }`;
-function halo(P, tint, nrm, wide, amt, off, parent) {      // a soft glow round a bent tube: one quad per straight piece, flat on the wall or turned to face you
-  const pa = [], pb = [], q = [], ix = []; for (let i = 0; i + 1 < P.length; i++) { const a = P[i].clone().add(off), b = P[i + 1].clone().add(off), k = i * 4; for (const c of [[0, 0], [1, 0], [1, 1], [0, 1]]) { pa.push(a.x, a.y, a.z); pb.push(b.x, b.y, b.z); q.push(...c); } ix.push(k, k + 1, k + 2, k, k + 2, k + 3); }
+function halo(P, tint, nrm, wide, amt, off, parent, cut) {      // a soft glow round a bent tube: one quad per straight piece, flat on the wall or turned to face you
+  const pa = [], pb = [], q = [], ix = [], gap = new Set(); if (cut) { let n = 0; for (const c of cut) { n += c; gap.add(n - 1); } }   // cut = points in each stroke: no glow across the jump to the next
+  for (let i = 0, j = 0; i + 1 < P.length; i++) { if (gap.has(i)) continue; const a = P[i].clone().add(off), b = P[i + 1].clone().add(off), k = 4 * j++; for (const c of [[0, 0], [1, 0], [1, 1], [0, 1]]) { pa.push(a.x, a.y, a.z); pb.push(b.x, b.y, b.z); q.push(...c); } ix.push(k, k + 1, k + 2, k, k + 2, k + 3); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pa, 3)); g.setAttribute('pa', new THREE.Float32BufferAttribute(pa, 3)); g.setAttribute('pb', new THREE.Float32BufferAttribute(pb, 3)); g.setAttribute('q', new THREE.Float32BufferAttribute(q, 2)); g.setIndex(ix);
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: HALO_V, fragmentShader: HALO_F, uniforms: { wide: { value: wide }, amt: { value: amt }, tint: { value: tint }, nrm: { value: nrm } }, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
   m.frustumCulled = false; m.raycast = () => {}; m.renderOrder = 3; m.userData.treatAsOpaque = true; parent.add(m); return m;
@@ -325,8 +419,10 @@ function lightUp(root) {
   for (const o of found) {
     if (o.userData.neon) {
       const v = o.userData.neon, P = []; for (let i = 0; i < v.length; i += 3) P.push(new THREE.Vector3(v[i], v[i + 2], -v[i + 1]));
-      const n = { S: [0, 0, -1], N: [0, 0, 1], D: [0, -1, 0] }[o.userData.wall], nv = new THREE.Vector3(...n), c = new THREE.Color(...o.userData.tint), inv = new THREE.Group(); scene.add(inv);
-      if (o.userData.wall !== 'D') halo(P, c, nv, .46, .42, nv.clone().multiplyScalar(-.032), inv); halo(P, c, new THREE.Vector3(), .10, .60, new THREE.Vector3(), inv); o.userData.glow = inv;
+      const n = { S: [0, 0, -1], N: [0, 0, 1], D: [0, -1, 0], W: [1, 0, 0], E: [-1, 0, 0] }[o.userData.wall], nv = new THREE.Vector3(...n), c = new THREE.Color(...o.userData.tint), inv = new THREE.Group(); scene.add(inv);
+      const cut = o.userData.strokes ? [...o.userData.strokes] : null;                                                      // a bar sign: many short strokes, so a small tight glow
+      if (cut) { halo(P, c, nv, .11, .12, nv.clone().multiplyScalar(-.030), inv, cut); halo(P, c, new THREE.Vector3(), .024, .42, new THREE.Vector3(), inv, cut); }
+      else { if (o.userData.wall !== 'D') halo(P, c, nv, .46, .42, nv.clone().multiplyScalar(-.032), inv); halo(P, c, new THREE.Vector3(), .10, .60, new THREE.Vector3(), inv); } o.userData.glow = inv;
       const mid = P.reduce((s, p) => s.add(p), new THREE.Vector3()).divideScalar(P.length).addScaledVector(nv, .45); neonAt.push({ p: mid, c, o, len: P.slice(1).reduce((s, p, i) => s + p.distanceTo(P[i]), 0) });
     } else {
       const b = new THREE.Box3().setFromObject(o), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), pcS = /Office/.test(o.name);
@@ -338,14 +434,15 @@ function lightUp(root) {
 }
 const TV_TINT = [new THREE.Color(.25, .95, .75), new THREE.Color(1, .52, .25), new THREE.Color(.8, .88, 1)], neonRank = [];
 function shine(dt, now) {                                  // called every frame: move the picture on, lend the lights, dim the basement so the neon carries it
-  if (!hemi) return; const p = person.position, below = p.y < -1.3 && p.x > 8.9 && p.x < 21.4 && p.z < -.1 && p.z > -6; if (!CALM.matches) glowT.value += dt;
-  const T = glowT.value; neonOn += ((below ? 1 : 0) - neonOn) * (1 - Math.exp(-dt * 2.5)); hemi.intensity = hemi.userData.full * (1 - .72 * neonOn);
-  if (Math.abs(neonOn - envAt) > .02 || (neonOn < .002 && envAt)) { envAt = neonOn < .002 ? 0 : neonOn; for (const m of envMats) m.envMapIntensity = m.userData.env0 * (1 - .72 * envAt); }
+  if (!hemi) return; const p = person.position, below = p.y < -1.3 && p.x > 3.3 && p.x < 21.4 && p.z < 2.8 && p.z > -6 && (p.x > 8.9 || p.z > -.1); if (!CALM.matches) glowT.value += dt;
+  const T = glowT.value; neonOn += ((below ? 1 : 0) - neonOn) * (1 - Math.exp(-dt * 2.5)); hemi.intensity = hemi.userData.full * (1 - .55 * neonOn);
+  if (Math.abs(neonOn - envAt) > .02 || (neonOn < .002 && envAt)) { envAt = neonOn < .002 ? 0 : neonOn; for (const m of envMats) m.envMapIntensity = m.userData.env0 * (1 - .55 * envAt); }
   for (const s of [...neonAt, ...tv]) { const on = s.o.visible && !(framing && house && house.includes(s.o)); if (s.o.userData.glow.visible !== on) s.o.userData.glow.visible = on; }
   if (neonOn > .02 && below) {                             // the three nearest groups of tubes
     neonRank.length = 0; for (const a of neonAt) { if (!a.o.userData.glow.visible) continue; const d = a.p.distanceTo(p); if (neonRank.every(r => r.a.p.distanceTo(a.p) > 1.7 || r.a.c.equals(a.c) && r.a.p.distanceTo(a.p) > 1.2)) neonRank.push({ a, d }); }
     neonRank.sort((a, b) => a.d - b.d);
-    GLOW.forEach((l, i) => { const r = neonRank[i]; if (!r) return; if (l.userData.a !== r.a && l.intensity > .15 && l.userData.a) { l.intensity *= Math.exp(-dt * 7); return; } l.userData.a = r.a; l.position.copy(r.a.p); l.color.copy(r.a.c); l.intensity += (2.6 * neonOn - l.intensity) * (1 - Math.exp(-dt * 4)); });
+    GLOW.forEach((l, i) => { const r = neonRank[i]; if (!r) return; if (l.userData.a !== r.a && l.intensity > .15 && l.userData.a) { l.intensity *= Math.exp(-dt * 7); return; } l.userData.a = r.a; l.position.copy(r.a.p); l.color.copy(r.a.c); l.intensity += (1.5 * neonOn - l.intensity) * (1 - Math.exp(-dt * 4)); });
+  } else if (flame && flame.position.distanceTo(p) < 22) { const l = GLOW[0], T2 = glowT.value; l.userData.a = null; l.position.copy(flame.position); l.color.setRGB(1, .45, .14); l.intensity = 7 * (.82 + .1 * Math.sin(T2 * 9.1) + .08 * Math.sin(T2 * 14.7 + 1)); flame.rotation.y = Math.atan2(camera.position.x - flame.position.x, camera.position.z - flame.position.z);
   } else GLOW.forEach(l => { l.intensity = l.intensity > .02 ? l.intensity * Math.exp(-dt * 5) : 0; });
   let s0 = null, w = 0; for (const s of tv) { const k = s.o.userData.glow.visible && Math.abs(p.y - s.p.y + 1.2) < 1.4 ? Math.max(0, 1 - Math.max(0, s.p.distanceTo(p) - 6) / 3) : 0; if (k > w) { w = k; s0 = s; } }
   if (s0) { tvLamp.position.copy(s0.p).setX(s0.p.x - .5); tvLamp.target.position.copy(s0.p).setX(s0.p.x + 2); tvLamp.target.updateMatrixWorld();
@@ -361,7 +458,7 @@ function refreshNear(force) {
   if (!force && nearAt.distanceToSquared(person.position) < 4) return;
   nearAt.copy(person.position);
   qbox.setFromCenterAndSize(person.position.clone().add(new THREE.Vector3(0, 2, 0)), new THREE.Vector3(26, 16, 26));
-  near = colliders.filter(c => c.mesh.visible && c.box.intersectsBox(qbox)).map(c => c.mesh);
+  near = colliders.filter(c => c.mesh.visible && !(c.door && c.door.open) && c.box.intersectsBox(qbox)).map(c => c.mesh);
 }
 
 // ── input: arrows, joystick, keyboard ──
@@ -430,9 +527,14 @@ const R = 0.2, STEP = 0.38, ray = new THREE.Raycaster(); ray.firstHitOnly = true
 const UP = new THREE.Vector3(0, 1, 0), DOWN = new THREE.Vector3(0, -1, 0), tmp = new THREE.Vector3(), nrm = new THREE.Vector3();
 let pace = 0, turnV = 0, heading = 0, vy = 0, phase = 0, moveAmt = 0;
 function cast(origin, dir, far) { ray.set(origin, dir); ray.far = far; const h = ray.intersectObjects(near, false); return h.length ? h[0] : null; }
+const FEET = [[0.1, 0], [-0.1, 0], [0, 0.1], [0, -0.1]], bank = new Map();
+const onBank = h => { let b = bank.get(h.object); if (b === undefined) bank.set(h.object, b = /Terrain|Ground|RockBed/.test((nodeOf(h.object) || h.object).name)); return b && Math.abs(h.face.normal.y) > 0.42; };   // a grassy slope (up to ~65°): walk up it
 function groundBelow(p) {
   let from = STEP + 0.02; if (inLoft(p)) { const c = cast(tmp.set(p.x, p.y + 0.06, p.z), UP, STEP); if (c) from = Math.max(0.08, 0.06 + c.distance - 0.03); }   // under the low roof: never step up through it
-  const h = cast(tmp.set(p.x, p.y + from, p.z), DOWN, 80); return h ? h.point.y : null; }
+  const h = cast(tmp.set(p.x, p.y + from, p.z), DOWN, 80); let y = h ? h.point.y : null;
+  if (y === null || y < p.y - 0.12) for (const [a, b] of FEET) { const q = cast(tmp.set(p.x + a, p.y + 0.07, p.z + b), DOWN, 0.19); if (q && q.point.y > (y ?? -1e9) && q.face.normal.y > 0.5) y = q.point.y; }   // a crack or an edge: feet are wider than a line, so he can't drop between two boards
+  if (y > p.y + 0.05 && from > 0.39 && cast(tmp.set(p.x, y + 0.03, p.z), UP, 1.1)) { const q = cast(tmp.set(p.x, p.y + 0.05, p.z), DOWN, 80); if (q) y = q.point.y; }                    // only step up where he fits: a slatted screen or a bookcase is no ladder
+  return y; }
 // the tiny house loft is low: duck there instead of bumping your head on the rafters
 let duck = 0; const inLoft = p => p.y > 1.9 && p.x > 0.19 && p.x < 2.89 && p.z < -3.0 && p.z > -5.95 && p.y < 3;
 function slideMove(delta) {
@@ -441,9 +543,9 @@ function slideMove(delta) {
     const len = delta.length(); if (len < 1e-5) return;
     const dir = delta.clone().divideScalar(len);
     let best = null;
-    for (const h of inLoft(p) ? [0.40, 0.80] : [0.40, 0.95, 1.55]) {
+    for (const h of inLoft(p) ? [0.40, 0.80] : [0.40, 0.65, 0.95, 1.25, 1.55]) {
       const hit = cast(tmp.set(p.x, p.y + h, p.z), dir, len + R);
-      if (hit && (!best || hit.distance < best.distance)) best = hit;
+      if (hit && !(h < 0.5 && onBank(hit)) && (!best || hit.distance < best.distance)) best = hit;
     }
     if (!best) { p.add(delta); return; }
     const allowed = Math.max(0, best.distance - R); p.addScaledVector(dir, allowed);
@@ -451,6 +553,46 @@ function slideMove(delta) {
     if (nrm.lengthSq() < 1e-6) return; nrm.normalize(); if (nrm.dot(dir) > 0) nrm.negate();
     delta = dir.multiplyScalar(len - allowed); delta.addScaledVector(nrm, -delta.dot(nrm));
   }
+}
+// ── never stuck: he remembers where he has stood; if he is walking and getting nowhere, and there really is no way out, he goes back there ──
+const crumbs = []; let pushT = 0, orbitT = 0; const pushAt = new THREE.Vector3(), orbitAt = new THREE.Vector3();
+const cramped = p => !inLoft(p) && !!cast(tmp.set(p.x, p.y + 0.6, p.z), UP, 1.1);           // something solid lower than his head
+function* tryWaysOut(p0) {                                                                      // every way out on foot, up to 2.4 m off; true = there is none
+  const G = 0.3, p = p0.clone(), seen = new Set(['0,0']), Q = [[0, 0, p.clone()]], P = person.position, keep = new THREE.Vector3(), b = new THREE.Box3().setFromCenterAndSize(p, new THREE.Vector3(6.4, 9, 6.4));
+  const mine = colliders.filter(c => c.mesh.visible && c.box.intersectsBox(b)).map(c => c.mesh); let n = 0;
+  while (Q.length) {
+    if (n++ > 220) return false;
+    const [i, j, at] = Q.shift(), was = near; keep.copy(P); near = mine; let out = false;
+    for (let k = 0; k < 8 && !out; k++) {
+      const a = k * Math.PI / 4, dx = Math.round(Math.cos(a) * 1.2), dz = Math.round(Math.sin(a) * 1.2), key = (i + dx) + ',' + (j + dz); if (seen.has(key)) continue;
+      P.copy(at); slideMove(new THREE.Vector3(p.x + (i + dx) * G - at.x, 0, p.z + (j + dz) * G - at.z));
+      if (Math.hypot(P.x - p.x - (i + dx) * G, P.z - p.z - (j + dz) * G) > 0.14) continue;
+      const g = groundBelow(P); if (g === null) continue; P.y = g; seen.add(key);
+      if (Math.hypot(P.x - p.x, P.z - p.z) > 2.2 && !cramped(P)) out = true; else Q.push([i + dx, j + dz, P.clone()]);
+    }
+    P.copy(keep); near = was; if (out) return false; yield;
+  }
+  return true;
+}
+function shutIn(p) { const g = tryWaysOut(p); let r; do r = g.next(); while (!r.done); return r.value; }
+function setFree() {
+  const from = person.position.clone(); let to = null;
+  while (crumbs.length && !to) { const c = crumbs.pop(); if (c.distanceTo(from) > 0.8 && !shutIn(c)) to = c; }
+  if (to) { if (!CALM.matches) glide = { pos: camera.position.clone(), q: camera.quaternion.clone(), fov: camera.fov, t: 0, dur: 0.5 }; person.position.copy(to); vy = 0; pace = 0; camCut = true; refreshNear(true); } else reset();
+  pushT = orbitT = 0; pushAt.copy(person.position); orbitAt.copy(person.position); toast('Got you unstuck');
+}
+let search = null, lowT = 0; const searchAt = new THREE.Vector3(), okAt = new THREE.Vector3(1e9, 0, 0);
+function watchStuck(dt, moving) {
+  const p = person.position, last = crumbs[crumbs.length - 1];
+  if (vy === 0 && (!last || last.distanceTo(p) > 0.6) && !cramped(p)) { crumbs.push(p.clone()); if (crumbs.length > 60) crumbs.shift(); }
+  if (pushAt.distanceTo(p) > 0.25) { pushAt.copy(p); pushT = 0; } if (orbitAt.distanceTo(p) > 2) { orbitAt.copy(p); orbitT = 0; lowT = 0; }
+  if (search) {                                                                                  // a few milliseconds a frame, so you never feel it
+    const t0 = performance.now(); let r; do r = search.next(); while (!r.done && performance.now() - t0 < 3);
+    if (r.done) { search = null; if (!r.value) okAt.copy(searchAt); else if (searchAt.distanceTo(p) < 2.2) return setFree(); }
+  }
+  if (!moving) return; pushT += dt; orbitT += dt;
+  if (orbitT > 1) { const h = cramped(p) && cast(tmp.set(p.x, p.y + 0.6, p.z), UP, 1.1); lowT = h && /WrapPorch|Deck|Ramp|Porch/.test((nodeOf(h.object) || h.object).name) ? lowT + dt : 0; if (lowT > 2) { lowT = 0; return setFree(); } }   // crawling about under the ramp or a deck
+  if (!search && (pushT > 0.9 || orbitT > 5)) { pushT = orbitT = 0; if (okAt.distanceTo(p) > 0.4) { search = tryWaysOut(p); searchAt.copy(p); } }
 }
 function reset() {
   const y0 = SPAWN.y ?? 40;                                         // indoors: look for the floor from just above it, not from the roof
@@ -473,7 +615,7 @@ function castIn(list, o, dir, far) {                              // boxes first
   for (const [q, m] of L) { if (best && q > best.distance) break; pickRay.far = best ? best.distance : far; const h = pickRay.intersectObject(m, false)[0]; if (h && (!best || h.distance < best.distance)) best = h; }
   return best;
 }
-function listNear(p, r) { const b = new THREE.Box3().setFromCenterAndSize(p, new THREE.Vector3(2 * r, 60, 2 * r)); return colliders.filter(c => c.mesh.visible && c.box.intersectsBox(b)); }
+function listNear(p, r) { const b = new THREE.Box3().setFromCenterAndSize(p, new THREE.Vector3(2 * r, 60, 2 * r)); return colliders.filter(c => c.mesh.visible && !(c.door && c.door.open) && c.box.intersectsBox(b)); }
 const closeBox = new THREE.Box3();
 const RING = Array.from({ length: 10 }, (_, k) => new THREE.Vector3(Math.cos(k * Math.PI / 5), 0, Math.sin(k * Math.PI / 5)));
 function standAt(q, list) {                                    // the floor under q, if a person fits there
@@ -504,8 +646,14 @@ function spotAt(cx, cy) {
 const CALM = matchMedia('(prefers-reduced-motion: reduce)');
 let glide = null, toastT = 0;
 function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.style.opacity = 1; clearTimeout(toastT); toastT = setTimeout(() => el.style.opacity = 0, 1600); }
+function handDoor(cx, cy) {                                     // a door you open yourself, clicked from close by with nothing in front of it
+  if (!byHand.length) return null; ndc.set(cx / innerWidth * 2 - 1, 1 - cy / innerHeight * 2); pickRay.setFromCamera(ndc, camera); pickRay.far = 9;
+  const h = pickRay.intersectObjects(byHand.map(b => b.q), false)[0]; if (!h || h.point.distanceTo(person.position) > 3.6) return null;
+  const w = castIn(colliders.filter(c => c.mesh.visible && !c.clear && !c.door), pickRay.ray.origin.clone(), pickRay.ray.direction.clone(), h.distance - 0.05); return w ? null : h.object.userData.by;
+}
 function jumpTo(cx, cy) {
-  if (!colliders.length) return; const s = spotAt(cx, cy); if (!s) return toast('No place to stand there');
+  if (!colliders.length) return; const hd = handDoor(cx, cy); if (hd) { hd.open = !hd.open; hideHint(); refreshNear(true); return; }
+  const s = spotAt(cx, cy); if (!s) return toast('No place to stand there');
   const far = s.p.distanceTo(person.position); hideHint(); hold = null; setStop(-1); ring.visible = false; hover = null;
   if (!CALM.matches) glide = { pos: camera.position.clone(), q: camera.quaternion.clone(), fov: camera.fov, t: 0, dur: 0.35 + Math.min(0.45, far * 0.015) };
   person.position.copy(s.p); vy = 0; pace = 0; heading = Math.atan2(-s.dir.x, -s.dir.z); camYawOff = 0; pitchOff = 0; camCut = true; refreshNear(true);
@@ -516,6 +664,7 @@ ring.visible = false; scene.add(ring); let ringT = 0;
 function updateRing(now) {
   if (!hover) { ring.visible = false; canvas.style.cursor = ''; return; }
   if (!hover.dirty || now - ringT < 70) return; ringT = now; hover.dirty = false;
+  const hd = handDoor(hover.x, hover.y); canvas.title = hd ? (hd.open ? 'Click to close' : 'Click to open') : ''; if (hd) { ring.visible = false; canvas.style.cursor = 'pointer'; return; }
   const s = spotAt(hover.x, hover.y); ring.visible = !!s; canvas.style.cursor = s ? 'pointer' : '';
   if (s) { ring.position.copy(s.p); ring.position.y += 0.03; ring.scale.setScalar(Math.max(1, s.p.distanceTo(camera.position) / 9)); }
 }
@@ -524,8 +673,10 @@ function updateRing(now) {
 const E = o => ({ eyes: true, lift: 0.03, ...o });                  // indoors: through your own eyes, until you move
 const VIEWS = [
   ['Outside', [
-    ['Front steps and ramp', 2.6, 13.8, -1, 158, { side: 1.3 }], ['Rock garden', 9.4, 17.4, -1.5, 138, { side: 1.2 }], ['Deck to the barn', -1.2, 6.3, .3, 180, { side: 0.7 }],
-    ['Whole house, south side', 7, -17.5, -2, -14, { back: 7, side: 2.4, lift: 0.08 }], ['Patio kitchen', 24.0, -1.3, -2.4, 160, E({ fov: 66 })]]],
+    ['Front steps and ramp', 2.6, 13.8, -1, 158, { side: 1.3 }], ['Front door', 0.3, 8.9, .3, -117, { side: 0.9 }], ['Rock garden', 9.4, 17.4, -1.5, 138, { side: 1.2 }], ['Deck to the barn', -1.2, 6.3, .3, 180, { side: 0.7 }],
+    ['Whole house, south side', 7, -17.5, -2, -14, { back: 7, side: 2.4, lift: 0.08 }], ['Patio kitchen', 24.0, -1.3, -2.4, 160, E({ fov: 66 })],
+    ['Garden', 32.0, 17.9, -2.6, -100, { back: 3.2, side: 1.0, lift: 0.22 }], ['Garden patio and tub', 38.7, 19.6, -2.8, -4, { side: 1.0, lift: 0.18 }],
+    ['Fire pit', -12.6, -27.6, -.7, 168, { back: 3.6, side: 1.5, lift: 0.2 }], ['Swing and old foundation', -19.0, -27.0, -.5, 102, { back: 3.4, side: 1.0 }], ['Leaning trunk', -13.6, -6.6, -1, -52, { side: 1.0 }], ['In the woods', -36.0, -36.0, .1, 72, { side: 1.0, lift: 0.12 }]]],
   ['Main floor', [
     ['Fire and sunken living', 7.7, 3.4, .3, 32, E()], ['Kitchen', 12.8, 2.7, .3, 62, E()], ['Living room', 15.9, 5.3, .3, -118, E({ lift: 0.1 })], ['TV wall', 18.2, 3.0, .3, 62, E()], ['Pool table', 13.0, 1.9, .3, 128, E({ lift: 0.12 })],
     ['Mudroom', 6.8, -2.2, .3, 62, E()], ['Greenhouse', 2.6, -0.4, .3, 150, E({ lift: 0.12 })], ['Tiny house', 1.5, .8, .3, 2, E()]]],
@@ -533,7 +684,7 @@ const VIEWS = [
     ['Open living', 5.4, 0.2, 3.1, 4, E()], ['Office', 5.6, 1.5, 3.1, 155, E()], ['Room over the fire', 6.0, 4.9, 3.1, 10, E()], ['Master bedroom', 6.8, -1.9, 3.1, -38, E({ lift: 0.08 })],
     ['Dressing room and tub', 11.6, 2.4, 3.1, 180, E()], ['Master bath', 12.6, 3.0, 3.1, 66, E()], ['East bedroom', 20.4, 4.4, 3.1, 138, E({ lift: 0.08 })]]],
   ['Basement', [
-    ['Art studio', 9.9, 1.6, -2.3, -80, E()], ['Paint wall', 15.4, 2.15, -2.3, -160, E({ lift: 0.1 })]]]
+    ['Art studio', 9.9, 1.6, -2.3, -80, E()], ['Paint wall', 15.4, 2.15, -2.3, -160, E({ lift: 0.1 })], ['Basement bar', 9.2, -1.5, -2.3, 90, E()]]]
 ];
 const STOPS = VIEWS.flatMap(([, L]) => L); let stopAt = -1;
 const vBtn = document.getElementById('viewsBtn'), vPan = document.getElementById('views'), stopEl = document.getElementById('stop'), fadeEl = document.getElementById('fade');
@@ -573,7 +724,7 @@ frBtn.onclick = () => {
   }, undefined, () => { frBtn.textContent = 'Framing'; });
 };
 if (/[?&]framing/.test(location.search)) setTimeout(() => frBtn.click(), 1500);
-if (/debug/.test(location.search)) window.__tr = { snap(x, y, z, tx, ty, tz, f = 70) { camera.position.set(x, z, -y); camera.lookAt(tx, tz, -ty); camera.fov = f; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); if (composer) composer.render(); else renderer.render(scene, camera); return canvas.toDataURL('image/jpeg', .9); }, setFraming, get frame() { return frame; }, person, get heading() { return heading; }, set heading(v) { heading = v; }, reset, cast, refreshNear, spotAt, isFloor, nodeOf, castIn, goView, STOPS, camera, colliders, get man() { return man; }, BONE, get cam() { return { d: camD, pitch: camP, fov: camera.fov, eyes, room }; }, get near() { return near; }, THREE };   // ?debug: position readout for testing
+if (/debug/.test(location.search)) window.__tr = { slideMove, groundBelow, standAt, listNear, shutIn, cramped, get doors() { return doors; }, setDoor, swingDoors, snap(x, y, z, tx, ty, tz, f = 70) { camera.position.set(x, z, -y); camera.lookAt(tx, tz, -ty); camera.fov = f; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); if (composer) composer.render(); else renderer.render(scene, camera); return canvas.toDataURL('image/jpeg', .9); }, setFraming, get frame() { return frame; }, person, get heading() { return heading; }, set heading(v) { heading = v; }, reset, cast, refreshNear, spotAt, isFloor, nodeOf, castIn, goView, STOPS, camera, colliders, get man() { return man; }, BONE, get cam() { return { d: camD, pitch: camP, fov: camera.fov, eyes, room }; }, get near() { return near; }, THREE };   // ?debug: position readout for testing
 
 // ── camera: over the right shoulder, on one smooth arm ──
 // everything is eased (where he is, which way he faces, height, arm length, shoulder offset, lens), so nothing jumps · small things (stools, lamps, railings, posts) never push it
@@ -582,7 +733,7 @@ const target = new THREE.Vector3(), WIDE = () => camera.aspect < 0.8 ? 14 : 0;
 let camD = 3, camV = 0, camP = 0.14, camF = 60, camW = 3, side = 0.4, tip = 0, headS = 0, eyes = false, eyeT = 0, eyeK = 0, camCut = true, room = { inside: false, open: 10 }, roomT = 0;
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 function camDir(yaw, pitch) { return new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)); }
-const SEE_PAST = /rail|baluster|pendant|light|lamp|stool|chair|easel|twig|plant|herb|post|picket|cable|faucet|curtain|rod/i, camSkip = new Map();
+const SEE_PAST = /rail|baluster|pendant|light|lamp|stool|chair|easel|twig|Land_Soft|plant|herb|post|picket|cable|faucet|curtain|rod|garden_(?!shed|raised)/i, camSkip = new Map();
 function camBlocks(m) {                                        // does this piece push the camera in? walls, floors, roofs, big cupboards do; small or thin things don't
   let b = camSkip.get(m); if (b === undefined) { const n = nodeOf(m), q = colliders.find(c => c.mesh === m).box, w = q.max.x - q.min.x, d = q.max.z - q.min.z; b = !SEE_PAST.test((n && n.name) || m.name || '') && !(w < 0.45 && d < 0.45); camSkip.set(m, b); }
   return b;
@@ -653,7 +804,7 @@ function frameStep(now, draw) {
     const g = groundBelow(person.position);
     if (g !== null && g >= person.position.y - 0.02) { person.position.y += (g - person.position.y) * Math.min(1, dt * 18); vy = 0; }
     else { vy -= 9.8 * dt; person.position.y += vy * dt; if (g !== null && person.position.y < g) { person.position.y = g; vy = 0; } }
-    if (person.position.y < -30) reset();
+    if (person.position.y < -30) reset(); watchStuck(dt, !!input.f);
     person.rotation.y = heading; duck += ((inLoft(person.position) ? 1 : 0) - duck) * Math.min(1, dt * 6); body.scale.y = 1 - 0.38 * duck;
     if (man) { person.updateMatrixWorld(true); animateMan(dt, now, speed, input.t); }
     else {
@@ -666,7 +817,7 @@ function frameStep(now, draw) {
     }
     placeCamera(dt, now); updateRing(now);
   }
-  shine(dt, now);
+  shine(dt, now); swingDoors(dt); seePastDoors();
   if (now - ugAt > 400) { ugAt = now; updateUndergrowth(person.position); }
   sun.target.position.copy(person.position); sun.position.copy(person.position).addScaledVector(SUN_DIR, 80);   // the shadow box follows you
   if (draw) { if (composer) composer.render(); else renderer.render(scene, camera); }
