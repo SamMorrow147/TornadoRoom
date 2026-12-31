@@ -24,6 +24,12 @@
 <meta name="twitter:title" content="Explore the plan · Tornado Room">
 <meta name="twitter:description" content="Take a short guided tour, or walk around the house, the garden and the woods on your own.">
 <meta name="twitter:image" content="https://tornado-room.vercel.app/explore/share.jpg?v=1">
+<script>
+  // Google Analytics: only on the live site, so previews and tests are never counted.
+  (function () { var GA_ID = 'G-2DCWLM5CTX'; if (!GA_ID || location.hostname !== 'tornado-room.vercel.app') return;
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', GA_ID);
+    var t = document.createElement('script'); t.async = true; t.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(t); })();
+</script>
 <style>
   :root { --sky:#b7c9dc; --ink:#f4f2ee; --pad:rgba(24,26,30,.38); --pad-on:rgba(24,26,30,.62); --edge:rgba(255,255,255,.55); }
   html, body { margin:0; height:100%; background:var(--sky); overflow:hidden; overscroll-behavior:none;
@@ -85,17 +91,20 @@
   #hello h1 { margin:0 0 4px; font-size:24px; line-height:1.2; font-weight:700; } #hello p { margin:0 0 16px; text-wrap:balance; font-size:15px; opacity:.9; }
   #hello .row { display:flex; gap:10px; } #hello button { flex:1; min-height:50px; border-radius:14px; font:inherit; font-size:16px; font-weight:600; cursor:pointer; border:1px solid var(--edge); background:rgba(255,255,255,.08); color:var(--ink); padding:8px 10px; }
   #hello button.go { background:#f4c430; border-color:#f4c430; color:#14261b; } #hello small { font-weight:500; opacity:.8; }
-  #cap { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:4; width:min(620px, calc(100% - 20px)); box-sizing:border-box; padding:14px 16px 10px;
-    background:rgba(20,26,24,.80); border:1px solid rgba(255,255,255,.24); border-radius:18px; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
-  #cap h2 { margin:0 0 3px; font-size:18px; line-height:1.25; font-weight:700; } #cap p { margin:0; font-size:15px; line-height:1.42; min-height:2.84em; }
-  #cap .bars { display:flex; gap:3px; margin-bottom:10px; } #cap .bars i { flex:1; height:3px; border-radius:2px; background:rgba(255,255,255,.25); overflow:hidden; } #cap .bars i b { display:block; height:100%; width:0; background:#f4c430; }
-  #cap .row { display:flex; align-items:center; gap:4px; margin-top:6px; } #cap button { border:0; background:none; color:var(--ink); font:inherit; font-size:14px; font-weight:600; min-width:44px; height:44px; border-radius:12px; cursor:pointer; display:grid; place-items:center; padding:0 10px; }
-  #cap button svg { width:22px; height:22px; fill:currentColor; } #cap button:hover { background:rgba(255,255,255,.14); } #cap .n { font-size:13px; opacity:.75; margin-left:6px; } #cap .end { margin-left:auto; }
+  #cap { position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:4; width:min(560px, calc(100% - 16px)); box-sizing:border-box; padding:0 4px 8px 14px; color:#111a15;
+    background:rgba(255,255,255,.58); border:1px solid rgba(255,255,255,.55); border-radius:14px; -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3);
+    display:grid; grid-template-columns:1fr auto; align-items:center; overflow:hidden; }
+  #cap .txt { display:contents; } #cap h2 { margin:0; font-size:15px; line-height:1.2; font-weight:700; } #cap p { grid-column:1 / -1; margin:-4px 10px 0 0; font-size:13px; line-height:1.35; min-height:2.7em; text-wrap:pretty; }
+  #cap .bars { grid-column:1 / -1; display:flex; gap:2px; margin:0 -4px 0 -14px; } #cap .bars i { flex:1; height:3px; background:rgba(17,26,21,.16); overflow:hidden; } #cap .bars i b { display:block; height:100%; width:0; background:#2c6b45; }
+  #cap .row { display:flex; align-items:center; grid-column:2; grid-row:2; } #cap button { border:0; background:none; color:inherit; font:inherit; font-size:13px; font-weight:600; min-width:44px; height:44px; border-radius:10px; cursor:pointer; display:grid; place-items:center; padding:0 10px; white-space:nowrap; }
+  #cap button svg { width:19px; height:19px; fill:currentColor; } #cap button:hover { background:rgba(17,26,21,.08); } #cap .n { font-size:12px; margin:0 6px; }
   #hello[hidden], #cap[hidden] { display:none; }
-  #hello button:focus-visible, #cap button:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  #hello button:focus-visible { outline:3px solid #fff; outline-offset:2px; } #cap button:focus-visible { outline:2px solid #111a15; outline-offset:-4px; }
   body.hello #pad, body.hello #hint, body.hello #tools, body.tour #pad, body.tour #hint, body.tour #tools, body.tour #stop, body.tour #views { display:none; }
+  @media (max-width:520px) { #cap .n { display:none; } #cap:not(.last) .end { font-size:0; padding:0; place-content:center; } #cap:not(.last) .end::before { content:''; width:15px; height:15px; background:linear-gradient(45deg, transparent 45%, currentColor 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, currentColor 45% 55%, transparent 55%); } #cap.last [data-t=play], #cap.last [data-t=next] { display:none; } }
+  @media (max-width:350px) { #cap button { min-width:40px; padding:0; } #cap h2 { font-size:14px; } }
   @media (max-width:360px) { #hello .row { flex-direction:column; } }
-  @media (orientation:landscape) and (max-height:520px) { #cap { left:calc(12px + env(safe-area-inset-left)); transform:none; width:min(400px, 52%); padding:10px 12px 6px; } #cap h2 { font-size:16px; } #cap p { font-size:14px; } #hello { bottom:10px; padding:12px 16px; } #hello p { margin-bottom:10px; } }
+  @media (orientation:landscape) and (max-height:520px) { #cap { left:calc(10px + env(safe-area-inset-left)); bottom:calc(8px + env(safe-area-inset-bottom)); transform:none; width:min(420px, 54%); } #cap .n { display:none; } #hello { bottom:10px; padding:12px 16px; } #hello p { margin-bottom:10px; } }
 </style>
 </head>
 <body>
@@ -106,7 +115,7 @@
 <div id="views" hidden></div>
 <div id="stop" hidden><button type="button" aria-label="Previous view">‹</button><span></span><button type="button" aria-label="Next view">›</button></div>
 <div id="hello" hidden><h1>Come see the plan</h1><p>A red house, a garden and the woods, all in 3D.</p><div class="row"><button type="button" class="go">Take the tour<br><small>about 3½ minutes</small></button><button type="button" class="own">Look around<br><small>on my own</small></button></div></div>
-<div id="cap" hidden role="region" aria-label="Tour"><div class="bars" aria-hidden="true"></div><div aria-live="polite"><h2></h2><p></p></div>
+<div id="cap" hidden role="region" aria-label="Tour"><div class="bars" aria-hidden="true"></div><div class="txt" aria-live="polite"><h2></h2><p></p></div>
   <div class="row"><button type="button" data-t="back" aria-label="Previous stop"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.500 12z"/></svg></button><button type="button" data-t="play" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><button type="button" data-t="next" aria-label="Next stop"><svg viewBox="0 0 24 24"><path d="M15.500 5H18v14h-2.500zM4 5l10.500 7L4 19z"/></svg></button><span class="n"></span><button type="button" class="end" data-t="end">End tour</button></div></div>
 <div id="toast" role="status"></div><div id="fade"></div>
 <div id="hint">Click or tap any spot to jump there · drag to look around · hold an arrow, or use the arrow keys, to walk</div>
@@ -480,7 +489,7 @@ function lightUp(root) {
 const TV_TINT = [new THREE.Color(.25, .95, .75), new THREE.Color(1, .52, .25), new THREE.Color(.8, .88, 1)], neonRank = [];
 function shine(dt, now) {                                  // called every frame: move the picture on, lend the lights, dim the basement so the neon carries it
   if (!hemi) return; const p = person.position, below = p.y < -1.3 && p.x > 3.3 && p.x < 21.4 && p.z < 2.8 && p.z > -6 && (p.x > 8.9 || p.z > -.1); if (!CALM.matches) glowT.value += dt;
-  const T = glowT.value; neonOn += ((below ? 1 : 0) - neonOn) * (1 - Math.exp(-dt * 2.5)); hemi.intensity = hemi.userData.full * (1 - .55 * neonOn);
+  const T = glowT.value; neonOn += ((below ? (p.x > 3.3 && p.x < 13 && p.z > .1 && p.z < 2.9 ? .3 : 1) : 0) - neonOn) * (1 - Math.exp(-dt * 2.5)); hemi.intensity = hemi.userData.full * (1 - .55 * neonOn);
   if (Math.abs(neonOn - envAt) > .02 || (neonOn < .002 && envAt)) { envAt = neonOn < .002 ? 0 : neonOn; for (const m of envMats) m.envMapIntensity = m.userData.env0 * (1 - .55 * envAt); }
   for (const s of [...neonAt, ...tv]) { const on = s.o.visible && !(framing && house && house.includes(s.o)); if (s.o.userData.glow.visible !== on) s.o.userData.glow.visible = on; }
   if (neonOn > .02 && below) {                             // the three nearest groups of tubes
@@ -730,7 +739,7 @@ const VIEWS = [
     ['Open living', 5.4, 0.2, 3.1, 4, E()], ['Office', 5.6, 1.5, 3.1, 155, E()], ['Room over the fire', 6.0, 4.9, 3.1, 10, E()], ['Master bedroom', 6.8, -1.9, 3.1, -38, E({ lift: 0.08 })],
     ['Dressing room and tub', 11.6, 2.4, 3.1, 180, E()], ['Master bath', 12.6, 3.0, 3.1, 66, E()], ['East bedroom', 20.4, 4.4, 3.1, 138, E({ lift: 0.08 })]]],
   ['Basement', [
-    ['Art studio', 9.9, 1.6, -2.3, -80, E()], ['Paint wall', 15.4, 2.15, -2.3, -160, E({ lift: 0.1 })], ['Basement bar', 9.2, -1.5, -2.3, 90, E()]]]
+    ['Art studio', 9.9, 1.6, -2.3, -80, E()], ['Paint wall', 15.4, 2.15, -2.3, -160, E({ lift: 0.1 })], ['Neon signs', 12.2, 1.9, -2.3, 8, E()], ['Storage room', 10.6, -1.3, -2.3, 90, E()]]]
 ];
 const STOPS = VIEWS.flatMap(([, L]) => L); let stopAt = -1;
 const vBtn = document.getElementById('viewsBtn'), vPan = document.getElementById('views'), stopEl = document.getElementById('stop'), fadeEl = document.getElementById('fade');
@@ -793,9 +802,9 @@ const TOUR = [
   { t: 'The second bedroom', p: 'The first one has its own desk by the window and plenty of room for clothes.', z: 2.9, walk: [[14.0, 5.42, 1.3], [14.66, 5.4, 1.0], [14.32, 4.2, 1.0], [14.25, 3.0], [15.1, 1.35]], v: 1.7, back: 1.1, face: 60, after: 4, look: 6, fov: 72, shot: [[[14.2, 3.4, 4.55], [14.9, .8, 3.6]], [[14.0, 2.7, 4.55], [15.6, 1.2, 3.6]], [[13.72, 2.05, 4.55], [16.1, 1.75, 3.6]]] },
   { t: 'The third bedroom', p: 'At the end of the hall is a big corner bedroom, with windows on three sides, a desk and a chair by the glass.', z: 2.9, stay: 2, walk: [[14.7, 2.45], [14.3, 3.5], [14.25, 4.6], [14.8, 5.25], [17.1, 5.25], [18.4, 5.15, 2], [19.1, 4.62, 1.6], [19.9, 4.4, 1.8], [20.15, 3.6], [20.15, 2.4]], v: 2.3, back: 1.4, shut: [18.65, 3.85], face: 25, after: 8, look: 7, fov: 70, shot: [[[19.3, 4.5, 4.55], [20.3, 1.6, 3.7]], [[20.0, 4.4, 4.55], [19.3, 1.2, 3.6]], [[20.4, 4.1, 4.55], [18.5, 1.6, 3.6]]] },
   { t: 'Down to the basement', p: 'Now back down the hall, down the stairs, around the corner, and down one more flight to the basement.', z: 2.9, shut: [18.65, 3.85], back: 1.7, walk: [[19.4, 4.5, 2], [18.5, 5.2, 1.5], [17.1, 5.25, 2.2], [5.6, 5.3], [4.8, 5.95, 2.4], [3.95, 6.1, 2.2], [3.85, 5.2, 2.2], [3.85, 2.1, 2.2], [4.5, 1.7], [8.1, 1.65], [8.3, .85, 2.2], [4.5, .8, 2.1]], v: 3.6, stay: 1, flow: true },
-  { t: 'The basement bar', p: 'First stop down here is the bar, lit up by old neon beer signs.', z: -2.5, walk: [[4.4, 1.45, 1.8], [5.3, 1.75], [9.5, 1.65], [10.3, .5, 2], [9.3, -.55, 1.7], [6.7, -.6, 1.5]], v: 2.4, after: 5, look: 6, shot: [[[9.6, -.3, -.95], [4.0, -1.8, -1.5]], [[8.6, -1.0, -.95], [4.0, -1.6, -1.4]], [[8.3, -1.35, -.95], [4.2, -1.0, -1.3]]] },
-  { t: 'The art studio', p: 'Next door is an art studio, with work tables, easels, flat files, and a whole wall of spray paint.', z: -2.5, walk: [[9.4, -.5], [10.6, .6], [11.6, 1.2], [18.0, 1.6, 1.7]], v: 2.0, after: 3, look: 8, shot: [[[11.6, 1.1, -.9], [15.6, 3.4, -1.6]], [[14.0, 2.0, -.9], [16.0, .4, -1.4]], [[16.4, 1.9, -.9], [19.6, 3.4, -1.6]]] },
-  { t: 'The outdoor kitchen', p: 'Straight outside is a covered patio with a grill, a smoker and its own bar. Those stairs run up to the porch.', z: -2.5, walk: [[21.4, 1.65], [22.9, 1.3], [23.4, -.6], [23.3, -3.1]], v: 1.9, after: 3, look: 6, shot: [[[23.0, 1.3, -.9], [22.8, -5, -1.5]], [[22.4, -.4, -.8], [22.4, -5.6, -1.6]], [[22.0, -1.7, -.8], [20.4, -5.2, -1.4]]] },
+  { t: 'The storage room', p: 'First, a big storage room, with shelves on three walls, a chest freezer and a counter with a sink.', z: -2.5, walk: [[4.4, 1.45, 1.8], [5.3, 1.75], [9.5, 1.65], [10.6, .6, 2], [9.9, -1.1, 1.7], [7.6, -1.15, 1.5]], v: 2.4, after: 5, look: 5.5, face: -60, shot: [[[10.9, -.2, -.9], [5.0, -1.9, -1.5]], [[10.4, -1.0, -.9], [4.4, -1.6, -1.45]], [[9.9, -1.75, -.9], [3.8, -1.1, -1.4]]] },
+  { t: 'The art studio', p: 'The main room is an art studio, with neon beer signs, big work tables, easels and a wall of spray paint.', z: -2.5, stay: 2, walk: [[9.3, -.75], [10.7, .35], [11.6, 1.3], [18.0, 1.6, 1.5]], v: 2.0, after: 3, look: 9, shot: [[[11.9, 1.3, -.9], [11.8, 5.6, -.95]], [[13.6, 2.0, -.9], [14.6, 4.6, -1.2]], [[14.0, 2.1, -.9], [16.2, .4, -1.2]], [[16.4, 1.9, -.9], [19.6, 3.4, -1.6]]] },
+  { t: 'The outdoor kitchen', p: 'Straight outside is a covered patio with a grill, a smoker and a counter to sit at. Those stairs run up to the porch.', z: -2.5, walk: [[21.4, 1.65], [22.9, 1.3], [23.4, -.6], [23.3, -3.1]], v: 1.9, after: 3, look: 6, shot: [[[23.0, 1.3, -.9], [22.8, -5, -1.5]], [[22.4, -.4, -.8], [22.4, -5.6, -1.6]], [[22.0, -1.7, -.8], [20.4, -5.2, -1.4]]] },
   { t: 'The garden', p: 'Around the corner and across the drive is the garden: raised beds, a patio with a tub, and the garden shed.', z: -2.5, walk: [[23.6, -1.2, 2.2], [23.5, 3.7], [24.2, 9], [27, 13.5], [31.2, 17.4], [34.5, 17.4, 2.2], [38.1, 19.2, 1.8]], v: 3.4, after: 4, look: 9, shot: [[[25.4, 11.2, -.3], [33, 18.6, -1.8]], [[29.4, 13.4, .3], [35.4, 19, -2.2]], [[35.6, 13.4, .5], [37.6, 22, -2.4]]] },
   { t: 'That\u2019s the tour', p: 'Now it\u2019s your turn. Click or tap anywhere to walk around on your own.', z: -2.9, walk: [[34.5, 17.4], [31.4, 17.3]], v: 1.5, last: true, look: 9, shot: [[[35.6, 13.4, .5], [37.6, 22, -2.4]], [[37.4, 12.6, 2.4], [29, 13.5, -1.4]], [[36, 20, 5.4], [13, 3, .6]]] }];
 const capEl = document.getElementById('cap'), helloEl = document.getElementById('hello'), capBars = capEl.querySelector('.bars'), PLAY = 'M7 4.500v15L20 12z', PAUSE = 'M6 5h4v14H6zM14 5h4v14h-4z';
@@ -828,22 +837,22 @@ function trailCamera(dt) {                               // behind him on the wa
   }
   if (tour.staying) { tour.staying = false; trailOn = true; }
   const cut = !trailOn; trailOn = true; const k = r => cut ? 1 : 1 - Math.exp(-dt * r); tHead.set(P.x, P.y + 1.5, P.z);
-  let D = (s.back ?? (room.inside ? 2.1 : 3.2)) + Math.max(0, pace - 1.8) * .3; for (; D > .8; D -= .2) { const q = trailAt(D); tV.set(q.x, q.y + 1.74, q.z).sub(tHead); const L = tV.length(); if (L < .3 || camCast(tHead, tV.divideScalar(L), L + .2) >= L + .19) break; }
+  let D = (s.back ?? (room.inside ? 2.1 : 3.2)) * (!TALL() ? 1 : room.inside ? 1.15 : 1.4) + Math.max(0, pace - 1.8) * .3; for (; D > .8; D -= .2) { const q = trailAt(D); tV.set(q.x, q.y + 1.74, q.z).sub(tHead); const L = tV.length(); if (L < .3 || camCast(tHead, tV.divideScalar(L), L + .2) >= L + .19) break; }
   trailD += (D - trailD) * k(D < trailD ? 9 : 1.5); const q = trailAt(trailD); tEye.set(q.x, q.y + 1.74, q.z); if (cut) tPos.copy(tEye); else { tPos.x += (tEye.x - tPos.x) * k(8); tPos.z += (tEye.z - tPos.z) * k(8); tPos.y += (tEye.y - tPos.y) * k(5); }
   if (cut) tYaw = heading; tYaw += Math.atan2(Math.sin(heading - tYaw), Math.cos(heading - tYaw)) * k(2.6); const led = 1.4 * clamp(Math.cos(heading - tYaw) * 1.6 - .6, .05, 1); tV.set(P.x - Math.sin(tYaw) * led, P.y + 1.35, P.z - Math.cos(tYaw) * led);      // looks a little ahead of him; in a turn, right at him
   if (s.gaze && tour.k >= s.gaze[0]) tV.lerp(shotB.set(s.gaze[1], s.gaze[3], -s.gaze[2]), .6); if (cut) tLook.copy(tV); else tLook.lerp(tV, k(3.2));
   camera.position.copy(tPos); camera.lookAt(tLook); if (camYawOff || pitchOff) { camera.rotateOnWorldAxis(UP, camYawOff); camera.rotateX(clamp(pitchOff, -.7, .7)); }
 }
 function tourStop(i, cut) {                              // go to a stop: fade across unless he can simply walk on
-  if (i >= TOUR.length) return endTour(); i = Math.max(0, i); const s = TOUR[i], on = !s.at && !cut && i === tour.i + 1; Object.assign(tour, { i, u: 0, k: 0, still: 0, d: 1e9, from: 0, shooting: false, staying: false, on, out: on ? 0 : .2, paused: false }); if (!on) fadeEl.style.opacity = 1; else tourPlace();
+  if (i >= TOUR.length) return endTour(); i = Math.max(0, i); const s = TOUR[i], on = !s.at && !cut && i === tour.i + 1; Object.assign(tour, { i, u: 0, k: 0, still: 0, d: 1e9, from: 0, pull: 0, back: null, shooting: false, staying: false, on, out: on ? 0 : .2, paused: false }); if (!on) fadeEl.style.opacity = 1; else tourPlace();
 }
 function tourPlace() {
   const s = TOUR[tour.i], P = person.position; hold = s.cam || {}; camYawOff = pitchOff = 0; zoomK = 1;
   if (!tour.on) { const at = s.from;
     P.set(at[0], at[2] + .3, -at[1]); vy = 0; pace = 0; turnV = 0; refreshNear(true); const g = groundBelow(P); if (g !== null) P.y = g; const w = s.walk[0]; heading = Math.atan2(-(w[0] - at[0]), w[1] - at[1]); headS = heading; glide = null; camCut = true; tour.snap = true; fadeEl.style.opacity = 0; trailSeed(); }
-  else if (!CALM.matches) { const w = s.walk[0], c = camera.getWorldDirection(tV), go = s.shot && !s.after ? [s.shot[0][1][0] - s.shot[0][0][0], s.shot[0][0][1] - s.shot[0][1][1]] : [w[0] - P.x, -w[1] - P.z], a = Math.abs(Math.atan2(c.x * go[1] - c.z * go[0], c.x * go[0] + c.z * go[1])); glide = { pos: camera.position.clone(), q: camera.quaternion.clone(), fov: camera.fov, t: 0, dur: 1.4 + a * .5 }; }
+  else if (!CALM.matches) { const w = s.walk[0], c = camera.getWorldDirection(tV), go = s.shot && !s.after ? [s.shot[0][1][0] - s.shot[0][0][0], s.shot[0][0][1] - s.shot[0][1][1]] : [w[0] - P.x, -w[1] - P.z], a = Math.abs(Math.atan2(c.x * go[1] - c.z * go[0], c.x * go[0] + c.z * go[1])); glide = { pos: camera.position.clone(), q: camera.quaternion.clone(), fov: camera.fov, t: 0, dur: 1.4 + a * .5 + (TALL() ? 1.1 : 0) }; }
   if (CALM.matches) { const w = s.walk[s.walk.length - 1]; P.set(w[0], P.y + .55, -w[1]); refreshNear(true); const g = groundBelow(P); if (g !== null) P.y = g; tour.k = s.walk.length; camCut = true; }      // reduced motion: no walking about, he is just there
-  capEl.querySelector('h2').textContent = s.t; capEl.querySelector('p').textContent = s.p; capEl.querySelector('.n').textContent = (tour.i + 1) + ' of ' + TOUR.length; capEl.querySelector('.end').textContent = s.last ? 'Look around' : 'End tour'; tourIcon();
+  capEl.querySelector('h2').textContent = s.t; capEl.querySelector('p').textContent = s.p; capEl.querySelector('.n').textContent = (tour.i + 1) + ' of ' + TOUR.length; capEl.querySelector('.end').textContent = s.last ? 'Look around' : 'End tour'; capEl.classList.toggle('last', !!s.last); tourIcon();
 }
 function tourIcon() { const b = capEl.querySelector('[data-t=play]'); b.setAttribute('aria-label', tour.paused ? 'Play' : 'Pause'); b.querySelector('path').setAttribute('d', tour.paused ? PLAY : PAUSE); }
 function tourPause(on) {                                 // paused: the picture stands still and you can drag to look round from there
@@ -866,10 +875,17 @@ function tourStep(dt) {                                  // steer him along the 
   return true;
 }
 const seenP = new THREE.Vector3(), seenQ = new THREE.Quaternion(), shotA = new THREE.Vector3(), shotB = new THREE.Vector3();
+function roomBehind(s, far) {                            // how far this whole shot can back up without touching anything
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), d = new THREE.Vector3(), r = new THREE.Vector3(), o = new THREE.Vector3(); let m = far;
+  for (let i = 0; i <= 8; i++) { s.path[0].getPoint(i / 8, a); s.path[1].getPoint(i / 8, b); d.copy(a).sub(b).normalize(); r.set(-d.z, 0, d.x).normalize(); for (const w of [-.3, 0, .3]) m = Math.min(m, camCast(o.copy(a).addScaledVector(r, w), d, far + .4) - .4); }
+  return Math.max(0, m);
+}
 function tourCamera() {                                  // the stop's own camera: a slow move from one place to another
   const s = TOUR[tour.i]; if (!s.shot || tour.out > 0 || tour.k < (s.after || 0)) return false;
   if (!tour.shooting) { tour.shooting = true; tour.from = tour.u; if (s.after && !CALM.matches) glide = { pos: seenP.clone(), q: seenQ.clone(), fov: camera.fov, t: 0, dur: 1.6 }; }      // from following him to looking round the room
-  let u = CALM.matches ? .6 : clamp((tour.u - tour.from) / (s.secs + .4 - tour.from), 0, 1); u = u * u * (3 - 2 * u) * .6 + u * .4; s.path[0].getPoint(u, shotA); s.path[1].getPoint(u, shotB); camera.position.copy(shotA); camera.lookAt(shotB); if (camYawOff || pitchOff) { camera.rotateOnWorldAxis(UP, camYawOff); camera.rotateX(clamp(pitchOff, -.7, .7)); } return true;
+  let u = CALM.matches ? .6 : clamp((tour.u - tour.from) / (s.secs + .4 - tour.from), 0, 1); u = u * u * (3 - 2 * u) * .6 + u * .4; s.path[0].getPoint(u, shotA); s.path[1].getPoint(u, shotB); camera.position.copy(shotA); camera.lookAt(shotB);
+  if (TALL()) { tour.back ??= roomBehind(s, room.inside ? 1.3 : 3); tour.pull += clamp((tour.back - tour.pull) * .04, 0, .03); camera.position.addScaledVector(tV.copy(shotA).sub(shotB).normalize(), tour.pull); }
+  if (camYawOff || pitchOff) { camera.rotateOnWorldAxis(UP, camYawOff); camera.rotateX(clamp(pitchOff, -.7, .7)); } return true;
 }
 
 if (/debug/.test(location.search)) window.__tr = { renderer, get tour() { return tour; }, TOUR, startTour, tourStop, endTour, slideMove, groundBelow, standAt, listNear, shutIn, cramped, get doors() { return doors; }, setDoor, swingDoors, snap(x, y, z, tx, ty, tz, f = 70) { camera.position.set(x, z, -y); camera.lookAt(tx, tz, -ty); camera.fov = f; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); if (composer) composer.render(); else renderer.render(scene, camera); return canvas.toDataURL('image/jpeg', .9); }, setFraming, get frame() { return frame; }, person, get heading() { return heading; }, set heading(v) { heading = v; }, reset, cast, refreshNear, spotAt, isFloor, nodeOf, castIn, goView, STOPS, camera, colliders, get man() { return man; }, BONE, get cam() { return { d: camD, pitch: camP, fov: camera.fov, eyes, room }; }, get near() { return near; }, THREE };   // ?debug: position readout for testing
@@ -877,7 +893,7 @@ if (/debug/.test(location.search)) window.__tr = { renderer, get tour() { return
 // ── camera: over the right shoulder, on one smooth arm ──
 // everything is eased (where he is, which way he faces, height, arm length, shoulder offset, lens), so nothing jumps · small things (stools, lamps, railings, posts) never push it
 // feelers either side of the arm see a wall coming, so it draws in before it gets there · tight spots (closets, baths, stairs): through your own eyes
-const target = new THREE.Vector3(), WIDE = () => camera.aspect < 0.8 ? 14 : 0;
+const target = new THREE.Vector3(), TALL = () => camera.aspect < 0.8, WIDE = () => TALL() ? 24 : 0;      // a phone held upright sees a narrow strip: widen the lens and stand further back
 let camD = 3, camV = 0, camP = 0.14, camF = 60, camW = 3, side = 0.4, tip = 0, headS = 0, eyes = false, eyeT = 0, eyeK = 0, camCut = true, room = { inside: false, open: 10 }, roomT = 0;
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 function camDir(yaw, pitch) { return new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)); }
@@ -905,7 +921,7 @@ function placeCamera(dt, now) {
   if (cut || pivot.distanceToSquared(target) > 4) pivot.copy(target); else { pivot.x += (target.x - pivot.x) * k(13); pivot.z += (target.z - pivot.z) * k(13); pivot.y += (target.y - pivot.y) * k(7); }
   headS += Math.atan2(Math.sin(heading - headS), Math.cos(heading - headS)) * k(9); const yaw = headS + camYawOff, rx = Math.cos(yaw), rz = -Math.sin(yaw);
   // the shot this place wants
-  camW += ((o.back ?? (room.inside ? lerp(1.4, 1.85, big) : lerp(2.6, 3.1, smooth(3, 7, room.open)))) - camW) * k(2); const wantD = camW * zoomK;
+  camW += ((o.back ?? (room.inside ? lerp(1.4, 1.85, big) : lerp(2.6, 3.1, smooth(3, 7, room.open)))) * (TALL() ? 1.25 : 1) - camW) * k(2); const wantD = camW * zoomK;
   const s1 = ahead(0.7), s2 = ahead(1.4), stairs = Math.abs(s1) > 0.05 && Math.abs(s1) < 0.8 && s1 * s2 > 0 && Math.abs(s2) > Math.abs(s1) * 1.15 && Math.abs(s2) < 1.5;      // a run of steps or a ramp, not a chair or a counter
   tip += ((stairs ? clamp(s2 / 1.4, -0.8, 0.8) : 0) - tip) * k(2.2);
   camP += ((o.lift ?? (room.inside ? 0.1 : 0.14)) - tip * 0.32 - camP) * k(3); const pit = clamp(camP + pitchOff, -0.45, 1.3), dir = camDir(yaw, pit);
@@ -930,7 +946,7 @@ function placeCamera(dt, now) {
   camF += ((o.fov ?? (eyes ? 70 : room.inside ? 64 : 58)) - camF) * k(2.2);
   camera.position.copy(pos); camera.lookAt(tmp.copy(pos).add(out)); showMan = pos.distanceTo(pivot) > 0.5 && duck < 0.3; body.visible = showMan && manFailed; if (man) man.root.visible = showMan;
   let fov = camF;
-  if (tour && !tour.out) { trailCamera(dt); const want = trailOn ? (room.inside ? 68 : 62) : TOUR[tour.i].fov || 66, h = 2 * Math.atan(Math.tan(want * Math.PI / 360) * Math.min(1.5, camera.aspect)), need = 58 * Math.PI / 180; fov = (h < need ? Math.min(92, 2 * Math.atan(Math.tan(need / 2) / camera.aspect) * 180 / Math.PI) : want) - WIDE(); }
+  if (tour && !tour.out) { trailCamera(dt); const want = trailOn ? (room.inside ? 68 : 62) : TOUR[tour.i].fov || 66, h = 2 * Math.atan(Math.tan(want * Math.PI / 360) * Math.min(1.5, camera.aspect)), need = 64 * Math.PI / 180; fov = (h < need ? Math.min(100, 2 * Math.atan(Math.tan(need / 2) / camera.aspect) * 180 / Math.PI) : want) - WIDE(); }
   const camGoalF = fov;
   if (glide) { glide.t += dt; const t = Math.min(1, glide.t / glide.dur), u = t * t * (3 - 2 * t); camera.position.lerpVectors(glide.pos, camera.position, u); camera.quaternion.slerpQuaternions(glide.q, camera.quaternion.clone(), u); fov = lerp(glide.fov - WIDE(), camGoalF, u); if (t >= 1) glide = null; }
   if (tour) { if (!CALM.matches && !tour.paused && !tour.out && !tour.snap) { const q = camera.quaternion.clone(); camera.quaternion.copy(seenQ).rotateTowards(q, dt * 2.3); } tour.snap = false; seenP.copy(camera.position); seenQ.copy(camera.quaternion);
